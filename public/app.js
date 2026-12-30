@@ -1,8 +1,9 @@
-import { h, api, toast, act, parseBody, renderBlocks, figure, picClass, videoBox, confetti, countUp, badge, loadRequests } from './ui.js';
+import { h, api, toast, act, parseBody, renderBlocks, figure, picClass, videoBox, confetti, countUp, badge, loadRequests, setCount } from './ui.js';
 
 import { scene } from './scenes.js';
 import { sertPage } from './sert.js';
 import { avatar, myProfile } from './profile.js';
+import { syncChat, loadChats, supportPage } from './chat.js';
 
 const main = document.getElementById('main'), top = document.getElementById('top');
 let me = null, cleanup = null;
@@ -16,21 +17,23 @@ const go = hash => { location.hash = hash; };
 const link = (href, cls, ...k) => h('a', { href, class: cls }, ...k);
 
 function drawTop() {
+  syncChat(me);
   document.body.classList.toggle('guest', !me);
   if (!me) { top.replaceChildren(); return; }
-  const cur = location.hash, sert = me.track === 'sertifikat';
+  const cur = location.hash, sert = me.track === 'sertifikat', operator = me.role === 'support';
   const item = (href, t, on, extra) => h('a', { href, 'aria-current': on ? 'page' : undefined }, t, extra);
   top.replaceChildren(
     link('#/', 'brand', h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya'),
     h('nav', {},
+      operator && item('#/murojaat', 'Murojaatlar', cur === '' || cur.startsWith('#/murojaat'), badge()),
       sert && item('#/sert', 'Sertifikat', cur === '' || cur.startsWith('#/sert')),
-      item('#/', 'Darslar', !/^#\/(oyin|kitob|video|ustoz|hisob|sert)/.test(cur) && !(sert && cur === '')),
+      item('#/', 'Darslar', !/^#\/(oyin|kitob|video|ustoz|hisob|sert|murojaat)/.test(cur) && !((sert || operator) && cur === '')),
       item('#/oyin', 'Joyini top', cur.startsWith('#/oyin')),
       item('#/kitoblar', 'Kitoblar', cur.startsWith('#/kitob')),
       item('#/videolar', 'Videolar', cur.startsWith('#/video')),
       me.role === 'teacher' && item('#/ustoz', 'Ustoz paneli', cur.startsWith('#/ustoz'), badge())),
     h('div', { class: 'who' }, h('a', { href: '#/hisob', class: 'me', title: 'Profilim', 'aria-label': 'Profilim: ' + me.name, 'aria-current': cur.startsWith('#/hisob') ? 'page' : undefined }, avatar(me, { person: true }), h('span', { class: 'me-name' }, me.name, me.class && h('small', {}, ' ' + me.class))),
-      h('button', { class: 'quiet', onclick: act(async () => { await api('POST', '/api/logout', {}); me = null; go(''); route(); }) }, 'Chiqish')));
+      h('button', { class: 'quiet', onclick: act(async () => { await api('POST', '/api/logout', {}); me = null; setCount(0); go(''); route(); }) }, 'Chiqish')));
 }
 
 /** Kirish va ro'yxatdan o'tish sahifalarining umumiy ko'rinishi. */
@@ -273,13 +276,19 @@ async function play(id) {
 }
 
 // ---------- Yo'naltirish ----------
+/** Menyudagi qizil raqam. */
+function watch() {
+  if (me.role === 'teacher') loadRequests().catch(() => {});
+  if (me.role === 'support') loadChats().catch(() => {});
+}
+
 let turn = 0;
 export async function route() {
   const mine = ++turn;
   cleanup?.(); cleanup = null;
   drawTop();
   if (!me) { if (location.hash === '#/royxat') registerPage(); else loginPage(); scrollTo(0, 0); return; }
-  if (me.role === 'teacher') loadRequests().catch(() => {});
+  watch();
   const [, page, a, b] = location.hash.split('/');
   main.setAttribute('aria-busy', 'true');
   try {
@@ -288,6 +297,7 @@ export async function route() {
     else if (page === 'kitoblar') await books();
     else if (page === 'videolar') await videos(a);
     else if (page === 'hisob') await myProfile({ main, me, hero, onChange: drawTop });
+    else if (me.role === 'support' && (page === 'murojaat' || page === undefined || page === '')) await supportPage({ main, go, setCleanup: f => { cleanup = f; } }, a);
     else if (me.track === 'sertifikat' && (page === 'sert' || page === undefined)) await sertPage({ main, me, hero, theme, link, go, route, setCleanup: f => { cleanup = f; } }, a, b);
     else if (page === 'ustoz' && me.role === 'teacher') await (theme(), (await import('./admin.js')).admin(main, a, b, me));
     else await home(page === 'sinf' ? a : null);
@@ -297,7 +307,7 @@ export async function route() {
   } finally { main.removeAttribute('aria-busy'); }
 }
 addEventListener('hashchange', route);
-setInterval(() => { if (me?.role === 'teacher' && !document.hidden) loadRequests().catch(() => {}); }, 30e3);
+setInterval(() => { if (me && !document.hidden) watch(); }, 30e3);
 addEventListener('signed-out', () => { if (me) { me = null; route(); toast('Qaytadan kiring', true); } });
 try { me = (await api('GET', '/api/me')).user; route(); }
 catch (e) { main.replaceChildren(h('p', { class: 'empty' }, e.message)); }

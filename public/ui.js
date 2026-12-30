@@ -13,12 +13,15 @@ export function h(tag, props, ...kids) {
   return el;
 }
 
-/** Ustozga: nechta ariza kutayotgani menyuda ko'rinadi. */
+/** Ustozga kutayotgan arizalar, operatorga o'qilmagan murojaatlar soni menyuda ko'rinadi. */
 let waiting = 0;
-export const badge = () => h('span', { class: 'count', title: 'Kutayotgan arizalar', hidden: !waiting }, String(waiting));
+export const badge = () => h('span', { class: 'count', title: 'Kutayotganlar', hidden: !waiting }, String(waiting));
+export function setCount(n) {
+  waiting = n;
+  for (const b of document.querySelectorAll('.count')) { b.textContent = n; b.hidden = !n; }
+}
 export async function loadRequests() {
-  const { requests } = await api('GET', '/api/admin/requests'); waiting = requests.length;
-  for (const b of document.querySelectorAll('.count')) { b.textContent = waiting; b.hidden = !waiting; }
+  const { requests } = await api('GET', '/api/admin/requests'); setCount(requests.length);
   dispatchEvent(new CustomEvent('requests', { detail: requests }));
   return requests;
 }

@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { start } from './helper.js';
+import { answer, chips, TOPICS } from '../lib/jarvis.js';
+
+const users = { oquvchi: ['student', 'oddiy'], sert: ['student', 'sertifikat'], ustoz: ['teacher', 'oddiy'], sertUstoz: ['teacher', 'sertifikat'] };
+const user = k => ({ role: users[k][0], track: users[k][1] });
+
+test('Jarvis turlicha yozilgan savolni tushunadi', () => {
+  const lessons = [{ id: 3, title: 'Barg va fotosintez', grade: 6 }];
+  for (const [k, text, q] of [
+    ['oquvchi', 'porolni uzgartirmoqchiman', 'Parolni qanday almashtiraman?'], ['oquvchi', 'parolim esimdan chiqdi', "Parolni unutsam nima bo'ladi?"],
+    ['oquvchi', 'расм қўйиш', "Profilimga rasm qanday qo'yaman?"], ['oquvchi', 'video ochilmayapti', 'Video ochilmayapti'], ['oquvchi', 'uyin qanday uynaladi', "«Joyini top» o'yini qanday o'ynaladi?"],
+    ['oquvchi', 'men bu saytni tushunmayapman', 'Saytda nimalar bor?'], ['ustoz', 'yangi uquvchi qushish', "Yangi o'quvchini qanday qo'shaman?"], ['ustoz', 'uquvchi parolini unutib quydi', "O'quvchi parolini unutdi"],
+    ['ustoz', 'rasmga nuqta quyish', "Rasmga nuqta va izoh qanday qo'yaman?"], ['ustoz', 'youtube video qushish', "Video qanday qo'shaman?"], ['sert', 'yozma ishni qanday yuboraman', 'Yozma ishni qanday yuboraman?'], ['sertUstoz', 'yozma ishni baholash', 'Yozma ishni qanday baholayman?'],
+  ]) assert.equal(TOPICS.find(t => t.text === answer(text, user(k), lessons).text)?.q, q, text);
+  assert.equal(answer('fotosintez nima', user('oquvchi'), lessons).links[0][0], '#/dars/3');
+  assert.ok(answer('bugun havo qanday', user('oquvchi'), lessons).operator);
+  const first = answer('test', user('oquvchi')); assert.ok(answer('test tushunmadim', user('oquvchi'), [], first.text).operator, 'bir xil javob takrorlanmaydi');
+  for (const k in users) for (const c of chips(user(k))) assert.ok(TOPICS.some(t => t.q === c && answer(c, user(k)).text === t.text), c);
+  for (const t of TOPICS) { const k = { all: 'oquvchi', student: 'oquvchi', teacher: 'ustoz', sert: 'sert', sertUstoz: 'sertUstoz' }[t.for]; assert.equal(answer(t.q, user(k)).text, t.text, t.q); }
+});
+
+test("operatorga ulanish, javob va ruxsatlar", async () => {
+  const s = await start();
+  try {
+    const st = await s.addStudent('Aliyev Vali 8-A'), other = await s.addStudent('Boshqa Bola 8-A'), op = s.client();
+    const me = (await op.login('support', 'support-parol-1')).body.user; assert.equal(me.role, 'support');
+    for (const u of ['/api/admin/students', '/api/admin/requests', '/api/admin/results', '/api/sert']) assert.equal((await op('GET', u)).status, 403, u);
+    assert.equal((await op('POST', '/api/chat', { text: 'salom' })).status, 403); assert.equal((await s.client()('GET', '/api/chat')).status, 401);
+    const id = (await st('GET', '/api/me')).body.user.id, oid = (await other('GET', '/api/me')).body.user.id, url = '/api/support/chats/' + id;
+    for (const c of [st, s.teacher]) for (const [m, u] of [['GET', '/api/support/chats'], ['GET', url], ['POST', url]]) assert.equal((await c(m, u, m === 'POST' ? { text: 'x' } : undefined)).status, 403);
+
+    let r = (await st('POST', '/api/chat', { text: 'testni qanday ishlayman' })).body; assert.equal(r.state, 'jarvis'); assert.deepEqual(r.messages.map(m => m.who), ['user', 'jarvis']);
+    assert.equal((await op('GET', '/api/support/chats')).body.chats.length, 0); assert.equal((await op('GET', url)).status, 404); assert.equal((await op('POST', url, { text: 'x' })).status, 404);
+    r = (await st('POST', '/api/chat', { text: 'menga operator kerak' })).body; assert.equal(r.state, 'operator'); assert.equal(r.online, true);
+    r = (await st('POST', '/api/chat', { text: 'parol almashtirish' })).body; assert.equal(r.messages.at(-1).who, 'user', 'operator chaqirilgach Jarvis jim turadi');
+
+    let list = (await op('GET', '/api/support/chats')).body.chats; assert.equal(list.length, 1); assert.equal(list[0].unread, 4 - 2); assert.equal(list[0].name, 'Aliyev Vali'); assert.ok(!('pass' in list[0]));
+    assert.equal((await op('GET', url)).body.messages.length, 5); assert.equal((await op('GET', '/api/support/chats')).body.chats[0].unread, 0);
+    await op('POST', url, { text: 'Hozir yordam beraman' }); assert.equal((await st('GET', '/api/chat/unread')).body.unread, 1); assert.equal((await other('GET', '/api/chat/unread')).body.unread, 0);
+    assert.equal((await st('GET', '/api/chat')).body.messages.at(-1).text, 'Hozir yordam beraman'); assert.equal((await st('GET', '/api/chat/unread')).body.unread, 0);
+    assert.equal((await other('GET', '/api/chat')).body.messages.length, 0);
+
+    await op('POST', url + '/close', {}); r = (await st('POST', '/api/chat', { text: 'kitob yoq' })).body; assert.equal(r.state, 'jarvis'); assert.equal(r.messages.at(-1).who, 'jarvis');
+    assert.ok(!(await op('GET', url)).body.messages.some(m => m.text === 'kitob yoq'), "yakunlangandan keyingi yozishma operatorga ko'rinmaydi");
+    await st('POST', '/api/chat', { text: 'shunaqa ajabtovur narsa' }); r = (await st('POST', '/api/chat', { text: 'ha' })).body; assert.equal(r.state, 'operator', "taklifga «ha» deb javob berdi");
+    r = (await st('POST', '/api/chat/jarvis', {})).body; assert.equal(r.state, 'jarvis');
+
+    assert.equal((await st('POST', '/api/chat', { text: ' ' })).status, 400); assert.equal((await st('POST', '/api/chat', { text: 'a'.repeat(1001) })).status, 400);
+    const st2 = await Promise.all(Array.from({ length: 25 }, () => other('POST', '/api/chat', { text: 'salom' }).then(x => x.status))); assert.equal(st2.filter(x => x === 429).length, 5);
+    await s.teacher('DELETE', '/api/admin/students/' + id); assert.equal((await op('GET', url)).status, 404); assert.equal((await op('GET', '/api/support/chats/' + oid)).status, 404);
+  } finally { await s.stop(); }
+});
+
+test("eski baza support roliga ma'lumot yo'qotmay o'tadi", async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'bio-eski-')), s = await start({ dataDir: dir });
+  const st = await s.addStudent('Eski Bola 8-A'); await st('POST', '/api/lessons/20/quiz', { answers: Object.fromEntries((await st('GET', '/api/lessons/20')).body.questions.map(q => [q.id, 0])) }); await s.stop(true);
+  const db = new DatabaseSync(path.join(dir, 'sayt.db')); db.exec("PRAGMA foreign_keys=OFF; DELETE FROM users WHERE role='support'");
+  const sql = db.prepare("SELECT sql FROM sqlite_master WHERE name='users'").get().sql;
+  db.exec(sql.replace('CREATE TABLE users', 'CREATE TABLE u2').replace(",'support'", '')); db.exec('INSERT INTO u2 SELECT * FROM users; DROP TABLE users; ALTER TABLE u2 RENAME TO users;');
+  assert.doesNotMatch(db.prepare("SELECT sql FROM sqlite_master WHERE name='users'").get().sql, /support/); db.close();
+  const n = await start({ dataDir: dir });
+  try {
+    const c = n.client(); assert.equal((await c.login(st.cred.login, st.cred.password)).status, 200); assert.equal((await c('GET', '/api/profile')).body.recent.length, 1);
+    assert.equal((await n.client().login('support', 'support-parol-1')).status, 200);
+    const list = (await n.teacher('GET', '/api/admin/students')).body.students; assert.equal(list.length, 1); await n.teacher('DELETE', '/api/admin/students/' + list[0].id);
+    assert.equal(n.app.db.prepare('SELECT COUNT(*) AS n FROM results').get().n, 0, "bog'langan yozuvlar ham o'chadi");
+  } finally { await n.stop(); }
+});

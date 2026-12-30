@@ -7,6 +7,7 @@ import path from 'node:path';
 import { openDb, seed, saveLesson, tx } from './lib/db.js';
 import * as auth from './lib/auth.js';
 import { sertRoutes, seedSert } from './lib/sert.js';
+import { supportRoutes } from './lib/support.js';
 
 const ROOT = import.meta.dirname;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -17,14 +18,14 @@ const SRC_RE = /^\/(img|uploads)\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp|gif)$/;
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const bad = msg => new HttpError(400, msg);
 
-export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, teacherPassword, sertPassword, limits = {} }) {
+export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, teacherPassword, sertPassword, supportPassword, limits = {} }) {
   const maxImage = limits.image ?? 10 * MB, maxPdf = limits.pdf ?? 150 * MB, maxVideo = limits.video ?? 2048 * MB;
   const db = openDb(dataDir);
   // Yuklash paytida server o'chib qolgan bo'lsa, chala fayllar qoladi
   for (const f of readdirSync(path.join(dataDir, 'uploads'))) if (f.endsWith('.tmp')) try { unlinkSync(path.join(dataDir, 'uploads', f)); } catch {}
   seed(db, contentDir);
   seedSert(db);
-  let firstPassword = null, firstSertPassword = null;
+  let firstPassword = null, firstSertPassword = null, firstSupport = null;
   if (!db.prepare("SELECT 1 FROM users WHERE role='teacher'").get()) {
     firstPassword = teacherPassword || auth.randomPassword(10);
     db.prepare("INSERT INTO users(name,login,pass,role) VALUES('Ustoz','ustoz',?,'teacher')").run(await auth.hashPassword(firstPassword));
@@ -32,6 +33,12 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   if (!db.prepare("SELECT 1 FROM users WHERE role='teacher' AND track='sertifikat'").get()) {
     firstSertPassword = sertPassword || auth.randomPassword(10);
     db.prepare("INSERT INTO users(name,login,pass,role,track) VALUES('Ustoz (sertifikat)','ustoz.sertifikat',?,'teacher','sertifikat')").run(await auth.hashPassword(firstSertPassword));
+  }
+  if (!db.prepare("SELECT 1 FROM users WHERE role='support'").get()) {
+    const taken = l => db.prepare('SELECT 1 FROM users WHERE login=? UNION SELECT 1 FROM requests WHERE login=?').get(l, l);
+    let login = 'support'; for (let i = 2; taken(login); i++) login = 'support' + i;
+    firstSupport = { login, password: supportPassword || auth.randomPassword(10) };
+    db.prepare("INSERT INTO users(name,login,pass,role) VALUES('Support',?,?,'support')").run(login, await auth.hashPassword(firstSupport.password));
   }
   const dummyHash = await auth.hashPassword('x');
   // Bir maktab bitta IP orqali chiqadi, shuning uchun umumiy IP chegarasi yuqori
@@ -176,6 +183,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     } catch (e) { try { unlinkSync(tmp); } catch {} throw e; }
   }
 
+  const support = supportRoutes({ db, tx, all, get, run, str, HttpError });
   const sert = sertRoutes({ db, all, get, run, str, list, bad, HttpError, removeUnused, limits });
 
   function profile(u) {
@@ -236,7 +244,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       res.setHeader('Set-Cookie', 'sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
       return { ok: true };
     }],
-    ['GET', '/api/profile', 'user', ({ user }) => user.role === 'student' ? profile(user) : { avatar: user.avatar, students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND track=?", user.track).n, lessons: get('SELECT COUNT(*) AS n FROM lessons').n, videos: get('SELECT COUNT(*) AS n FROM videos').n }],
+    ['GET', '/api/profile', 'user', ({ user }) => user.role === 'student' ? profile(user) : user.role === 'support' ? { avatar: user.avatar, waiting: support.waiting() } : { avatar: user.avatar, students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND track=?", user.track).n, lessons: get('SELECT COUNT(*) AS n FROM lessons').n, videos: get('SELECT COUNT(*) AS n FROM videos').n }],
     ['DELETE', '/api/avatar', 'user', ({ user }) => { setAvatar(user.id, ''); return { ok: true }; }],
     ['GET', '/api/catalog', 'user', ({ user }) => ({
       lessons: all(`SELECT l.id, l.grade, l.ord, l.title, l.summary,
@@ -407,7 +415,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       const s = auth.createSession(db, user.id);
       return { ok: true, _session: s };
     }],
-    ...sert.routes,
+    ...sert.routes, ...support.routes,
   ].map(([m, p, role, fn]) => ({ m, role, fn, re: new RegExp('^' + p.replace(':id', '(?<id>\\d{1,12})') + '$') }));
 
   function leaders(cls) {
@@ -461,6 +469,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       const need = role => {
         if (role !== 'any' && !user) throw new HttpError(401, 'Avval tizimga kiring');
         if (role === 'teacher' && user.role !== 'teacher') throw new HttpError(403, 'Bu bo\'lim faqat ustoz uchun');
+        if (role === 'support' && user.role !== 'support') throw new HttpError(403, "Bu bo'lim faqat operator uchun");
         if (role === 'sert' && user.track !== 'sertifikat') throw new HttpError(403, "Bu bo'lim sertifikatga tayyorlanuvchilar uchun");
         if (role === 'sertUstoz' && (user.role !== 'teacher' || user.track !== 'sertifikat')) throw new HttpError(403, "Bu bo'lim faqat sertifikat ustozi uchun");
       };
@@ -493,7 +502,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     }
     if (/^\/img\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', 'img', name), 'public, max-age=3600');
     if (/^\/fonts\/[a-z-]+\.(woff2|css)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', 'fonts', name), 'public, max-age=86400');
-    if (['/scenes.js', '/sert.js', '/profile.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
+    if (['/scenes.js', '/sert.js', '/profile.js', '/chat.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
     if (p === '/') {
       res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'");
       return sendFile(req, res, path.join(ROOT, 'public', 'index.html'), 'no-cache');
@@ -511,7 +520,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     });
   });
   server.requestTimeout = 3 * 3600e3; // katta video sekin internetda ham yuklansin
-  return { server, db, firstPassword, firstSertPassword, close: () => new Promise(r => { server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
+  return { server, db, firstPassword, firstSertPassword, firstSupport, close: () => new Promise(r => { server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
@@ -520,12 +529,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     dataDir: process.env.DATA_DIR || path.join(ROOT, 'data'),
     trustProxy: process.env.TRUST_PROXY === '1',
     teacherPassword: process.env.TEACHER_PASSWORD,
-    sertPassword: process.env.SERT_PASSWORD,
+    sertPassword: process.env.SERT_PASSWORD, supportPassword: process.env.SUPPORT_PASSWORD,
   });
   app.server.listen(port, () => {
     console.log(`Sayt ishlayapti: http://localhost:${port}`);
     if (app.firstPassword) console.log(`\nUSTOZ UCHUN (faqat bir marta ko'rinadi, yozib oling)\n  Login: ustoz\n  Parol: ${app.firstPassword}\n`);
     if (app.firstSertPassword) console.log(`\nSERTIFIKAT USTOZI UCHUN (faqat bir marta ko'rinadi)\n  Login: ustoz.sertifikat\n  Parol: ${app.firstSertPassword}\n`);
+    if (app.firstSupport) console.log(`\nOPERATOR (SUPPORT) UCHUN (faqat bir marta ko'rinadi)\n  Login: ${app.firstSupport.login}\n  Parol: ${app.firstSupport.password}\n`);
   });
   const stop = () => app.close().then(() => process.exit(0));
   process.on('SIGINT', stop); process.on('SIGTERM', stop);

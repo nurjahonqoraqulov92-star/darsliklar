@@ -1,5 +1,6 @@
 // Profil: rasm, natijalar. O'quvchining o'zi ham, ustoz ham shu ko'rinishdan foydalanadi.
 import { h, api, toast, act, passwordForm } from './ui.js';
+import { openChat } from './chat.js';
 
 const COLORS = ['#0b7a75', '#2f7d32', '#1466a8', '#c2334d', '#9b2c7e', '#4647b8', '#9a5412'];
 const icon = d => { const s = h('span', { class: 'ico', 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; return s; };
@@ -60,13 +61,15 @@ export async function myProfile({ main, me, hero, onChange }) {
     catch (e) { toast(e.message, true); } finally { file.value = ''; pick.disabled = false; pic.classList.remove('busy'); }
   };
   draw();
-  const staff = me.role === 'teacher';
+  const operator = me.role === 'support', staff = operator || me.role === 'teacher';
   main.replaceChildren(
     hero(me.track === 'sertifikat' ? 's' : staff ? 6 : 5, pic, null, h('h1', {}, me.name),
-      h('p', { class: 'tags' }, h('span', {}, staff ? 'Ustoz profili' : "O'quvchi"), me.class && h('span', {}, me.class), me.track === 'sertifikat' && h('span', {}, 'Sertifikatga tayyorlov')),
+      h('p', { class: 'tags' }, h('span', {}, operator ? 'Operator' : staff ? 'Ustoz profili' : "O'quvchi"), me.class && h('span', {}, me.class), me.track === 'sertifikat' && h('span', {}, 'Sertifikatga tayyorlov')),
       h('p', {}, 'Login: ', h('strong', {}, me.login)), h('div', { class: 'row' }, pick, drop, file)),
-    h('div', { class: 'profile' }, h('div', {}, staff
-      ? [h('section', { class: 'facts' }, big(String(p.students), "o'quvchi"), big(String(p.lessons), 'dars'), big(String(p.videos), 'video')), h('p', {}, h('a', { class: 'btn', href: '#/ustoz/oquvchilar' }, "O'quvchilar profillari"))]
+    h('div', { class: 'profile' }, h('div', {}, operator
+      ? [h('section', { class: 'facts' }, big(String(p.waiting), 'ochiq murojaat')), h('p', {}, h('a', { class: 'btn', href: '#/murojaat' }, 'Murojaatlar'))]
+      : staff ? [h('section', { class: 'facts' }, big(String(p.students), "o'quvchi"), big(String(p.lessons), 'dars'), big(String(p.videos), 'video')), h('p', {}, h('a', { class: 'btn', href: '#/ustoz/oquvchilar' }, "O'quvchilar profillari"))]
       : progress(p)),
-    h('div', {}, passwordForm(me.login), h('p', { class: 'muted' }, staff ? 'Profil rasmingizni faqat o\'zingiz ko\'rasiz.' : "Profil rasmingizni o'zingiz va ustozingiz ko'radi. Parolni unutsangiz, ustoz yangisini yaratib beradi."))));
+    h('div', {}, !operator && h('section', { class: 'panel help' }, h('h2', {}, 'Yordam kerakmi?'), h('p', {}, "Saytda biror narsani tushunmasangiz, Jarvisdan so'rang. U tushuntira olmasa, operatorni chaqirasiz."), h('button', { type: 'button', class: 'primary', onclick: openChat }, "Jarvisdan so'rash")),
+      passwordForm(me.login), h('p', { class: 'muted' }, staff ? '' : "Profil rasmingizni o'zingiz va ustozingiz ko'radi (operatorni chaqirsangiz, u ham). Parolni unutsangiz, ustoz yangisini yaratib beradi."))));
 }

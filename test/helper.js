@@ -5,7 +5,7 @@ import { createApp } from '../server.js';
 
 export async function start(opts = {}) {
   const dir = opts.dataDir ?? mkdtempSync(path.join(tmpdir(), 'bio-'));
-  const app = await createApp({ dataDir: dir, teacherPassword: 'ustoz-parol-1', sertPassword: 'sert-parol-1', ...opts });
+  const app = await createApp({ dataDir: dir, teacherPassword: 'ustoz-parol-1', sertPassword: 'sert-parol-1', supportPassword: 'support-parol-1', ...opts });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${app.server.address().port}`;
   const client = () => {

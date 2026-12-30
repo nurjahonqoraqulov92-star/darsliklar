@@ -6,7 +6,7 @@
 2. Shu papkada: `npm start`
 3. Brauzerda oching: http://localhost:3000
 
-Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Yozib oling. Parol yo'qolsa: `npm run ustoz` yangi parol beradi (sertifikat ustozi uchun `npm run ustoz -- ustoz.sertifikat`).
+Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Yozib oling. Parol yo'qolsa: `npm run ustoz` yangi parol beradi (sertifikat ustozi uchun `npm run ustoz -- ustoz.sertifikat`, operator uchun `npm run ustoz -- support`).
 
 ## Ustoz uchun
 
@@ -19,6 +19,12 @@ Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Y
 - **Natijalar**: har bir o'quvchining eng yaxshi test natijasi.
 - **Videolar**: o'z video darsingizni yuklash (MP4 yoki WebM, 2 GB gacha) yoki YouTube havolasini qo'yish. Darsga biriktirilsa, dars sahifasida ham chiqadi.
 - **Kitoblar**: PDF yuklash yoki havola qo'yish. Faqat tarqatishga huquqingiz bor fayllarni yuklang.
+
+## Yordam: Jarvis va operator
+
+- Har bir o'quvchi va ustozda pastki o'ngda **Jarvis** tugmasi bor. U faqat saytdan foydalanishni tushuntiradi. Javoblari `lib/jarvis.js` faylida, yozishmalar tashqi xizmatga yuborilmaydi.
+- Foydalanuvchi "operator" deb yozsa yoki tugmani bossa, suhbat **support** hisobiga tushadi. Operator o'sha hisob bilan kirib, "Murojaatlar"da javob beradi va oxirida suhbatni yakunlaydi.
+- Operator faqat o'zi chaqirilgan suhbatlarni ko'radi. Ustoz paneli, natijalar va parollarga kira olmaydi.
 
 Proyektorda: `←` `→` varaqlash, `H` nomlarni yashirish, `Esc` yopish.
 
@@ -33,6 +39,7 @@ Doimiy diskli server (VPS) kerak. Sayt oldida HTTPS beradigan proksi (Caddy yoki
 | `TRUST_PROXY=1` | Faqat proksi ortida ishlatilganda yoqing |
 | `TEACHER_PASSWORD` | Ixtiyoriy: ustozning birinchi paroli |
 | `SERT_PASSWORD` | Ixtiyoriy: sertifikat ustozining birinchi paroli |
+| `SUPPORT_PASSWORD` | Ixtiyoriy: operatorning birinchi paroli |
 
 Caddy uchun yetarli sozlama:
 
