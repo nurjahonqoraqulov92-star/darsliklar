@@ -42,10 +42,12 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     firstSupport = { login, password: supportPassword || auth.randomPassword(10) };
     db.prepare("INSERT INTO users(name,login,pass,role) VALUES('Support',?,?,'support')").run(login, await auth.hashPassword(firstSupport.password));
   }
-  const dummyHash = await auth.hashPassword('x');
+  const dummyHash = await auth.hashPassword(randomBytes(16).toString('hex'));
   // Bir maktab bitta IP orqali chiqadi, shuning uchun umumiy IP chegarasi yuqori
-  const byLogin = new auth.Limiter(8, 5 * 60e3), byIp = new auth.Limiter(200, 5 * 60e3), byAvatar = new auth.Limiter(20, 60 * 60e3), byRegister = new auth.Limiter(60, 60 * 60e3);
+  const byLogin = new auth.Limiter(8, 5 * 60e3), byIp = new auth.Limiter(200, 5 * 60e3), byAvatar = new auth.Limiter(20, 60 * 60e3), byRegister = new auth.Limiter(60, 60 * 60e3), byWriter = new auth.Limiter(limits.writes ?? 600, 60e3);
+  const bodyMs = limits.bodyMs ?? 60e3;
   const MAX_REQUESTS = 300;
+  const EASY = "Bu parolni topish juda oson. Boshqasini o'ylab toping.";
   const games = new Map();
 
   const all = (q, ...a) => db.prepare(q).all(...a);
@@ -139,10 +141,10 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     };
   }
 
-  async function readJson(req) {
+  async function readJson(req, max) {
     if (!/^application\/json/.test(req.headers['content-type'] ?? '')) throw new HttpError(415, 'JSON kutilgan edi');
     let size = 0; const chunks = [];
-    for await (const c of req) { if ((size += c.length) > 2 * MB) throw new HttpError(413, "So'rov juda katta"); chunks.push(c); }
+    for await (const c of req) { if ((size += c.length) > max) throw new HttpError(413, "So'rov juda katta"); chunks.push(c); }
     let v; try { v = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw bad("JSON noto'g'ri"); }
     if (!v || typeof v !== 'object' || Array.isArray(v)) throw bad("JSON noto'g'ri");
     return v;
@@ -220,11 +222,13 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       const login = str(body.login, 60, 'Login', true).toLowerCase(), password = typeof body.password === 'string' ? body.password.trim() : '';
       const key = ip + '|' + login;
       if (byLogin.blocked(key) || byIp.blocked(ip)) throw new HttpError(429, "Urinishlar ko'payib ketdi. 5 daqiqadan keyin qayta kiring.");
-      byLogin.hit(key); // tekshiruv tugashini kutmay sanaymiz
+      byLogin.hit(key); byIp.hit(ip); // tekshiruv tugashini kutmay sanaymiz, aks holda bir vaqtda yuborilganlari chegaradan o'tib ketadi
       const u = get('SELECT * FROM users WHERE login=?', login), wait = !u && get('SELECT pass FROM requests WHERE login=?', login);
       const ok = await auth.checkPassword(password.slice(0, 200), (u || wait)?.pass ?? dummyHash);
+      if (ok && (u || wait)) byIp.undo(ip);
       if (wait && ok) { byLogin.clear(key); throw new HttpError(403, "Arizangizni ustoz hali tasdiqlamagan. Tasdiqlagach, shu login va parol bilan kirasiz."); }
-      if (!u || !ok) { byIp.hit(ip); throw new HttpError(401, "Login yoki parol noto'g'ri"); }
+      // Tekshiruv paytida ustoz parolni almashtirgan bo'lsa, eskisi bilan kirilmasin
+      if (!u || !ok || get('SELECT pass FROM users WHERE id=?', u.id)?.pass !== u.pass) throw new HttpError(401, "Login yoki parol noto'g'ri");
       byLogin.clear(key);
       const s = auth.createSession(db, u.id);
       res.setHeader('Set-Cookie', `sid=${s.token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${s.maxAge}${secure ? '; Secure' : ''}`);
@@ -234,6 +238,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     ['POST', '/api/register', 'any', async ({ body, ip }) => {
       const { name, cls } = person(body), password = str(body.password, 200, 'Parol', true);
       if (password.length < 8) throw bad("Parol kamida 8 belgi bo'lsin");
+      if (auth.weakPassword(password, auth.makeLogin(name))) throw bad(EASY);
       if (!['oddiy', 'sertifikat'].includes(body.track)) throw bad('Nima uchun yozilayotganingizni tanlang');
       if (byRegister.blocked(ip)) throw new HttpError(429, "Arizalar ko'payib ketdi. Bir soatdan keyin qayta urinib ko'ring.");
       byRegister.hit(ip);
@@ -286,6 +291,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       const spots = all('SELECT id,x,y,label,info FROM hotspots WHERE image_id=?', im.id);
       if (spots.length < 3) throw bad("Bu rasmda nuqtalar kam");
       for (const [k, g] of games) if (g.at < Date.now() - 36e5) games.delete(k);
+      const mine = [...games].filter(([, g]) => g.user === user.id); for (const [k] of mine.slice(0, -2)) games.delete(k); // bitta odamda ko'pi bilan uchta ochiq o'yin
       const token = randomBytes(12).toString('hex');
       games.set(token, { user: user.id, image: im.id, spots: spots.map(s => s.id), at: Date.now() });
       return { token, image: im, spots };
@@ -412,6 +418,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       if (byLogin.blocked(key)) throw new HttpError(429, "Urinishlar ko'payib ketdi. 5 daqiqadan keyin qayta urinib ko'ring.");
       const next = str(body.next, 200, 'Yangi parol', true);
       if (next.length < 8) throw bad("Yangi parol kamida 8 belgi bo'lsin");
+      if (auth.weakPassword(next, user.login)) throw bad(EASY);
       byLogin.hit(key);
       if (!await auth.checkPassword(String(body.current ?? '').trim().slice(0, 200), get('SELECT pass FROM users WHERE id=?', user.id).pass)) throw bad("Hozirgi parol noto'g'ri");
       byLogin.clear(key);
@@ -464,14 +471,19 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   async function handle(req, res) {
     let url; try { url = new URL(req.url, 'http://x'); } catch { throw bad("Manzil noto'g'ri"); }
     const fwd = trustProxy ? (req.headers['x-forwarded-for'] ?? '').split(',').pop().trim() : '';
-    const ip = fwd || req.socket.remoteAddress;
+    const ip = auth.ipKey(fwd || req.socket.remoteAddress);
     const secure = trustProxy && req.headers['x-forwarded-proto'] === 'https';
     const cookie = s => `sid=${s.token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${s.maxAge}${secure ? '; Secure' : ''}`;
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     const sid = /(?:^|;\s*)sid=([a-f0-9]{64})/.exec(req.headers.cookie ?? '')?.[1];
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    if (secure) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
     const p = url.pathname;
+    // Chala so'rov yuborib ulanishni band qilib turish mumkin emas; katta fayl yuklash bundan mustasno
+    const slow = setTimeout(() => { if (!req.complete) req.destroy(); }, bodyMs); slow.unref(); res.once('close', () => { if (req.complete) clearTimeout(slow); });
+    const file = kind => { clearTimeout(slow); return upload(req, kind); };
 
     if (p.startsWith('/api/')) {
       const user = auth.sessionUser(db, sid);
@@ -485,19 +497,20 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
         if (role === 'sert' && user.track !== 'sertifikat') throw new HttpError(403, "Bu bo'lim sertifikatga tayyorlanuvchilar uchun");
         if (role === 'sertUstoz' && (user.role !== 'teacher' || user.track !== 'sertifikat')) throw new HttpError(403, "Bu bo'lim faqat sertifikat ustozi uchun");
       };
+      if (write && user) { const k = String(user.id); if (byWriter.blocked(k)) throw new HttpError(429, "Juda ko'p so'rov yuborildi. Bir daqiqa kuting."); byWriter.hit(k); }
       let out;
       if (p === '/api/avatar' && req.method === 'POST') {
         need('user'); const k = String(user.id);
         if (byAvatar.blocked(k)) throw new HttpError(429, "Rasm juda ko'p almashtirildi, birozdan keyin urinib ko'ring");
-        byAvatar.hit(k); out = await upload(req, 'image'); setAvatar(user.id, out.url);
-      } else if (p === '/api/sert/upload' && req.method === 'POST') { need('sert'); sert.canUpload(user); out = await upload(req, 'image'); }
-      else if (p === '/api/admin/upload' && req.method === 'POST') { need('teacher'); out = await upload(req, ['pdf', 'video'].find(k => k === url.searchParams.get('kind')) ?? 'image'); }
+        byAvatar.hit(k); out = await file('image'); setAvatar(user.id, out.url);
+      } else if (p === '/api/sert/upload' && req.method === 'POST') { need('sert'); sert.canUpload(user); out = await file('image'); }
+      else if (p === '/api/admin/upload' && req.method === 'POST') { need('teacher'); out = await file(['pdf', 'video'].find(k => k === url.searchParams.get('kind')) ?? 'image'); }
       else {
         const r = routes.find(r => r.m === req.method && r.re.test(p));
         if (!r) throw new HttpError(404, 'Topilmadi');
         need(r.role);
         const id = Number(r.re.exec(p).groups?.id);
-        const body = req.method === 'POST' || req.method === 'PUT' ? await readJson(req) : undefined;
+        const body = req.method === 'POST' || req.method === 'PUT' ? await readJson(req, r.role === 'any' ? 16 * 1024 : user.role === 'teacher' ? 2 * MB : 256 * 1024) : undefined;
         out = await r.fn({ user, id, body, ip, res, sid, secure });
       }
       if (out._session) { res.setHeader('Set-Cookie', cookie(out._session)); delete out._session; }
@@ -533,18 +546,21 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     });
   });
   server.requestTimeout = 3 * 3600e3; // katta video sekin internetda ham yuklansin
-  return { server, db, firstPassword, firstSertPassword, firstSupport, tests, close: () => new Promise(r => { clearInterval(timer); server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
+  return { server, db, routes, firstPassword, firstSertPassword, firstSupport, tests, close: () => new Promise(r => { clearInterval(timer); server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  process.umask(0o077); // serverda baza va fayllarni faqat sayt ishlayotgan hisob o'qiy olsin
   const port = Number(process.env.PORT) || 3000;
+  // Proksi ortida port tashqariga ochilmaydi, aks holda uni chetlab o'tib, manzilni soxtalashtirish mumkin
+  const host = process.env.HOST || (process.env.TRUST_PROXY === '1' ? '127.0.0.1' : undefined);
   const app = await createApp({
     dataDir: process.env.DATA_DIR || path.join(ROOT, 'data'),
     trustProxy: process.env.TRUST_PROXY === '1',
     teacherPassword: process.env.TEACHER_PASSWORD,
     sertPassword: process.env.SERT_PASSWORD, supportPassword: process.env.SUPPORT_PASSWORD,
   });
-  app.server.listen(port, () => {
+  app.server.listen(port, host, () => {
     console.log(`Sayt ishlayapti: http://localhost:${port}`);
     if (app.firstPassword) console.log(`\nUSTOZ UCHUN (faqat bir marta ko'rinadi, yozib oling)\n  Login: ustoz\n  Parol: ${app.firstPassword}\n`);
     if (app.firstSertPassword) console.log(`\nSERTIFIKAT USTOZI UCHUN (faqat bir marta ko'rinadi)\n  Login: ustoz.sertifikat\n  Parol: ${app.firstSertPassword}\n`);

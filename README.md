@@ -48,7 +48,8 @@ Doimiy diskli server (VPS) kerak. Sayt oldida HTTPS beradigan proksi (Caddy yoki
 |---|---|
 | `PORT` | Port, odatda 3000 |
 | `DATA_DIR` | Baza va yuklangan fayllar papkasi (doimiy diskda bo'lsin) |
-| `TRUST_PROXY=1` | Faqat proksi ortida ishlatilganda yoqing |
+| `TRUST_PROXY=1` | HTTPS proksi ortida **albatta** yoqing. Sayt shunda faqat `127.0.0.1` da tinglaydi, cookie faqat HTTPS'da yuboriladi. Proksisiz yoqmang |
+| `HOST` | Ixtiyoriy: tinglanadigan manzil (masalan, Docker ichida `0.0.0.0`) |
 | `TEACHER_PASSWORD` | Ixtiyoriy: ustozning birinchi paroli |
 | `SERT_PASSWORD` | Ixtiyoriy: sertifikat ustozining birinchi paroli |
 | `SUPPORT_PASSWORD` | Ixtiyoriy: operatorning birinchi paroli |
