@@ -99,7 +99,7 @@ export async function supportPage({ main, go, setCleanup }, arg) {
       const k = `${u.state}|${messages.at(-1)?.id}`;
       if (k !== key) {
         const stick = !key || atEnd(log); key = k; finish.hidden = u.state !== 'operator';
-        head.replaceChildren(h('a', { class: 'back', href: '#/murojaat' }, '← Murojaatlar'), h('h2', {}, u.name), h('p', { class: 'muted' }, `${kind(u)}. Login: ${u.login}`));
+        head.replaceChildren(h('a', { class: 'back', href: '#/murojaat' }, '← Murojaatlar'), h('h2', {}, u.name), h('p', { class: 'muted' }, `${kind(u)}. Login: ${u.login}. `, h('a', { href: '#/profillar/' + u.id }, 'Profili')));
         log.replaceChildren(...messages.map(m => h('div', { class: 'msg ' + (m.who === 'operator' ? 'mine' : m.who) }, h('p', {}, m.text), h('small', {}, `${{ user: u.name, jarvis: 'Jarvis', operator: 'Siz' }[m.who]}, ${clock(m.at)}`))));
         if (stick) log.scrollTop = log.scrollHeight;
       }

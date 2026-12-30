@@ -2,7 +2,7 @@ import { h, api, toast, act, parseBody, renderBlocks, figure, picClass, videoBox
 
 import { scene } from './scenes.js';
 import { sertPage } from './sert.js';
-import { avatar, myProfile } from './profile.js';
+import { avatar, myProfile, peoplePage } from './profile.js';
 import { syncChat, loadChats, supportPage } from './chat.js';
 
 const main = document.getElementById('main'), top = document.getElementById('top');
@@ -26,8 +26,9 @@ function drawTop() {
     link('#/', 'brand', h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya'),
     h('nav', {},
       operator && item('#/murojaat', 'Murojaatlar', cur === '' || cur.startsWith('#/murojaat'), badge()),
+      operator && item('#/profillar', 'Profillar', cur.startsWith('#/profillar')),
       sert && item('#/sert', 'Sertifikat', cur === '' || cur.startsWith('#/sert')),
-      item('#/', 'Darslar', !/^#\/(oyin|kitob|video|ustoz|hisob|sert|murojaat)/.test(cur) && !((sert || operator) && cur === '')),
+      item('#/', 'Darslar', !/^#\/(oyin|kitob|video|ustoz|hisob|sert|murojaat|profillar)/.test(cur) && !((sert || operator) && cur === '')),
       item('#/oyin', 'Joyini top', cur.startsWith('#/oyin')),
       item('#/kitoblar', 'Kitoblar', cur.startsWith('#/kitob')),
       item('#/videolar', 'Videolar', cur.startsWith('#/video')),
@@ -297,6 +298,7 @@ export async function route() {
     else if (page === 'kitoblar') await books();
     else if (page === 'videolar') await videos(a);
     else if (page === 'hisob') await myProfile({ main, me, hero, onChange: drawTop });
+    else if (me.role === 'support' && page === 'profillar') await peoplePage(main, a);
     else if (me.role === 'support' && (page === 'murojaat' || page === undefined || page === '')) await supportPage({ main, go, setCleanup: f => { cleanup = f; } }, a);
     else if (me.track === 'sertifikat' && (page === 'sert' || page === undefined)) await sertPage({ main, me, hero, theme, link, go, route, setCleanup: f => { cleanup = f; } }, a, b);
     else if (page === 'ustoz' && me.role === 'teacher') await (theme(), (await import('./admin.js')).admin(main, a, b, me));

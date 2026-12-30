@@ -42,6 +42,34 @@ export function progress(p) {
   ];
 }
 
+/** Qidiruvli profil kartochkalari: sinf yoki guruh bo'yicha bo'linadi. */
+export function peopleList(link, empty) {
+  let all = []; const list = h('div', { class: 'groups' }), find = h('input', { type: 'search', placeholder: 'Ism yoki login', oninput: () => draw() });
+  const group = s => s.role === 'teacher' ? 'Ustozlar' : s.class || 'Sinfsiz';
+  const card = (s, i) => h('a', { class: 'card person', href: link + s.id, style: { '--i': i } }, avatar(s, { size: 'lg' }), h('strong', {}, s.name), h('code', {}, s.login),
+    h('small', { class: 'muted' }, s.role === 'teacher' ? (s.track === 'sertifikat' ? 'Sertifikat ustozi' : 'Ustoz') : s.done ? `${s.done} ta test, o'rtacha ${s.average}%` : 'Hali test ishlamagan'));
+  function draw() {
+    const q = find.value.trim().toLowerCase(), hit = all.filter(s => (s.name + ' ' + s.login).toLowerCase().includes(q));
+    list.replaceChildren(...[...new Set(hit.map(group))].map(c => { const g = hit.filter(s => group(s) === c); return h('section', {}, h('h2', {}, c, h('small', { class: 'muted' }, ` ${g.length} ta`)), h('div', { class: 'people' }, g.map(card))); }));
+    if (!hit.length) list.replaceChildren(h('p', { class: 'empty' }, all.length ? 'Bunday odam topilmadi.' : empty));
+  }
+  return { find: h('label', { class: 'field' }, h('span', {}, 'Qidirish'), find), list, set: rows => { all = rows; draw(); } };
+}
+
+/** Operator uchun: hamma o'quvchi va ustozlar, faqat ko'rish. */
+export async function peoplePage(main, id) {
+  if (!id) {
+    const p = peopleList('#/profillar/', "Hali hech kim yo'q."); p.set((await api('GET', '/api/support/people')).people);
+    main.replaceChildren(h('div', { class: 'head' }, h('h1', {}, 'Profillar')), p.find, p.list); return;
+  }
+  const p = await api('GET', '/api/support/people/' + id), staff = p.role === 'teacher';
+  main.replaceChildren(h('p', {}, h('a', { class: 'back', href: '#/profillar' }, '← Barcha profillar')),
+    h('section', { class: 'panel person-head' }, avatar(p, { size: 'xl' }), h('div', {}, h('h1', {}, p.name),
+      h('p', { class: 'muted' }, [staff ? 'Ustoz' : p.class, p.track === 'sertifikat' && 'sertifikat'].filter(Boolean).join(', '), '. Login: ', h('code', {}, p.login)),
+      p.chat && h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/murojaat/' + p.id }, "Murojaatini ko'rish")))),
+    h('div', {}, staff ? h('section', { class: 'facts' }, big(String(p.students), "o'quvchi")) : progress(p)));
+}
+
 /** O'z profili. onChange(rasm manzili) tepadagi belgini yangilaydi. */
 export async function myProfile({ main, me, hero, onChange }) {
   const p = await api('GET', '/api/profile');
@@ -71,5 +99,5 @@ export async function myProfile({ main, me, hero, onChange }) {
       : staff ? [h('section', { class: 'facts' }, big(String(p.students), "o'quvchi"), big(String(p.lessons), 'dars'), big(String(p.videos), 'video')), h('p', {}, h('a', { class: 'btn', href: '#/ustoz/oquvchilar' }, "O'quvchilar profillari"))]
       : progress(p)),
     h('div', {}, !operator && h('section', { class: 'panel help' }, h('h2', {}, 'Yordam kerakmi?'), h('p', {}, "Saytda biror narsani tushunmasangiz, Jarvisdan so'rang. U tushuntira olmasa, operatorni chaqirasiz."), h('button', { type: 'button', class: 'primary', onclick: openChat }, "Jarvisdan so'rash")),
-      passwordForm(me.login), h('p', { class: 'muted' }, staff ? '' : "Profil rasmingizni o'zingiz va ustozingiz ko'radi (operatorni chaqirsangiz, u ham). Parolni unutsangiz, ustoz yangisini yaratib beradi."))));
+      passwordForm(me.login), h('p', { class: 'muted' }, operator ? '' : staff ? 'Profil rasmingizni operator ham ko\'radi.' : "Profil rasmingizni o'zingiz va ustozingiz va operator ko'radi. Parolni unutsangiz, ustoz yangisini yaratib beradi."))));
 }

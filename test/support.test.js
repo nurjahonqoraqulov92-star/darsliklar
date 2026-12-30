@@ -33,7 +33,11 @@ test("operatorga ulanish, javob va ruxsatlar", async () => {
     for (const u of ['/api/admin/students', '/api/admin/requests', '/api/admin/results', '/api/sert']) assert.equal((await op('GET', u)).status, 403, u);
     assert.equal((await op('POST', '/api/chat', { text: 'salom' })).status, 403); assert.equal((await s.client()('GET', '/api/chat')).status, 401);
     const id = (await st('GET', '/api/me')).body.user.id, oid = (await other('GET', '/api/me')).body.user.id, url = '/api/support/chats/' + id;
-    for (const c of [st, s.teacher]) for (const [m, u] of [['GET', '/api/support/chats'], ['GET', url], ['POST', url]]) assert.equal((await c(m, u, m === 'POST' ? { text: 'x' } : undefined)).status, 403);
+    const all = (await op('GET', '/api/support/people')).body.people; assert.deepEqual(all.map(p => p.role).sort(), ['student', 'student', 'teacher', 'teacher']); assert.ok(!all.some(p => 'pass' in p));
+    const one = (await op('GET', '/api/support/people/' + id)).body; assert.equal(one.name, 'Aliyev Vali'); assert.ok(Array.isArray(one.grades) && !('pass' in one));
+    for (const p of all) assert.equal((await op('GET', '/api/support/people/' + p.id)).status, 200); assert.equal((await op('GET', '/api/support/people/' + me.id)).status, 404);
+    for (const [m, u] of [['DELETE', '/api/admin/students/' + id], ['POST', `/api/admin/students/${id}/reset`], ['DELETE', `/api/admin/students/${id}/avatar`]]) assert.equal((await op(m, u, m === 'POST' ? {} : undefined)).status, 403);
+    for (const c of [st, s.teacher]) for (const [m, u] of [['GET', '/api/support/people'], ['GET', '/api/support/people/' + oid], ['GET', '/api/support/chats'], ['GET', url], ['POST', url]]) assert.equal((await c(m, u, m === 'POST' ? { text: 'x' } : undefined)).status, 403);
 
     let r = (await st('POST', '/api/chat', { text: 'testni qanday ishlayman' })).body; assert.equal(r.state, 'jarvis'); assert.deepEqual(r.messages.map(m => m.who), ['user', 'jarvis']);
     assert.equal((await op('GET', '/api/support/chats')).body.chats.length, 0); assert.equal((await op('GET', url)).status, 404); assert.equal((await op('POST', url, { text: 'x' })).status, 404);

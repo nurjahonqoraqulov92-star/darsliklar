@@ -194,6 +194,9 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       game: get('SELECT COALESCE(SUM(s),0) AS score, COUNT(*) AS images FROM (SELECT MAX(score) AS s FROM game_scores WHERE user_id=? GROUP BY image_id)', u.id),
       sert: u.track === 'sertifikat' ? sert.profile(u.id) : null };
   }
+  const people = (where, ...a) => all(`SELECT u.id, u.name, u.class, u.login, u.avatar, u.role, u.track, COUNT(r.best) AS done, ROUND(AVG(r.best)) AS average FROM users u
+    LEFT JOIN (SELECT user_id, MAX(100*score/total) AS best FROM results GROUP BY user_id, lesson_id) r ON r.user_id=u.id
+    WHERE ${where} GROUP BY u.id ORDER BY u.role DESC, CAST(u.class AS INTEGER), u.class, u.name`, ...a);
   const setAvatar = (id, url) => { const old = get('SELECT avatar FROM users WHERE id=?', id).avatar; run('UPDATE users SET avatar=? WHERE id=?', url, id); if (old) removeUnused([old]); };
   const freeLogin = name => { const base = auth.makeLogin(name); let login = base;
     for (let i = 2; get('SELECT 1 FROM users WHERE login=? UNION SELECT 1 FROM requests WHERE login=?', login, login); i++) login = base + i;
@@ -340,9 +343,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       run('DELETE FROM videos WHERE id=?', id); removeUnused([v.url]);
       return { ok: true };
     }],
-    ['GET', '/api/admin/students', 'teacher', ({ user }) => ({ students: all(`SELECT u.id, u.name, u.class, u.login, u.avatar, COUNT(r.best) AS done, ROUND(AVG(r.best)) AS average FROM users u
-        LEFT JOIN (SELECT user_id, MAX(100*score/total) AS best FROM results GROUP BY user_id, lesson_id) r ON r.user_id=u.id
-        WHERE u.role='student' AND u.track=? GROUP BY u.id ORDER BY CAST(u.class AS INTEGER), u.class, u.name`, user.track) })],
+    ['GET', '/api/admin/students', 'teacher', ({ user }) => ({ students: people("u.role='student' AND u.track=?", user.track) })],
     ['GET', '/api/admin/students/:id', 'teacher', ({ id, user }) => profile(myStudent(id, user))],
     ['DELETE', '/api/admin/students/:id/avatar', 'teacher', ({ id, user }) => { myStudent(id, user); setAvatar(id, ''); return { ok: true }; }],
     ['GET', '/api/admin/requests', 'teacher', ({ user }) => ({ requests: all(`SELECT q.id, q.name, q.class, q.login, q.at,
@@ -414,6 +415,13 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       run('DELETE FROM sessions WHERE user_id=?', user.id);
       const s = auth.createSession(db, user.id);
       return { ok: true, _session: s };
+    }],
+    // Operator hamma profilni ko'radi, lekin hech narsani o'zgartira olmaydi
+    ['GET', '/api/support/people', 'support', () => ({ people: people("u.role<>'support'") })],
+    ['GET', '/api/support/people/:id', 'support', ({ id }) => {
+      const u = get("SELECT * FROM users WHERE id=? AND role<>'support'", id); if (!u) throw new HttpError(404, 'Profil topilmadi');
+      const base = u.role === 'student' ? profile(u) : { id: u.id, name: u.name, class: u.class, login: u.login, track: u.track, avatar: u.avatar, students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND track=?", u.track).n };
+      return { ...base, role: u.role, chat: !!get('SELECT 1 FROM chats WHERE user_id=? AND asked IS NOT NULL', id) };
     }],
     ...sert.routes, ...support.routes,
   ].map(([m, p, role, fn]) => ({ m, role, fn, re: new RegExp('^' + p.replace(':id', '(?<id>\\d{1,12})') + '$') }));

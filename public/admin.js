@@ -1,7 +1,7 @@
 import { h, api, toast, act, picClass, passwordForm, uploadFile, badge, loadRequests } from './ui.js';
 
 import { SERT_TABS, sertAdmin } from './sert.js';
-import { avatar, progress } from './profile.js';
+import { avatar, progress, peopleList } from './profile.js';
 
 let who = null;
 const TABS = [['darslar', 'Darslar'], ['oquvchilar', "O'quvchilar"], ['natijalar', 'Natijalar'], ['videolar', 'Videolar'], ['kitoblar', 'Kitoblar'], ['parol', 'Parolim']];
@@ -133,22 +133,14 @@ function requests(changed) {
 async function students(box) {
   const ta = h('textarea', { rows: 8, placeholder: 'Aliyev Vali 8-A\nKarimova Nodira 8-A\nToshmatov Jasur 9-B' });
   const cls = h('input', { placeholder: 'masalan, 8-A yoki 1-guruh', maxlength: 10 });
-  const out = h('div'), list = h('div'), find = h('input', { type: 'search', placeholder: 'Ism yoki login', 'aria-label': "O'quvchini qidirish", oninput: () => show() });
-  let all = [];
-  const card = (s, i) => h('a', { class: 'card person', href: '#/ustoz/oquvchi/' + s.id, style: { '--i': i } }, avatar(s, { size: 'lg' }), h('strong', {}, s.name), h('code', {}, s.login),
-    h('small', { class: 'muted' }, s.done ? `${s.done} ta test, o'rtacha ${s.average}%` : 'Hali test ishlamagan'));
-  function show() {
-    const q = find.value.trim().toLowerCase(), hit = all.filter(s => (s.name + ' ' + s.login).toLowerCase().includes(q));
-    list.replaceChildren(...[...new Set(hit.map(s => s.class))].map(c => { const g = hit.filter(s => s.class === c); return h('section', {}, h('h2', {}, c, h('small', { class: 'muted' }, ` ${g.length} ta o'quvchi`)), h('div', { class: 'people' }, g.map(card))); }));
-    if (!hit.length) list.replaceChildren(h('p', { class: 'empty' }, all.length ? 'Bunday o\'quvchi topilmadi.' : "Hali o'quvchi yo'q. Yuqoridagi tugma bilan qo'shing."));
-  }
-  const draw = async () => { all = (await api('GET', '/api/admin/students')).students; show(); };
-  box.replaceChildren(requests(draw), h('div', { class: 'noprint' }, field("O'quvchini qidirish", find), h('details', { class: 'adder' }, h('summary', {}, "+ O'quvchi qo'shish"), h('form', { class: 'panel', onsubmit: act(async () => {
+  const out = h('div'), cards = peopleList('#/ustoz/oquvchi/', "Hali o'quvchi yo'q. Yuqoridagi tugma bilan qo'shing.");
+  const draw = async () => cards.set((await api('GET', '/api/admin/students')).students);
+  box.replaceChildren(requests(draw), h('div', { class: 'noprint' }, cards.find, h('details', { class: 'adder' }, h('summary', {}, "+ O'quvchi qo'shish"), h('form', { class: 'panel', onsubmit: act(async () => {
     const r = await api('POST', '/api/admin/students/import', { text: ta.value, class: cls.value });
     out.replaceChildren(...[r.added.length > 0 && credentials(r.added), r.errors.length > 0 && h('div', { class: 'panel' }, h('h3', {}, `Qo'shilmadi (${r.errors.length} ta)`), h('ul', {}, r.errors.map(e => h('li', {}, `${e.line}: ${e.why}`))))].filter(Boolean));
     ta.value = r.errors.map(e => e.line).join('\n'); out.scrollIntoView(); await draw();
   }) }, field("Har qatorga bitta o'quvchi: familiya, ism, sinf yoki guruh (8-A, 1-guruh). Excel'dan ham nusxalab qo'yish mumkin.", ta), field("Hammasi bir sinf yoki guruhdan bo'lsa, shu yerga yozing", cls),
-  h('button', { type: 'submit', class: 'primary' }, 'Login va parol yaratish')))), out, h('div', { class: 'noprint' }, list));
+  h('button', { type: 'submit', class: 'primary' }, 'Login va parol yaratish')))), out, h('div', { class: 'noprint' }, cards.list));
   await draw();
 }
 

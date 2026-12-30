@@ -13,7 +13,7 @@ Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Y
 - **Darslar**: dars qo'shish va tahrirlash. Rasm yuklab, ustiga bosib nuqta qo'yasiz. Kamida 3 nuqtali rasm "Joyini top" o'yiniga o'zi qo'shiladi.
 - **Ikki profil**: `ustoz` oddiy guruhlar, `ustoz.sertifikat` sertifikatga tayyorlanuvchilar uchun. Har biri faqat o'z o'quvchilarini ko'radi. O'quvchilar bo'limidagi tugma o'quvchini boshqa profilga o'tkazadi. Darslar, videolar va kitoblar umumiy.
 - **Sertifikat ustozi**: Imtihonlar (yozma ishni baholash), O'sish (kim qaysi bo'limda qiynalyapti), Savollar (qo'shish, tahrirlash), Konspekt.
-- **Profil** (yuqori o'ngdagi belgi): rasm qo'yish, natijalarni ko'rish, parolni almashtirish. O'quvchining rasmini o'zi va ustozi ko'radi, nojo'ya rasmni ustoz olib tashlay oladi.
+- **Profil** (yuqori o'ngdagi belgi): rasm qo'yish, natijalarni ko'rish, parolni almashtirish. O'quvchining rasmini o'zi, ustozi va operator ko'radi, nojo'ya rasmni ustoz olib tashlay oladi.
 - **O'quvchilar**: hamma o'quvchining profil kartochkasi. Ustiga bossangiz, to'liq natijalari ochiladi. Yangi o'quvchi uchun ro'yxatni joylang (`Aliyev Vali 8-A`, har qatorda bittadan). Login va parollar yaratiladi, ularni darhol chop eting: keyin ko'rib bo'lmaydi, faqat yangilash mumkin.
 - **Yangi arizalar**: o'quvchi kirish sahifasida o'zi ro'yxatdan o'tadi va login oladi, lekin siz O'quvchilar bo'limida tasdiqlamaguningizcha kira olmaydi. Tasdiqlashdan oldin ism va sinfni to'g'rilash mumkin. Ariza o'quvchi tanlagan yo'nalishga qarab `ustoz` yoki `ustoz.sertifikat` profiliga tushadi.
 - **Natijalar**: har bir o'quvchining eng yaxshi test natijasi.
@@ -24,7 +24,7 @@ Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Y
 
 - Har bir o'quvchi va ustozda pastki o'ngda **Jarvis** tugmasi bor. U faqat saytdan foydalanishni tushuntiradi. Javoblari `lib/jarvis.js` faylida, yozishmalar tashqi xizmatga yuborilmaydi.
 - Foydalanuvchi "operator" deb yozsa yoki tugmani bossa, suhbat **support** hisobiga tushadi. Operator o'sha hisob bilan kirib, "Murojaatlar"da javob beradi va oxirida suhbatni yakunlaydi.
-- Operator faqat o'zi chaqirilgan suhbatlarni ko'radi. Ustoz paneli, natijalar va parollarga kira olmaydi.
+- Operator "Profillar"da hamma o'quvchi va ustozlarni (rasm, login, natijalar) ko'radi, lekin hech narsani o'zgartira olmaydi va parollarni ko'rmaydi. Suhbatlardan faqat o'zi chaqirilganlarini o'qiydi.
 
 Proyektorda: `←` `→` varaqlash, `H` nomlarni yashirish, `Esc` yopish.
 
