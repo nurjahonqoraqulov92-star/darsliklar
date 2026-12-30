@@ -50,6 +50,7 @@ Doimiy diskli server (VPS) kerak. Sayt oldida HTTPS beradigan proksi (Caddy yoki
 | `DATA_DIR` | Baza va yuklangan fayllar papkasi (doimiy diskda bo'lsin) |
 | `TRUST_PROXY=1` | HTTPS proksi ortida **albatta** yoqing. Sayt shunda faqat `127.0.0.1` da tinglaydi, cookie faqat HTTPS'da yuboriladi. Proksisiz yoqmang |
 | `IP_HEADER` | Ixtiyoriy: proksi foydalanuvchi manzilini qaysi sarlavhada berishi. Railway'da o'zi `X-Real-IP` bo'ladi. Noto'g'ri bo'lsa, parol terish chegarasi ishlamaydi |
+| `ACCOUNTS` | Vaqtinchalik: hisoblarni ko'chirish. `node scripts/hisoblar.js` chiqargan maxfiy matn, faqat bo'sh bazada bir marta o'qiladi, keyin o'chiriladi |
 | `HOST` | Ixtiyoriy: tinglanadigan manzil (masalan, Docker ichida `0.0.0.0`) |
 | `TEACHER_PASSWORD` | Ixtiyoriy: ustozning birinchi paroli |
 | `SERT_PASSWORD` | Ixtiyoriy: sertifikat ustozining birinchi paroli |

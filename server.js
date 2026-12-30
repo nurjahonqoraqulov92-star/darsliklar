@@ -4,7 +4,7 @@ import { pipeline } from 'node:stream/promises';
 import { Transform } from 'node:stream';
 import { randomBytes } from 'node:crypto';
 import path from 'node:path';
-import { openDb, seed, saveLesson, tx } from './lib/db.js';
+import { openDb, seed, saveLesson, tx, importAccounts } from './lib/db.js';
 import * as auth from './lib/auth.js';
 import { sertRoutes, seedSert } from './lib/sert.js';
 import { supportRoutes } from './lib/support.js';
@@ -20,13 +20,14 @@ const SRC_RE = /^\/(img|uploads)\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp|gif)$/;
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const bad = msg => new HttpError(400, msg);
 
-export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, ipHeader = 'x-forwarded-for', teacherPassword, sertPassword, supportPassword, limits = {} }) {
+export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, ipHeader = 'x-forwarded-for', teacherPassword, sertPassword, supportPassword, accounts, limits = {} }) {
   const maxImage = limits.image ?? 10 * MB, maxPdf = limits.pdf ?? 150 * MB, maxVideo = limits.video ?? 2048 * MB;
   const db = openDb(dataDir);
   // Yuklash paytida server o'chib qolgan bo'lsa, chala fayllar qoladi
   for (const f of readdirSync(path.join(dataDir, 'uploads'))) if (f.endsWith('.tmp')) try { unlinkSync(path.join(dataDir, 'uploads', f)); } catch {}
   seed(db, contentDir);
   seedSert(db);
+  const imported = importAccounts(db, accounts);
   let firstPassword = null, firstSertPassword = null, firstSupport = null;
   if (!db.prepare("SELECT 1 FROM users WHERE role='teacher'").get()) {
     firstPassword = teacherPassword || auth.randomPassword(10);
@@ -546,7 +547,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     });
   });
   server.requestTimeout = 3 * 3600e3; // katta video sekin internetda ham yuklansin
-  return { server, db, routes, firstPassword, firstSertPassword, firstSupport, tests, close: () => new Promise(r => { clearInterval(timer); server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
+  return { server, db, routes, imported, firstPassword, firstSertPassword, firstSupport, tests, close: () => new Promise(r => { clearInterval(timer); server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
@@ -560,10 +561,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     // Railway foydalanuvchi manzilini X-Real-IP da beradi, X-Forwarded-For oxirida esa o'zining oraliq serveri turadi
     ipHeader: (process.env.IP_HEADER || (process.env.RAILWAY_ENVIRONMENT_ID ? 'x-real-ip' : 'x-forwarded-for')).toLowerCase(),
     teacherPassword: process.env.TEACHER_PASSWORD,
-    sertPassword: process.env.SERT_PASSWORD, supportPassword: process.env.SUPPORT_PASSWORD,
+    sertPassword: process.env.SERT_PASSWORD, supportPassword: process.env.SUPPORT_PASSWORD, accounts: process.env.ACCOUNTS,
   });
   app.server.listen(port, host, () => {
     console.log(`Sayt ishlayapti: http://localhost:${port}`);
+    if (app.imported) console.log(`${app.imported} ta hisob ko'chirildi. Endi ACCOUNTS o'zgaruvchisini o'chiring.`);
     if (app.firstPassword) console.log(`\nUSTOZ UCHUN (faqat bir marta ko'rinadi, yozib oling)\n  Login: ustoz\n  Parol: ${app.firstPassword}\n`);
     if (app.firstSertPassword) console.log(`\nSERTIFIKAT USTOZI UCHUN (faqat bir marta ko'rinadi)\n  Login: ustoz.sertifikat\n  Parol: ${app.firstSertPassword}\n`);
     if (app.firstSupport) console.log(`\nOPERATOR (SUPPORT) UCHUN (faqat bir marta ko'rinadi)\n  Login: ${app.firstSupport.login}\n  Parol: ${app.firstSupport.password}\n`);

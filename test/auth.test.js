@@ -1,3 +1,4 @@
+import { exportAccounts } from '../lib/db.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { start } from './helper.js';
@@ -83,4 +84,14 @@ test("o'quvchi parolini o'zi almashtiradi", async () => {
     let last; for (let i = 0; i < 30; i++) last = (await st('POST', '/api/password', { current: 'xato', next: 'yana-yangi-1' })).status;
     assert.equal(last, 429);
   } finally { await s.stop(); }
+});
+
+test('hisoblar boshqa serverga ko\'chadi: eski parollar ishlaydi, bor bazaga tegilmaydi', async () => {
+  const a = await start(); let b, c;
+  try {
+    const st = await a.addStudent('Aliyev Vali 8-A'), text = exportAccounts(a.app.db);
+    b = await start({ accounts: text, teacherPassword: undefined, sertPassword: undefined, supportPassword: undefined }); assert.equal(b.app.imported, 4); assert.ok(!b.app.firstPassword && !b.app.firstSertPassword && !b.app.firstSupport);
+    for (const [l, p] of [['ustoz', 'ustoz-parol-1'], ['ustoz.sertifikat', 'sert-parol-1'], ['support', 'support-parol-1'], [st.cred.login, st.cred.password]]) assert.equal((await b.client().login(l, p)).status, 200, l);
+    await b.stop(true); c = await start({ dataDir: b.dir, accounts: text }); b = null; assert.equal(c.app.imported, 0); assert.equal(c.app.db.prepare('SELECT COUNT(*) AS n FROM users').get().n, 4);
+  } finally { await a.stop(); await b?.stop(); await c?.stop(); }
 });
