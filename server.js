@@ -20,7 +20,7 @@ const SRC_RE = /^\/(img|uploads)\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp|gif)$/;
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const bad = msg => new HttpError(400, msg);
 
-export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, teacherPassword, sertPassword, supportPassword, limits = {} }) {
+export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, ipHeader = 'x-forwarded-for', teacherPassword, sertPassword, supportPassword, limits = {} }) {
   const maxImage = limits.image ?? 10 * MB, maxPdf = limits.pdf ?? 150 * MB, maxVideo = limits.video ?? 2048 * MB;
   const db = openDb(dataDir);
   // Yuklash paytida server o'chib qolgan bo'lsa, chala fayllar qoladi
@@ -470,7 +470,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
 
   async function handle(req, res) {
     let url; try { url = new URL(req.url, 'http://x'); } catch { throw bad("Manzil noto'g'ri"); }
-    const fwd = trustProxy ? (req.headers['x-forwarded-for'] ?? '').split(',').pop().trim() : '';
+    const fwd = trustProxy ? String(req.headers[ipHeader] ?? '').split(',').pop().trim() : '';
     const ip = auth.ipKey(fwd || req.socket.remoteAddress);
     const secure = trustProxy && req.headers['x-forwarded-proto'] === 'https';
     const cookie = s => `sid=${s.token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${s.maxAge}${secure ? '; Secure' : ''}`;
@@ -557,6 +557,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const app = await createApp({
     dataDir: process.env.DATA_DIR || path.join(ROOT, 'data'),
     trustProxy: process.env.TRUST_PROXY === '1',
+    // Railway foydalanuvchi manzilini X-Real-IP da beradi, X-Forwarded-For oxirida esa o'zining oraliq serveri turadi
+    ipHeader: (process.env.IP_HEADER || (process.env.RAILWAY_ENVIRONMENT_ID ? 'x-real-ip' : 'x-forwarded-for')).toLowerCase(),
     teacherPassword: process.env.TEACHER_PASSWORD,
     sertPassword: process.env.SERT_PASSWORD, supportPassword: process.env.SUPPORT_PASSWORD,
   });

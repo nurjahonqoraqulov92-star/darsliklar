@@ -63,6 +63,11 @@ test('parol terish: bir vaqtda yuborilsa ham, IPv6 manzil almashtirilsa ham cheg
   assert.equal(ipKey('::ffff:10.0.0.1'), '10.0.0.1'); assert.equal(ipKey('2001:0db8:0001:0002:a:b:c:d'), ipKey('2001:db8:1:2::9')); assert.notEqual(ipKey('2001:db8:1:3::9'), ipKey('2001:db8:1:2::9')); assert.equal(ipKey('::1'), '0:0:0:0');
 });
 
+test('proksi manzilni X-Real-IP da bersa, shu ishlatiladi', async () => {
+  const s = await start({ trustProxy: true, ipHeader: 'x-real-ip' });
+  try { const st = []; for (let i = 0; i < 10; i++) st.push((await json(s, '/api/login', { login: 'ustoz', password: 'x' }, { 'x-real-ip': '9.9.9.9', 'x-forwarded-for': '9.9.9.9, 10.0.0.' + i })).status); assert.deepEqual(st.slice(7), [401, 429, 429]); } finally { await s.stop(); }
+});
+
 test('oson parol, chala so\'rov, o\'yin va yozish chegarasi, sarlavhalar', async () => {
   for (const p of ['12345678', '87654321', '00000000', 'password', 'Parol123', 'qwerty123', 'qwertyui', 'abcdabcd', '12341234', 'aliyev.vali']) assert.ok(weakPassword(p, 'aliyev.vali'), p);
   for (const p of ['parol-parol', 'yurak-tomir-7', 'k7m2xq9p', 'ustoz-parol-1']) assert.ok(!weakPassword(p, 'aliyev.vali'), p);
