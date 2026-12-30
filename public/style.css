@@ -69,6 +69,8 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 5rem}
 .pic{position:relative;max-width:100%}.pic img{max-height:68vh;width:auto;max-width:100%}
 .vector{width:min(100%,850px)}.vector img{width:100%;height:auto;max-height:none}
 .dot{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;min-height:0;padding:0;border-radius:50%;background:var(--dot);color:#fff;border:2px solid #fff;font-size:.88rem;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 5px #0006}
+/* Bosilganda ham markazda qolsin: umumiy button:active nuqtani barmoq ostidan siljitib yuboradi */
+button.dot:not(:disabled):active{transform:translate(-50%,-50%) scale(.9)}
 .dot:hover{background:#a82c1e;border-color:#fff}.dot.on{background:var(--ink);width:40px;height:40px;z-index:2}
 .side{padding:1.1rem;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:.7rem}figcaption{font-weight:700;font-size:1.1rem;line-height:1.3}
 .names{display:flex;flex-wrap:wrap;gap:.35rem}.name{min-height:36px;padding:.2em .65em;font-size:.93rem;font-weight:500;gap:.4em}.name b{color:var(--dot)}.name.on{background:var(--ink);color:#fff}.name.on b{color:#ffb4a8}
@@ -94,7 +96,7 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 5rem}
 
 .split{display:grid;grid-template-columns:1fr 280px;gap:2rem;align-items:start}
 .board ol{padding:0;margin:.8rem 0;list-style:none;counter-reset:n}.board li{counter-increment:n;display:flex;gap:.6rem;padding:.5rem .6rem;border-bottom:1px solid var(--line)}.board li::before{content:counter(n);color:var(--soft);min-width:1.4em}.board li span{flex:1}.board .me{background:var(--mint);border-radius:12px}.board li:nth-child(-n+3)::before{background:var(--sun);color:#4d3500;border-radius:50%;width:1.7em;height:1.7em;min-width:0;display:grid;place-items:center;font-weight:700;font-size:.9em}.board li:nth-child(2)::before{background:#d5dde2}.board li:nth-child(3)::before{background:#f0b98a}
-.gamebar{overflow:hidden;background:linear-gradient(var(--sun),var(--sun)) 0 100%/calc(var(--done,0)*100%) 5px no-repeat var(--card);transition:background-size .4s var(--out);border:1px solid var(--line);border-radius:var(--r);padding:.6rem 1.1rem;margin:.5rem 0 1rem;position:sticky;top:64px;z-index:4}.ask{flex:1;font-size:1.2rem;min-width:200px;min-height:3.2em;display:flex;align-items:center;flex-wrap:wrap;gap:0 .35em;margin:0}.ask.ok{color:var(--ok)}.ask.no{color:#a3271e}.clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:3.5em;text-align:right}
+.gamebar{overflow:hidden;background:linear-gradient(var(--sun),var(--sun)) 0 100%/calc(var(--done,0)*100%) 5px no-repeat var(--card);transition:background-size .4s var(--out);border:1px solid var(--line);border-radius:var(--r);padding:.6rem 1.1rem;margin:.5rem 0 1rem;position:sticky;top:64px;z-index:4}.ask{flex:1;font-size:1.2rem;min-width:200px;height:3.2em;line-height:1.35;display:flex;align-items:center;margin:0}.ask.ok{color:var(--ok)}.ask.no{color:#a3271e}.clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:3.5em;text-align:right}
 .game{border:1px solid var(--line);border-radius:var(--r)}.game .pic img{max-height:62vh}.game .vector{width:min(100%,calc(62vh*1.42))}.game .vector img{max-height:none}
 .blank{background:#fff;border:5px solid var(--dot)}.blank:hover{background:#ffd9d3;border-color:var(--dot)}.hit{background:#1c9c62!important;border-color:#fff!important}.miss{background:#222!important}
 .finish{text-align:center;max-width:460px;margin:2rem auto}.big{font-size:5rem;font-weight:800;line-height:1;color:var(--green);margin:0}.finish .board{text-align:left;margin-top:2rem}
@@ -179,15 +181,18 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 5rem}
 @media(max-width:560px){.chat-box{inset:0;width:auto;height:100dvh;border-radius:0}#chat .open{right:.8rem;bottom:.8rem;padding:.35rem}#chat .open .t{display:none}#chat .new{position:absolute;top:-.3rem;right:-.2rem}.talk{height:calc(100dvh - 215px)}}
 @media print{#chat{display:none}}
 
+@media(max-width:560px){.ask{flex-basis:100%;height:78px;font-size:1.12rem}.ask.ok,.ask.no{font-size:1rem}}
+
 /* ---------- Harakatlar ---------- */
 .enter .hero-text>*,.enter>.head,.enter .admin{animation:rise .55s var(--out) both}.enter .hero-text>:nth-child(2){animation-delay:.07s}.enter .hero-text>:nth-child(n+3){animation-delay:.14s}
 .enter .scene{animation:pop .7s var(--out) .05s both}.login-art .scene{animation:pop .7s var(--out) both}
 .enter .card{animation:rise .5s var(--out) calc(.08s + min(var(--i),11)*.055s) backwards}
 .enter .me-pic{animation:pop .6s var(--spring) both}.enter .fig,.enter .video{animation:rise .6s var(--out) .15s backwards}
-.dot{animation:dot .45s var(--spring) calc(.25s + var(--i,0)*.045s) backwards;transition:background .2s,width .2s var(--spring),height .2s var(--spring)}
+.dot{--in:dot .45s var(--spring) calc(.25s + var(--i,0)*.045s) backwards;animation:var(--in);transition:background .2s,width .2s var(--spring),height .2s var(--spring)}
 .fig:not(.seen) .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--dot);animation:ripple 2.4s ease-out calc(1s + var(--i,0)*.16s) infinite backwards;pointer-events:none}
 .pic.edit .dot{animation:none}
-.dot.hit{animation:hit .5s var(--spring)}.dot.miss{animation:shake .45s}.ask.no{animation:shake .45s}
+/* --in ro'yxatda qoladi, aks holda belgi olinganda nuqta yo'qolib, qaytadan paydo bo'ladi */
+.dot.hit{animation:var(--in),hit .5s var(--spring)}.dot.miss{animation:var(--in),shake .45s}.ask.no{animation:shake .45s}
 .swap{animation:rise .35s var(--out)}.quiz .ok .right{animation:nod .45s var(--spring)}.quiz .no .wrong{animation:shake .45s}
 .quiz input{transition:transform .2s var(--spring)}.quiz input:checked{transform:scale(1.2)}
 .from-right{animation:right .45s var(--out)}.from-left{animation:left .45s var(--out)}

@@ -247,7 +247,7 @@ async function play(id) {
   const tick = setInterval(() => { clock.textContent = Math.round((Date.now() - t0) / 1000) + ' s'; }, 500);
   cleanup = () => clearInterval(tick);
   const dots = g.spots.map((s, i) => h('button', { type: 'button', class: 'dot blank', 'aria-label': `${i + 1}-nuqta`, style: { left: s.x + '%', top: s.y + '%', '--i': i }, onclick: () => choose(s, i) }));
-  const say = () => { ask.className = 'ask'; ask.replaceChildren('Toping: ', h('strong', {}, queue[n].label)); prog.textContent = `${n + 1} / ${queue.length}`; prog.parentElement?.style.setProperty('--done', n / queue.length); };
+  const say = () => { ask.className = 'ask'; ask.replaceChildren(h('span', {}, 'Toping: ', h('strong', {}, queue[n].label))); prog.textContent = `${n + 1} / ${queue.length}`; prog.parentElement?.style.setProperty('--done', n / queue.length); };
   async function choose(s) {
     if (wait) return; wait = true;
     const target = queue[n], ok = s.id === target.id;
@@ -256,7 +256,7 @@ async function play(id) {
     right.classList.add('hit'); if (!ok) mine.classList.add('miss');
     streak = ok ? streak + 1 : 0;
     if (ok) { const plus = h('span', { class: 'plus', 'aria-hidden': 'true', style: { left: s.x + '%', top: s.y + '%' } }, streak > 2 ? `${streak} ta ketma-ket!` : '+100'); right.after(plus); setTimeout(() => plus.remove(), 1000); }
-    ask.className = 'ask ' + (ok ? 'ok' : 'no'); ask.replaceChildren(ok ? "To'g'ri! " : `Yo'q, bu ${s.label}. `, ok ? target.info : h('strong', {}, target.label + ' yashil nuqtada.'));
+    ask.className = 'ask ' + (ok ? 'ok' : 'no'); ask.replaceChildren(h('span', {}, ok ? "To'g'ri! " : `Yo'q, bu ${s.label}. `, ok ? target.info : h('strong', {}, target.label + ' yashil nuqtada.')));
     await new Promise(r => setTimeout(r, ok ? 700 : 1800));
     right.classList.remove('hit'); mine.classList.remove('miss');
     if (!ask.isConnected) return;

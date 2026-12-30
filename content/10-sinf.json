@@ -180,8 +180,8 @@
        "info": "Ichki suyuqlik. Krebs sikli shu yerda boradi."
       },
       {
-       "x": 16.8,
-       "y": 52.9,
+       "x": 21.8,
+       "y": 50,
        "label": "Mitoxondriya DNKsi",
        "info": "Mitoxondriyaning o'z halqasimon DNKsi."
       },
@@ -192,8 +192,8 @@
        "info": "ATF hosil qiluvchi ferment."
       },
       {
-       "x": 85,
-       "y": 47.1,
+       "x": 77,
+       "y": 35.7,
        "label": "Ribosoma",
        "info": "Mitoxondriyaning ayrim oqsillarini sintezlaydi."
       }
