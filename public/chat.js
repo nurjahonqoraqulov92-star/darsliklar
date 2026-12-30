@@ -48,7 +48,7 @@ function build() {
     sub.textContent = op ? (d.online ? 'Operator hozir saytda' : 'Operator hali kirmagan') : "Saytdan foydalanishni o'rgataman";
     const picks = list => h('div', { class: 'picks' }, list.map(c => h('button', { type: 'button', onclick: () => say(c).catch(e => toast(e.message, true)) }, c)));
     log.replaceChildren(
-      h('div', { class: 'msg' }, h('p', {}, "Salom! Men Jarvisman, saytda nima qilishni o'rgataman. Savolingizni yozing yoki tanlang.\nParolingizni bu yerga yozmang."), !d.messages.length && picks(d.chips)),
+      h('div', { class: 'msg' }, h('p', {}, "Salom! Men Jarvisman, saytda nima qilishni o'rgataman. Savolingizni yozing yoki tanlang.\nParolingizni bu yerga yozmang."), !d.messages.some(m => m.who === 'user') && picks(d.chips)),
       ...d.messages.map(m => m.who === 'user' ? h('div', { class: 'msg mine' }, h('p', {}, m.text), h('small', {}, clock(m.at)))
         : h('div', { class: 'msg ' + m.who }, h('p', {}, m.text), (m.links || (m === last && !op && m.operator)) && h('div', { class: 'row' },
           (m.links ?? []).map(([href, t]) => h('a', { class: 'btn', href, onclick: () => { if (innerWidth <= 560) close(); } }, t)),
@@ -65,7 +65,7 @@ function build() {
     finally { busy = false; temp.forEach(t => t.remove()); }
   }
   async function load() { const d = await api('GET', '/api/chat'); if (!busy && root.isConnected) draw(d); }
-  async function unread() { const { unread: n } = await api('GET', '/api/chat/unread').catch(() => ({ unread: 0 })); fresh.textContent = n; fresh.hidden = !n; opener.setAttribute('aria-label', n ? `Jarvis: operatordan ${n} ta yangi javob` : "Jarvis: yordam so'rash"); }
+  async function unread() { const { unread: n } = await api('GET', '/api/chat/unread').catch(() => ({ unread: 0 })); fresh.textContent = n; fresh.hidden = !n; opener.setAttribute('aria-label', n ? `Jarvis: ${n} ta yangi xabar` : "Jarvis: yordam so'rash"); }
   function open() { if (!box.hidden) return; box.hidden = false; opener.hidden = true; fresh.hidden = true; load().then(() => { log.scrollTop = log.scrollHeight; }).catch(e => toast(e.message, true)); ta.focus(); }
   function close() { box.hidden = true; opener.hidden = false; opener.focus(); }
   function tick() { if (document.hidden || busy) return; beat++; if (!box.hidden) load().catch(() => {}); else if (beat % 5 === 0) unread(); }

@@ -20,6 +20,18 @@ Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Y
 - **Videolar**: o'z video darsingizni yuklash (MP4 yoki WebM, 2 GB gacha) yoki YouTube havolasini qo'yish. Darsga biriktirilsa, dars sahifasida ham chiqadi.
 - **Kitoblar**: PDF yuklash yoki havola qo'yish. Faqat tarqatishga huquqingiz bor fayllarni yuklang.
 
+## Testlar (PDF, vaqt bilan)
+
+1. **Ustoz paneli → Testlar → Yangi test qo'yish.** PDF tanlang (60 sahifagacha), boshlanish va tugash vaqtini, guruhlarni belgilang. Guruh belgilanmasa, test shu ustozning hamma o'quvchilariga ochiladi.
+2. Kalitni joylang: `ABCDA…` yoki `1-A 2-C 36-mitoz`. Bitta testda variantli (A–F gacha) va yozma javobli savollar aralash bo'la oladi. Yozma javobning bir nechta to'g'ri yozilishi `;` bilan ajratiladi.
+3. O'quvchi menyudagi **Testlar**da PDF'ni sayt oynasida ko'rib, javobni yonidagi varaqaga belgilaydi. Topshirguncha javobni o'zgartirsa bo'ladi, keyin qayta ishlab bo'lmaydi.
+4. Vaqt tugagach javoblar qabul qilinmaydi. Topshirilmagan, lekin belgilangan javoblar ham hisoblanadi. Natija va xatolar shundan keyin ochiladi, Jarvis har bir o'quvchi va ustozga chatda xabar yozadi.
+5. Natijalar jadvalida har bir o'quvchining rasmi, ismi (profiliga havola), holati, bali va xato savollari turadi. Kalit tuzatilsa, ballar o'zi qayta hisoblanadi.
+
+- Vaqt serverning soati bo'yicha yuradi. Kompyuter uxlab qolsa, sayt ham, test ham to'xtaydi.
+- Xabar sayt ichida chiqadi, yopiq telefonga bildirishnoma bormaydi.
+- Tugagan testni uzaytirib bo'lmaydi: to'g'ri javoblar ochilib bo'lgan.
+
 ## Yordam: Jarvis va operator
 
 - Har bir o'quvchi va ustozda pastki o'ngda **Jarvis** tugmasi bor. U faqat saytdan foydalanishni tushuntiradi. Javoblari `lib/jarvis.js` faylida, yozishmalar tashqi xizmatga yuborilmaydi.
@@ -67,6 +79,10 @@ Saytni to'xtatib, `data/` papkasini boshqa joyga nusxalang. Darslar, o'quvchilar
 ## GitHub va maxfiylik
 
 `data/` papkasi (o'quvchilar ro'yxati, parollar, profil rasmlari, yuklangan fayllar) `.gitignore` orqali GitHub'dan chetda qoladi. Uni qo'lda ham qo'shmang. Kodda parol yo'q: ustoz parollari birinchi ishga tushishda yaratiladi.
+
+## Boshqa manbalar
+
+- `public/vendor/pdfjs/`: Mozilla pdf.js 6.5.438 (Apache 2.0, litsenziyalari shu papkada). Ustozning brauzeri PDF sahifalarini u bilan rasmga aylantiradi, o'quvchi faqat rasmlarni oladi.
 
 ## Rasm va shriftlar
 

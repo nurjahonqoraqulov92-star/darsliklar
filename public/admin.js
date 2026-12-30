@@ -2,9 +2,10 @@ import { h, api, toast, act, picClass, passwordForm, uploadFile, badge, loadRequ
 
 import { SERT_TABS, sertAdmin } from './sert.js';
 import { avatar, progress, peopleList } from './profile.js';
+import { testsAdmin, testEditor } from './tests.js';
 
 let who = null;
-const TABS = [['darslar', 'Darslar'], ['oquvchilar', "O'quvchilar"], ['natijalar', 'Natijalar'], ['videolar', 'Videolar'], ['kitoblar', 'Kitoblar'], ['parol', 'Parolim']];
+const TABS = [['darslar', 'Darslar'], ['testlar', 'Testlar'], ['oquvchilar', "O'quvchilar"], ['natijalar', 'Natijalar'], ['videolar', 'Videolar'], ['kitoblar', 'Kitoblar'], ['parol', 'Parolim']];
 const gradeSelect = (v, props = {}) => { const s = h('select', props, [5, 6, 7, 8, 9, 10, 11].map(g => h('option', { value: String(g) }, `${g}-sinf`))); s.value = String(v); return s; };
 const field = (label, el) => h('label', { class: 'field' }, h('span', {}, label), el);
 
@@ -14,8 +15,8 @@ export async function admin(main, tab, arg, me) {
   tab ??= tabs[0][0];
   const box = h('div', { class: 'admin' });
   main.replaceChildren(h('div', { class: 'head' }, h('h1', {}, sert ? 'Sertifikat ustozi paneli' : 'Ustoz paneli')),
-    h('nav', { class: 'tabs' }, tabs.map(([k, t]) => h('a', { href: '#/ustoz/' + k, 'aria-current': k === tab || (tab === 'dars' && k === 'darslar') || (tab === 'oquvchi' && k === 'oquvchilar') ? 'page' : undefined }, t, k === 'oquvchilar' && badge()))), box);
-  await ({ ...(sert ? sertAdmin : {}), darslar: lessonsTab, dars: editor, oquvchilar: students, oquvchi: student, natijalar: results, videolar: videos, kitoblar: books, parol: async b => b.replaceChildren(passwordForm(who.login)) }[tab] ?? lessonsTab)(box, arg);
+    h('nav', { class: 'tabs' }, tabs.map(([k, t]) => h('a', { href: '#/ustoz/' + k, 'aria-current': k === tab || (tab === 'dars' && k === 'darslar') || (tab === 'test' && k === 'testlar') || (tab === 'oquvchi' && k === 'oquvchilar') ? 'page' : undefined }, t, k === 'oquvchilar' && badge()))), box);
+  await ({ ...(sert ? sertAdmin : {}), darslar: lessonsTab, dars: editor, testlar: testsAdmin, test: testEditor, oquvchilar: students, oquvchi: student, natijalar: results, videolar: videos, kitoblar: books, parol: async b => b.replaceChildren(passwordForm(who.login)) }[tab] ?? lessonsTab)(box, arg);
 }
 
 async function lessonsTab(box) {
@@ -155,7 +156,7 @@ async function student(box, id) {
         h('button', { onclick: act(async () => { if (!confirm(`${p.name} ${to} profilga o'tkazilsinmi? Login, parol va natijalari saqlanadi, lekin u endi ${to} ustozi ro'yxatida bo'ladi.`)) return; await api('PUT', `/api/admin/students/${id}/track`, {}); toast("O'tkazildi"); back(); }) }, to === 'oddiy' ? "Oddiyga o'tkazish" : "Sertifikatga o'tkazish"),
         p.avatar && h('button', { onclick: act(async () => { if (!confirm(`${p.name}ning profil rasmi olib tashlansinmi?`)) return; await api('DELETE', `/api/admin/students/${id}/avatar`); toast('Rasm olib tashlandi'); await student(box, id); }) }, 'Rasmni olib tashlash'),
         h('button', { class: 'danger', onclick: act(async () => { if (!confirm(`${p.name} va uning barcha natijalari o'chirilsinmi?`)) return; await api('DELETE', '/api/admin/students/' + id); toast("O'quvchi o'chirildi"); back(); }) }, "O'chirish")))),
-    out, h('div', { class: 'noprint' }, progress(p)));
+    out, h('div', { class: 'noprint' }, progress(p, '#/ustoz/testlar/')));
 }
 
 async function results(box) {

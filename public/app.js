@@ -4,6 +4,7 @@ import { scene } from './scenes.js';
 import { sertPage } from './sert.js';
 import { avatar, myProfile, peoplePage } from './profile.js';
 import { syncChat, loadChats, supportPage } from './chat.js';
+import { syncTests, testBadge, testsPage, watchTests } from './tests.js';
 
 const main = document.getElementById('main'), top = document.getElementById('top');
 let me = null, cleanup = null;
@@ -17,7 +18,7 @@ const go = hash => { location.hash = hash; };
 const link = (href, cls, ...k) => h('a', { href, class: cls }, ...k);
 
 function drawTop() {
-  syncChat(me);
+  syncChat(me); syncTests(me);
   document.body.classList.toggle('guest', !me);
   if (!me) { top.replaceChildren(); return; }
   const cur = location.hash, sert = me.track === 'sertifikat', operator = me.role === 'support';
@@ -28,7 +29,8 @@ function drawTop() {
       operator && item('#/murojaat', 'Murojaatlar', cur === '' || cur.startsWith('#/murojaat'), badge()),
       operator && item('#/profillar', 'Profillar', cur.startsWith('#/profillar')),
       sert && item('#/sert', 'Sertifikat', cur === '' || cur.startsWith('#/sert')),
-      item('#/', 'Darslar', !/^#\/(oyin|kitob|video|ustoz|hisob|sert|murojaat|profillar)/.test(cur) && !((sert || operator) && cur === '')),
+      item('#/', 'Darslar', !/^#\/(oyin|kitob|video|ustoz|hisob|sert|murojaat|profillar|testlar)/.test(cur) && !((sert || operator) && cur === '')),
+      me.role === 'student' && item('#/testlar', 'Testlar', cur.startsWith('#/testlar'), testBadge()),
       item('#/oyin', 'Joyini top', cur.startsWith('#/oyin')),
       item('#/kitoblar', 'Kitoblar', cur.startsWith('#/kitob')),
       item('#/videolar', 'Videolar', cur.startsWith('#/video')),
@@ -280,6 +282,7 @@ async function play(id) {
 /** Menyudagi qizil raqam. */
 function watch() {
   if (me.role === 'teacher') loadRequests().catch(() => {});
+  if (me.role === 'student') watchTests().catch(() => {});
   if (me.role === 'support') loadChats().catch(() => {});
 }
 
@@ -297,6 +300,7 @@ export async function route() {
     else if (page === 'oyin') await (a ? play(a) : gameMenu());
     else if (page === 'kitoblar') await books();
     else if (page === 'videolar') await videos(a);
+    else if (page === 'testlar' && me.role === 'student') await testsPage({ main, me, hero, route, setCleanup: f => { cleanup = f; } }, a);
     else if (page === 'hisob') await myProfile({ main, me, hero, onChange: drawTop });
     else if (me.role === 'support' && page === 'profillar') await peoplePage(main, a);
     else if (me.role === 'support' && (page === 'murojaat' || page === undefined || page === '')) await supportPage({ main, go, setCleanup: f => { cleanup = f; } }, a);

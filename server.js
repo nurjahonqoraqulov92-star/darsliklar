@@ -8,10 +8,12 @@ import { openDb, seed, saveLesson, tx } from './lib/db.js';
 import * as auth from './lib/auth.js';
 import { sertRoutes, seedSert } from './lib/sert.js';
 import { supportRoutes } from './lib/support.js';
+import { testRoutes } from './lib/tests.js';
 
 const ROOT = import.meta.dirname;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2' };
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2',
+  '.mjs': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm', '.ttf': 'font/ttf', '.pfb': 'application/octet-stream' };
 const MB = 1024 * 1024;
 const SRC_RE = /^\/(img|uploads)\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp|gif)$/;
 
@@ -96,7 +98,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   function removeUnused(urls) {
     for (const u of new Set(urls)) {
       if (!u.startsWith('/uploads/')) continue;
-      if (get('SELECT 1 FROM images WHERE src=?', u) || get('SELECT 1 FROM textbooks WHERE url=?', u) || get('SELECT 1 FROM videos WHERE url=?', u) || get('SELECT 1 FROM users WHERE avatar=?', u)) continue;
+      if (get('SELECT 1 FROM images WHERE src=?', u) || get('SELECT 1 FROM textbooks WHERE url=?', u) || get('SELECT 1 FROM videos WHERE url=?', u) || get('SELECT 1 FROM users WHERE avatar=?', u) || get('SELECT 1 FROM tests WHERE instr(pages, ?)', u)) continue;
       try { unlinkSync(path.join(dataDir, 'uploads', path.basename(u))); } catch {}
     }
   }
@@ -184,6 +186,8 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   }
 
   const support = supportRoutes({ db, tx, all, get, run, str, HttpError });
+  const tests = testRoutes({ db, tx, all, get, run, str, list, bad, HttpError, removeUnused, notice: support.notice });
+  const timer = setInterval(() => { try { tests.tick(); } catch (e) { console.error(e); } }, 15e3); timer.unref();
   const sert = sertRoutes({ db, all, get, run, str, list, bad, HttpError, removeUnused, limits });
 
   function profile(u) {
@@ -192,7 +196,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       grades: all('SELECT l.grade, COUNT(*) AS total, SUM(EXISTS(SELECT 1 FROM results r WHERE r.lesson_id=l.id AND r.user_id=?)) AS done FROM lessons l GROUP BY l.grade ORDER BY l.grade', u.id),
       average: best.length ? Math.round(best.reduce((a, r) => a + r.best, 0) / best.length) : null, recent: best.slice(0, 8),
       game: get('SELECT COALESCE(SUM(s),0) AS score, COUNT(*) AS images FROM (SELECT MAX(score) AS s FROM game_scores WHERE user_id=? GROUP BY image_id)', u.id),
-      sert: u.track === 'sertifikat' ? sert.profile(u.id) : null };
+      tests: tests.results(u.id), sert: u.track === 'sertifikat' ? sert.profile(u.id) : null };
   }
   const people = (where, ...a) => all(`SELECT u.id, u.name, u.class, u.login, u.avatar, u.role, u.track, COUNT(r.best) AS done, ROUND(AVG(r.best)) AS average FROM users u
     LEFT JOIN (SELECT user_id, MAX(100*score/total) AS best FROM results GROUP BY user_id, lesson_id) r ON r.user_id=u.id
@@ -423,7 +427,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       const base = u.role === 'student' ? profile(u) : { id: u.id, name: u.name, class: u.class, login: u.login, track: u.track, avatar: u.avatar, students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND track=?", u.track).n };
       return { ...base, role: u.role, chat: !!get('SELECT 1 FROM chats WHERE user_id=? AND asked IS NOT NULL', id) };
     }],
-    ...sert.routes, ...support.routes,
+    ...sert.routes, ...support.routes, ...tests.routes,
   ].map(([m, p, role, fn]) => ({ m, role, fn, re: new RegExp('^' + p.replace(':id', '(?<id>\\d{1,12})') + '$') }));
 
   function leaders(cls) {
@@ -509,8 +513,9 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       return sendFile(req, res, path.join(dataDir, 'uploads', name), 'private, max-age=86400');
     }
     if (/^\/img\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', 'img', name), 'public, max-age=3600');
+    if (/^\/vendor\/pdfjs\/((wasm|standard_fonts)\/)?[\w-]+(\.[\w-]+)*\.(mjs|js|wasm|ttf|pfb)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', p), 'public, max-age=86400');
     if (/^\/fonts\/[a-z-]+\.(woff2|css)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', 'fonts', name), 'public, max-age=86400');
-    if (['/scenes.js', '/sert.js', '/profile.js', '/chat.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
+    if (['/scenes.js', '/sert.js', '/profile.js', '/chat.js', '/tests.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
     if (p === '/') {
       res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'");
       return sendFile(req, res, path.join(ROOT, 'public', 'index.html'), 'no-cache');
@@ -528,7 +533,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     });
   });
   server.requestTimeout = 3 * 3600e3; // katta video sekin internetda ham yuklansin
-  return { server, db, firstPassword, firstSertPassword, firstSupport, close: () => new Promise(r => { server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
+  return { server, db, firstPassword, firstSertPassword, firstSupport, tests, close: () => new Promise(r => { clearInterval(timer); server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {

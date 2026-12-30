@@ -30,7 +30,7 @@ const meter = p => h('div', { class: 'meter', style: { '--p': p + '%' } });
 const big = (n, t) => h('div', {}, h('b', {}, n), h('span', {}, t));
 
 /** Natijalar: ikkala tomonga bir xil ko'rinadi. */
-export function progress(p) {
+export function progress(p, testLink = '') {
   const total = p.grades.reduce((a, g) => a + g.total, 0), done = p.grades.reduce((a, g) => a + g.done, 0);
   const s = p.sert, started = p.grades.filter(g => g.done);
   return [
@@ -38,6 +38,7 @@ export function progress(p) {
       s && big(s.n ? Math.round(100 * s.ok / s.n) + '%' : '–', `sertifikat mashqi, ${s.n} ta javob`), s && big(s.best === null ? '–' : `${s.best} / 40`, `eng yaxshi sinov, ${s.exams} ta imtihon`)),
     h('section', { class: 'panel' }, h('h2', {}, "Sinflar bo'yicha"), started.length ? h('div', { class: 'bars short' }, started.map(g => h('div', {}, h('span', {}, `${g.grade}-sinf`), meter(100 * g.done / g.total), h('b', {}, `${g.done} / ${g.total}`)))) : h('p', { class: 'muted' }, 'Hali birorta mavzu testi ishlanmagan.')),
     s?.n > 0 && h('section', { class: 'panel' }, h('h2', {}, "Sertifikat bo'limlari"), h('div', { class: 'bars' }, s.blocks.filter(b => b.stat).map(b => { const k = Math.round(100 * b.stat.ok / b.stat.n); return h('div', {}, h('span', {}, b.name), meter(k), h('b', {}, k + '%')); }))),
+    p.tests?.length > 0 && h('section', { class: 'panel' }, h('h2', {}, 'Ustoz testlari'), h('ul', { class: 'rows tight' }, p.tests.map(t => h('li', {}, h(testLink ? 'a' : 'span', { class: 'grow', href: testLink ? testLink + t.id : undefined }, t.title), h('small', { class: 'muted' }, when(t.ends)), h('span', { class: 'score ' + tone(100 * t.right / t.total) }, `${t.right} / ${t.total}`))))),
     p.recent.length > 0 && h('section', { class: 'panel' }, h('h2', {}, 'Oxirgi testlar'), h('ul', { class: 'rows tight' }, p.recent.map(r => h('li', {}, h('a', { class: 'grow', href: '#/dars/' + r.lesson_id }, r.title), h('small', { class: 'muted' }, when(r.at)), h('span', { class: 'score ' + tone(r.best) }, r.best + '%'))))),
   ];
 }
@@ -97,7 +98,7 @@ export async function myProfile({ main, me, hero, onChange }) {
     h('div', { class: 'profile' }, h('div', {}, operator
       ? [h('section', { class: 'facts' }, big(String(p.waiting), 'ochiq murojaat')), h('p', {}, h('a', { class: 'btn', href: '#/murojaat' }, 'Murojaatlar'))]
       : staff ? [h('section', { class: 'facts' }, big(String(p.students), "o'quvchi"), big(String(p.lessons), 'dars'), big(String(p.videos), 'video')), h('p', {}, h('a', { class: 'btn', href: '#/ustoz/oquvchilar' }, "O'quvchilar profillari"))]
-      : progress(p)),
+      : progress(p, '#/testlar/')),
     h('div', {}, !operator && h('section', { class: 'panel help' }, h('h2', {}, 'Yordam kerakmi?'), h('p', {}, "Saytda biror narsani tushunmasangiz, Jarvisdan so'rang. U tushuntira olmasa, operatorni chaqirasiz."), h('button', { type: 'button', class: 'primary', onclick: openChat }, "Jarvisdan so'rash")),
-      passwordForm(me.login), h('p', { class: 'muted' }, operator ? '' : staff ? 'Profil rasmingizni operator ham ko\'radi.' : "Profil rasmingizni o'zingiz va ustozingiz va operator ko'radi. Parolni unutsangiz, ustoz yangisini yaratib beradi."))));
+      passwordForm(me.login), h('p', { class: 'muted' }, operator ? '' : staff ? 'Profil rasmingizni operator ham ko\'radi.' : "Profil rasmingizni o'zingiz, ustozingiz va operator ko'radi. Parolni unutsangiz, ustoz yangisini yaratib beradi."))));
 }
