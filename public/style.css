@@ -169,7 +169,7 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 5rem}
 .fig:not(.seen) .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--dot);animation:ripple 2.4s ease-out calc(1s + var(--i,0)*.16s) infinite backwards;pointer-events:none}
 .pic.edit .dot{animation:none}
 .dot.hit{animation:hit .5s var(--spring)}.dot.miss{animation:shake .45s}.ask.no{animation:shake .45s}
-.swap{animation:rise .35s var(--out)}.quiz .ok .right{animation:hit .45s var(--spring)}.quiz .no .wrong{animation:shake .45s}
+.swap{animation:rise .35s var(--out)}.quiz .ok .right{animation:nod .45s var(--spring)}.quiz .no .wrong{animation:shake .45s}
 .quiz input{transition:transform .2s var(--spring)}.quiz input:checked{transform:scale(1.2)}
 .from-right{animation:right .45s var(--out)}.from-left{animation:left .45s var(--out)}
 .scene [class^="sc-"]{transform-box:fill-box;transform-origin:center}
@@ -189,6 +189,7 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 5rem}
 @keyframes read{to{transform:scaleX(1)}}
 @keyframes dot{from{scale:0}}
 @keyframes hit{40%{scale:1.35}}
+@keyframes nod{40%{scale:1.025}}
 @keyframes ripple{from{transform:scale(1);opacity:.8}60%,to{transform:scale(1.9);opacity:0}}
 @keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 @keyframes float{from{opacity:0;translate:0 0}25%{opacity:1;translate:0 -34px}70%{opacity:1}to{opacity:0;translate:0 -64px}}

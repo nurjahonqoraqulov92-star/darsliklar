@@ -442,7 +442,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   }
 
   async function handle(req, res) {
-    const url = new URL(req.url, 'http://x');
+    let url; try { url = new URL(req.url, 'http://x'); } catch { throw bad("Manzil noto'g'ri"); }
     const fwd = trustProxy ? (req.headers['x-forwarded-for'] ?? '').split(',').pop().trim() : '';
     const ip = fwd || req.socket.remoteAddress;
     const secure = trustProxy && req.headers['x-forwarded-proto'] === 'https';
