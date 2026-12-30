@@ -1,0 +1,540 @@
+{
+ "grade": 11,
+ "lessons": [
+  {
+   "title": "Evolyutsiya va uning dalillari",
+   "summary": "Tirik organizmlar uzoq davr davomida o'zgarib kelgan. Buni qanday dalillar ko'rsatadi?",
+   "body": [
+    "## Evolyutsion qarashlar",
+    "- K. Linney: organizmlarni tartibga solgan, qo'sh nomlashni joriy etgan\n- J. B. Lamark: birinchi yaxlit evolyutsion ta'limotni taklif qilgan, lekin harakatlantiruvchi kuchni noto'g'ri tushuntirgan\n- Ch. Darvin: 1859-yilda \"Turlarning kelib chiqishi\" kitobida tabiiy tanlanish nazariyasini asoslagan",
+    "## Dalillar",
+    "- Paleontologik: qazilma va oraliq shakllar. Arxeopteriksda sudralib yuruvchi va qush belgilari bor\n- Solishtirma anatomik: gomologik organlar (odam qo'li, ko'rshapalak qanoti), rudimentlar (ko'richak o'simtasi, dum umurtqalari)\n- Embriologik: umurtqalilar embrionlarining dastlabki bosqichlari o'xshash\n- Molekulyar: yaqin turlarning DNK va oqsillari bir-biriga ko'proq o'xshaydi",
+    "## Gomologik va analogik organlar",
+    "Gomologik organlarning kelib chiqishi bir, vazifasi har xil bo'lishi mumkin. Analogik organlarning vazifasi o'xshash, kelib chiqishi har xil: kapalak va qush qanoti.",
+    "Rasmdagi vyuroklarning tumshug'i turli ovqatga moslashgan."
+   ],
+   "terms": [
+    {
+     "t": "Rudiment",
+     "d": "Dastlabki vazifasini asosan yo'qotgan organ"
+    },
+    {
+     "t": "Atavizm",
+     "d": "Ajdodlar belgisining ayrim shaxslarda paydo bo'lishi"
+    },
+    {
+     "t": "Gomologik organlar",
+     "d": "Kelib chiqishi bir xil organlar"
+    }
+   ],
+   "questions": [
+    [
+     "Arxeopteriks qaysi guruhlar belgisini birlashtiradi?",
+     "Sudralib yuruvchi va qush",
+     "Baliq va baqa",
+     "Qush va sutemizuvchi",
+     "Hasharot va qush"
+    ],
+    [
+     "Analogik organlar qaysi?",
+     "Kapalak va qush qanoti",
+     "Odam qo'li va ot oyog'i",
+     "Kit suzgichi va mushuk oyog'i",
+     "Ko'rshapalak qanoti va odam qo'li"
+    ],
+    [
+     "Odamdagi rudiment qaysi?",
+     "Dum umurtqalari",
+     "Yurak",
+     "Jigar",
+     "Ko'z"
+    ],
+    [
+     "«Turlarning kelib chiqishi» asari muallifi kim?",
+     "Darvin",
+     "Lamark",
+     "Linney",
+     "Kyuvye"
+    ],
+    [
+     "Qazilmalarni qaysi fan o'rganadi?",
+     "Paleontologiya",
+     "Embriologiya",
+     "Sitologiya",
+     "Anatomiya"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/vyuroklar.jpg",
+     "caption": "Galapagos vyuroklari: tumshug'i ovqatiga moslashgan (J. Guld rasmi)",
+     "credit": "John Gould, Public domain, Wikimedia Commons (hajmi kichraytirilgan)"
+    },
+    {
+     "src": "/img/arxeopteriks.jpg",
+     "caption": "Arxeopteriks qazilmasi",
+     "credit": "H. Raab (User: Vesta), CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Tabiiy tanlanish",
+   "summary": "Muhitga yaxshiroq moslashgan organizmlar ko'proq yashab, ko'proq nasl qoldiradi.",
+   "body": [
+    "## Evolyutsiya omillari",
+    "- Irsiy o'zgaruvchanlik: tanlanish uchun material beradi\n- Yashash uchun kurash: tur ichida, turlararo va noqulay muhit bilan\n- Tabiiy tanlanish: evolyutsiyaga yo'nalish beradi\n- Alohidalanish, genlar dreyfi va migratsiya",
+    "## Qayin odimchisi misoli",
+    "Angliyada qayin odimchisi kapalagining och rangli shakli lishaynikli daraxtda yaxshi yashirinadi. Sanoat rivojlanib, daraxtlar qurumdan qoraygach, och kapalaklarni qushlar ko'proq tutgan va to'q rangli shakl ko'paygan. Havo tozalangach, och shakl yana ko'paygan.",
+    "Muhim: kapalaklar rangini o'zi o'zgartirmagan. Ikkala shakl avvaldan bor edi, tanlanish ularning nisbatini o'zgartirgan.",
+    "## Tanlanish shakllari",
+    "- Harakatlantiruvchi: o'zgargan muhitda yangi belgi foydasiga\n- Barqarorlashtiruvchi: o'rtacha belgi saqlanadi\n- Dizruptiv: chetki belgilar foydasiga",
+    "## Hozirgi misol",
+    "Antibiotikni noto'g'ri ishlatganda chidamli bakteriyalar tirik qoladi va ko'payadi."
+   ],
+   "terms": [
+    {
+     "t": "Moslanish",
+     "d": "Organizmning muhitda yashashga yordam beradigan belgisi"
+    },
+    {
+     "t": "Populyatsiya",
+     "d": "Bir hududda yashovchi bir tur vakillari"
+    },
+    {
+     "t": "Yashash uchun kurash",
+     "d": "Organizmlarning o'zaro va muhit bilan murakkab munosabatlari"
+    }
+   ],
+   "questions": [
+    [
+     "Evolyutsiyaga yo'nalish beruvchi omil qaysi?",
+     "Tabiiy tanlanish",
+     "Mutatsiya",
+     "Genlar dreyfi",
+     "Migratsiya"
+    ],
+    [
+     "Qoraygan daraxtda qaysi kapalaklar ko'proq omon qolgan?",
+     "To'q ranglilar",
+     "Och ranglilar",
+     "Ikkalasi teng",
+     "Hech qaysi"
+    ],
+    [
+     "Kapalaklar populyatsiyasida nima o'zgargan?",
+     "Rang shakllari nisbati",
+     "Har bir kapalakning rangi",
+     "Kapalaklarning turi",
+     "Qanotlar soni"
+    ],
+    [
+     "O'rtacha belgini saqlaydigan tanlanish qaysi?",
+     "Barqarorlashtiruvchi",
+     "Harakatlantiruvchi",
+     "Dizruptiv",
+     "Sun'iy"
+    ],
+    [
+     "Evolyutsiyaning boshlang'ich birligi nima?",
+     "Populyatsiya",
+     "Hujayra",
+     "Organ",
+     "Biosfera"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/kapalak-tanlanish.svg",
+     "caption": "Qayin odimchisi: toza va qoraygan daraxtda",
+     "hotspots": [
+      {
+       "x": 25,
+       "y": 28.6,
+       "label": "Och shakl, toza daraxt",
+       "info": "Lishaynik fonida yaxshi yashirinadi. Qushlar kam tutadi."
+      },
+      {
+       "x": 25,
+       "y": 70,
+       "label": "To'q shakl, toza daraxt",
+       "info": "Och fonda aniq ko'rinadi. Qushlar ko'p tutadi."
+      },
+      {
+       "x": 75,
+       "y": 28.6,
+       "label": "Och shakl, qoraygan daraxt",
+       "info": "Qora fonda aniq ko'rinadi. Qushlar ko'p tutadi."
+      },
+      {
+       "x": 75,
+       "y": 70,
+       "label": "To'q shakl, qoraygan daraxt",
+       "info": "Fonga qo'shilib ketadi. Omon qolish ehtimoli yuqori."
+      }
+     ]
+    },
+    {
+     "src": "/img/odimchi.jpg",
+     "caption": "Qayin odimchisi kapalagi",
+     "credit": "Cyndy Sims Parr, CC BY-SA 2.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Odamning kelib chiqishi",
+   "summary": "Fan odam evolyutsiyasini qazilmalar, anatomiya va DNK asosida qanday tushuntiradi?",
+   "body": [
+    "## Odamning tizimdagi o'rni",
+    "Xordalilar tipi → sutemizuvchilar sinfi → primatlar turkumi → odamsimonlar oilasi → Homo avlodi → Homo sapiens (aqlli odam) turi.",
+    "Odam hozirgi maymunlardan kelib chiqmagan: odam va shimpanzening umumiy ajdodi taxminan 6–7 million yil avval yashagan.",
+    "## Asosiy bosqichlar",
+    "- Avstralopiteklar (taxminan 4–2 mln yil avval): tik yurgan, miyasi 400–500 sm³\n- Homo habilis, uquvli odam (2,4–1,5 mln yil avval): tosh qurollar yasagan\n- Homo erectus, tik yuruvchi odam (1,9 mln yil avvaldan): olovdan foydalangan, Afrikadan tashqariga tarqalgan\n- Neandertallar (taxminan 400–40 ming yil avval): sovuqqa moslashgan\n- Homo sapiens (taxminan 300 ming yil avvaldan): nutq, san'at, dehqonchilik",
+    "O'zbekistondagi Teshiktosh g'oridan neandertal bolasining qoldiqlari topilgan.",
+    "## Omillar",
+    "Biologik omillar (mutatsiya, tanlanish) bilan birga ijtimoiy omillar (mehnat, nutq, jamoa) muhim bo'lgan.",
+    "## Irqlar",
+    "Barcha odamlar bitta turga kiradi. Tashqi farqlar yashash muhitiga moslashish bilan bog'liq va aqliy qobiliyatni belgilamaydi."
+   ],
+   "terms": [
+    {
+     "t": "Antropogenez",
+     "d": "Odamning kelib chiqish jarayoni"
+    },
+    {
+     "t": "Tik yurish",
+     "d": "Ikki oyoqda yurish, qo'llarni bo'shatgan"
+    },
+    {
+     "t": "Neandertal",
+     "d": "Yevrosiyoda yashagan qadimgi odam guruhi"
+    }
+   ],
+   "questions": [
+    [
+     "Hozirgi odamlar qaysi turga mansub?",
+     "Homo sapiens",
+     "Homo erectus",
+     "Homo habilis",
+     "Avstralopitek"
+    ],
+    [
+     "Teshiktosh g'oridan kimning qoldig'i topilgan?",
+     "Neandertal bolasining",
+     "Avstralopitekning",
+     "Homo habilisning",
+     "Shimpanzening"
+    ],
+    [
+     "Birinchilardan bo'lib tosh qurol yasagan «uquvli odam» qaysi?",
+     "Homo habilis",
+     "Homo sapiens",
+     "Neandertal",
+     "Kromanyon"
+    ],
+    [
+     "Odam evolyutsiyasining ijtimoiy omili qaysi?",
+     "Mehnat",
+     "Mutatsiya",
+     "Tabiiy tanlanish",
+     "Genlar dreyfi"
+    ],
+    [
+     "Odam va shimpanze qanday bog'langan?",
+     "Umumiy ajdodi bor",
+     "Odam shimpanzedan kelib chiqqan",
+     "Shimpanze odamdan kelib chiqqan",
+     "Hech qanday bog'liqlik yo'q"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/neandertal.jpg",
+     "caption": "Neandertal odamning bosh suyagi",
+     "credit": "Luna04, CC BY 2.5, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Ekotizim va oziq zanjiri",
+   "summary": "Tirik organizmlar va muhit birgalikda ekotizimni hosil qiladi. Energiya unda qanday oqadi?",
+   "body": [
+    "## Ekologik omillar",
+    "- Abiotik: yorug'lik, harorat, namlik\n- Biotik: organizmlarning o'zaro ta'siri\n- Antropogen: odam faoliyati",
+    "## Ekotizim tarkibi",
+    "- Produtsentlar: yashil o'simliklar, organik modda hosil qiladi\n- Konsumentlar: o'txo'r va yirtqich hayvonlar\n- Redutsentlar: bakteriya va zamburug'lar, qoldiqlarni minerallashtiradi",
+    "## Oziq zanjiri",
+    "O't → quyon → tulki → burgut",
+    "Rasmdagi strelkalar energiya yo'nalishini ko'rsatadi. Tabiatda zanjirlar tutashib, oziq to'rini hosil qiladi.",
+    "## Energiya qoidasi",
+    "Har bir keyingi bosqichga energiyaning o'rtacha 10% i o'tadi, qolgani issiqlik bo'lib sarflanadi. 10 000 kJ o'tdan quyonga 1000 kJ, tulkiga 100 kJ, burgutga 10 kJ yetadi. Shuning uchun zanjirlar odatda 4–5 bo'g'indan oshmaydi.",
+    "## Munosabatlar",
+    "- Simbioz: ikkisiga ham foydali (dukkaklilar va tugunak bakteriyalar)\n- Yirtqichlik, parazitlik, raqobat"
+   ],
+   "terms": [
+    {
+     "t": "Produtsent",
+     "d": "Organik modda hosil qiluvchi organizm"
+    },
+    {
+     "t": "Konsument",
+     "d": "Tayyor organik modda bilan oziqlanuvchi"
+    },
+    {
+     "t": "Redutsent",
+     "d": "Organik qoldiqlarni parchalovchi"
+    },
+    {
+     "t": "Trofik daraja",
+     "d": "Oziq zanjiridagi bosqich"
+    }
+   ],
+   "questions": [
+    [
+     "Produtsent qaysi?",
+     "O't",
+     "Quyon",
+     "Tulki",
+     "Zamburug'"
+    ],
+    [
+     "Har bosqichga energiyaning o'rtacha necha foizi o'tadi?",
+     "10%",
+     "50%",
+     "90%",
+     "1%"
+    ],
+    [
+     "O'simlikda 5000 kJ bo'lsa, birinchi tartibli konsumentga qancha o'tadi?",
+     "500 kJ",
+     "50 kJ",
+     "2500 kJ",
+     "5 kJ"
+    ],
+    [
+     "Redutsentlar qaysi?",
+     "Bakteriya va zamburug'lar",
+     "Yirtqichlar",
+     "O'txo'rlar",
+     "Yashil o'simliklar"
+    ],
+    [
+     "Abiotik omil qaysi?",
+     "Harorat",
+     "Yirtqichlik",
+     "Parazitlik",
+     "O'rmonni kesish"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/ekotizim.svg",
+     "caption": "Ekotizim: energiya va moddalar aylanishi",
+     "hotspots": [
+      {
+       "x": 11,
+       "y": 15,
+       "label": "Quyosh",
+       "info": "Ekotizimning asosiy energiya manbai."
+      },
+      {
+       "x": 20.5,
+       "y": 75,
+       "label": "Produtsent (o't)",
+       "info": "Quyosh energiyasini organik moddaga aylantiradi."
+      },
+      {
+       "x": 41.5,
+       "y": 73.6,
+       "label": "I tartibli konsument (quyon)",
+       "info": "O'simlik bilan oziqlanadi."
+      },
+      {
+       "x": 67,
+       "y": 71.4,
+       "label": "II tartibli konsument (tulki)",
+       "info": "O'txo'r hayvon bilan oziqlanadi."
+      },
+      {
+       "x": 72,
+       "y": 26.4,
+       "label": "III tartibli konsument (burgut)",
+       "info": "Oziq zanjirining yuqori bo'g'ini."
+      },
+      {
+       "x": 49,
+       "y": 91.7,
+       "label": "Yomg'ir chuvalchangi",
+       "info": "Qoldiqlarni maydalab, chirishini tezlashtiradi."
+      },
+      {
+       "x": 68.2,
+       "y": 92.9,
+       "label": "Redutsentlar (zamburug' va bakteriyalar)",
+       "info": "Qoldiqlarni parchalab, mineral moddalarni tuproqqa qaytaradi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Biosfera va tabiatni muhofaza qilish",
+   "summary": "Biosfera Yerning hayot tarqalgan qobig'idir. Uning kelajagi inson faoliyatiga ham bog'liq.",
+   "body": [
+    "## Biosfera chegaralari",
+    "Biosfera atmosferaning quyi qismini, butun gidrosferani va litosferaning yuqori qismini egallaydi. Yuqorida hayotni ultrabinafsha nurlar, chuqurlikda yuqori harorat cheklaydi. Biosfera haqidagi ta'limotni V. I. Vernadskiy rivojlantirgan.",
+    "## Moddalar aylanishi",
+    "- Uglerod: fotosintezda yutiladi, nafas olish, chirish va yonishda qaytadi\n- Azot: tugunak bakteriyalar uni o'simlik o'zlashtira oladigan holatga o'tkazadi\n- Suv: bug'lanadi, yog'in bo'lib qaytadi",
+    "## Muammolar",
+    "- Iqlim isishi: karbonat angidrid va metan ko'payishi\n- Ozon qatlamining yemirilishi\n- Suv va havo ifloslanishi, cho'llanish\n- Turlarning yo'qolishi",
+    "Orol dengizining qurishi mintaqamizdagi eng katta ekologik falokatlardan biridir. Qurigan tubiga saksovul ekish qum va tuz ko'chishini kamaytiradi.",
+    "## Muhofaza",
+    "Qo'riqxonalar, milliy bog'lar va Qizil kitob noyob turlarni saqlashga xizmat qiladi. Zomin va Chotqol qo'riqxonalari bunga misol.",
+    "Har birimiz suv va elektrni tejashimiz, chiqindini saralashimiz va daraxt ekishimiz mumkin."
+   ],
+   "terms": [
+    {
+     "t": "Biosfera",
+     "d": "Yerning hayot tarqalgan qobig'i"
+    },
+    {
+     "t": "Noosfera",
+     "d": "Inson aqli yetakchi bo'lgan biosfera bosqichi"
+    },
+    {
+     "t": "Qizil kitob",
+     "d": "Kamayib ketgan turlar ro'yxati"
+    },
+    {
+     "t": "Cho'llanish",
+     "d": "Hosildor yerning yaroqsiz holga kelishi"
+    }
+   ],
+   "questions": [
+    [
+     "Biosfera ta'limotini kim rivojlantirgan?",
+     "Vernadskiy",
+     "Linney",
+     "Mendel",
+     "Virxov"
+    ],
+    [
+     "Issiqxona effektini kuchaytiruvchi gaz qaysi?",
+     "Karbonat angidrid",
+     "Azot",
+     "Kislorod",
+     "Argon"
+    ],
+    [
+     "Orol dengizining qurigan tubiga qaysi o'simlik ekiladi?",
+     "Saksovul",
+     "Sholi",
+     "Olma",
+     "Tok"
+    ],
+    [
+     "Havodagi azotni nima bog'laydi?",
+     "Tugunak bakteriyalar",
+     "Yirtqichlar",
+     "Qushlar",
+     "Moxlar"
+    ],
+    [
+     "Kamayib ketgan turlar qayerga kiritiladi?",
+     "Qizil kitobga",
+     "Gerbariyga",
+     "Atlasga",
+     "Darslikka"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/yer.jpg",
+     "caption": "Yer kosmosdan ko'rinishi (Apollon-17)",
+     "credit": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans, Public domain, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Biotexnologiya",
+   "summary": "Tirik organizmlar va ularning hujayralaridan foydali mahsulot olish yo'llari.",
+   "body": [
+    "## Biotexnologiya nima?",
+    "Biotexnologiya tirik organizmlar, hujayralar yoki fermentlar yordamida kerakli mahsulot olishdir. Non, qatiq va pishloq tayyorlash uning qadimgi ko'rinishlaridir.",
+    "## Yo'nalishlari",
+    "- Mikrobiologik sintez: antibiotik, vitamin, ferment olish\n- Hujayra muhandisligi: to'qima va hujayralarni sun'iy muhitda o'stirish. Bitta o'simlikdan ko'plab sog'lom ko'chat olinadi\n- Gen muhandisligi: genni bir organizmdan boshqasiga ko'chirish",
+    "## Gen muhandisligi bosqichlari",
+    "- Kerakli gen ajratib olinadi\n- Gen vektorga (masalan, plazmidaga) ulanadi\n- Vektor bakteriya yoki boshqa hujayraga kiritiladi\n- Genni qabul qilgan hujayralar tanlab ko'paytiriladi",
+    "Shu usulda odam insulini bakteriya va achitqilarda ishlab chiqariladi.",
+    "## Klonlash va axloqiy savollar",
+    "1996-yilda Dolli ismli qo'zi katta yoshli qo'y hujayrasi yadrosidan foydalanib olingan. Odamni klonlash ko'p davlatlarda taqiqlangan. Yangi usullar xavfsizlik va axloq nuqtayi nazaridan baholanishi kerak."
+   ],
+   "terms": [
+    {
+     "t": "Plazmida",
+     "d": "Bakteriyaning kichik halqasimon DNKsi"
+    },
+    {
+     "t": "Vektor",
+     "d": "Genni hujayraga olib kiruvchi vosita"
+    },
+    {
+     "t": "Klon",
+     "d": "Irsiy jihatdan bir xil hujayra yoki organizm"
+    },
+    {
+     "t": "Transgen organizm",
+     "d": "Boshqa organizm geni kiritilgan organizm"
+    }
+   ],
+   "questions": [
+    [
+     "Genni hujayraga olib kirishda nima ishlatiladi?",
+     "Plazmida",
+     "Ribosoma",
+     "Lizosoma",
+     "Gemoglobin"
+    ],
+    [
+     "Odam insulini bugun asosan qanday olinadi?",
+     "Gen muhandisligi yordamida",
+     "Tuproqdan ajratib",
+     "Havodan sintezlab",
+     "O'simlik urug'idan siqib"
+    ],
+    [
+     "Dolli qaysi hayvon edi?",
+     "Qo'y",
+     "Sigir",
+     "Mushuk",
+     "Ot"
+    ],
+    [
+     "To'qimani sun'iy muhitda o'stirish qaysi yo'nalishga kiradi?",
+     "Hujayra muhandisligi",
+     "Gen muhandisligi",
+     "Paleontologiya",
+     "Ekologiya"
+    ],
+    [
+     "Qadimgi biotexnologik jarayon qaysi?",
+     "Qatiq ivitish",
+     "Tuz qazib olish",
+     "Shisha quyish",
+     "Temir eritish"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/toqima.jpg",
+     "caption": "Sun'iy muhitda o'stirilayotgan o'simlik to'qimalari",
+     "credit": "USDA, Lance Cheung, Public domain, Wikimedia Commons (hajmi kichraytirilgan)"
+    },
+    {
+     "src": "/img/oltin-guruch.jpg",
+     "caption": "Oltin guruch (sariq): gen muhandisligi yordamida beta-karotinga boyitilgan",
+     "credit": "International Rice Research Institute (IRRI), CC BY 2.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  }
+ ]
+}

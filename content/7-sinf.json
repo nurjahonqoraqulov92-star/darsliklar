@@ -1,0 +1,550 @@
+{
+ "grade": 7,
+ "lessons": [
+  {
+   "title": "Bir hujayrali hayvonlar",
+   "summary": "Amyoba, evglena va infuzoriya: bitta hujayra butun organizm vazifasini bajaradi.",
+   "body": [
+    "## Umumiy tavsif",
+    "Bir hujayralilarning tanasi bitta hujayradan iborat, lekin u oziqlanadi, nafas oladi, harakatlanadi va ko'payadi. Ko'pchiligi suvda va nam tuproqda yashaydi.",
+    "## Asosiy vakillari",
+    "- Oddiy amyoba: soxta oyoqlar hosil qilib harakatlanadi va oziqni qamrab oladi\n- Yashil evglena: xivchin bilan suzadi. Yorug'da fotosintez qiladi, qorong'ida tayyor modda bilan oziqlanadi\n- Tufelka infuzoriya: kipriklar bilan harakatlanadi. Unda katta va kichik yadro bor",
+    "Qisqaruvchi vakuola ortiqcha suvni chiqaradi, hazm vakuolasi oziqni hazm qiladi. Noqulay sharoitda ko'pchiligi qalin qobiq bilan o'ralib, sistaga aylanadi.",
+    "## Kasallik qo'zg'atuvchilar",
+    "Bezgak plazmodiysini anofeles chivini yuqtiradi. Ichburug' amyobasi iflos suv va yuvilmagan sabzavot orqali yuqadi."
+   ],
+   "terms": [
+    {
+     "t": "Soxta oyoq",
+     "d": "Amyoba sitoplazmasining vaqtinchalik o'simtasi"
+    },
+    {
+     "t": "Sista",
+     "d": "Noqulay sharoitga chidamli, qobiqli holat"
+    },
+    {
+     "t": "Qisqaruvchi vakuola",
+     "d": "Ortiqcha suvni chiqaruvchi qism"
+    }
+   ],
+   "questions": [
+    [
+     "Amyoba nima yordamida harakatlanadi?",
+     "Soxta oyoqlar",
+     "Kipriklar",
+     "Xivchin",
+     "Suzgichlar"
+    ],
+    [
+     "Yorug'da fotosintez qiladigan qaysi biri?",
+     "Yashil evglena",
+     "Oddiy amyoba",
+     "Tufelka infuzoriya",
+     "Bezgak plazmodiysi"
+    ],
+    [
+     "Bezgakni nima yuqtiradi?",
+     "Anofeles chivini",
+     "Pashsha",
+     "Kana",
+     "Bit"
+    ],
+    [
+     "Infuzoriyada nechta xil yadro bor?",
+     "Ikki xil",
+     "Bir xil",
+     "Uch xil",
+     "Yadrosi yo'q"
+    ],
+    [
+     "Ortiqcha suvni nima chiqaradi?",
+     "Qisqaruvchi vakuola",
+     "Hazm vakuolasi",
+     "Yadro",
+     "Kipriklar"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/amyoba.jpg",
+     "caption": "Oddiy amyoba soxta oyoqlari bilan (mikroskopda)",
+     "credit": "SmallRex, CC BY-SA 4.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    },
+    {
+     "src": "/img/infuzoriya.jpg",
+     "caption": "Infuzoriya (Paramecium) mikroskopda",
+     "credit": "Barfooz at the English Wikipedia, CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Chuvalchanglar",
+   "summary": "Yassi, to'garak va halqali chuvalchanglar tuzilishi va hayoti bilan farq qiladi.",
+   "body": [
+    "## Uch guruh",
+    "- Yassi chuvalchanglar: tanasi yassi. Oq planariya erkin yashaydi, jigar qurti va tasmasimon chuvalchanglar parazit\n- To'garak chuvalchanglar: tanasi ipsimon, bo'g'imsiz. Askarida va bolalar gijjasi parazit\n- Halqali chuvalchanglar: tanasi halqalarga bo'lingan. Yomg'ir chuvalchangi va zuluk shu guruhga kiradi",
+    "## Yomg'ir chuvalchangi",
+    "Teri orqali nafas oladi, shuning uchun terisi doim nam bo'lishi kerak. Qon aylanish tizimi yopiq. Tanasidagi tukchalar yer qazishda tayanch bo'ladi. Kamar qismi ko'payishda pilla hosil qiladi.",
+    "U tuproqni yumshatadi va chirindiga boyitadi. Shuning uchun dehqonning do'sti deyiladi.",
+    "## Gijjalardan saqlanish",
+    "- Ovqatdan oldin qo'lni yuvish\n- Sabzavot va mevani yuvib yeyish\n- Go'shtni yaxshilab pishirish\n- Tirnoqni kalta olib yurish"
+   ],
+   "terms": [
+    {
+     "t": "Parazit",
+     "d": "Boshqa organizm hisobiga yashovchi organizm"
+    },
+    {
+     "t": "Germafrodit",
+     "d": "Bir vaqtda ham erkak, ham urg'ochi jinsiy organi bor organizm"
+    },
+    {
+     "t": "Regeneratsiya",
+     "d": "Yo'qolgan tana qismining tiklanishi"
+    }
+   ],
+   "questions": [
+    [
+     "Yomg'ir chuvalchangi nima orqali nafas oladi?",
+     "Teri",
+     "O'pka",
+     "Jabra",
+     "Traxeya"
+    ],
+    [
+     "Askarida qaysi guruhga kiradi?",
+     "To'garak chuvalchanglar",
+     "Yassi chuvalchanglar",
+     "Halqali chuvalchanglar",
+     "Mollyuskalar"
+    ],
+    [
+     "Qaysi chuvalchang tuproq uchun foydali?",
+     "Yomg'ir chuvalchangi",
+     "Askarida",
+     "Jigar qurti",
+     "Bolalar gijjasi"
+    ],
+    [
+     "Zuluk qaysi guruhga mansub?",
+     "Halqali chuvalchanglar",
+     "Yassi chuvalchanglar",
+     "To'garak chuvalchanglar",
+     "Hasharotlar"
+    ],
+    [
+     "Gijja yuqishining oldini nima oladi?",
+     "Qo'lni sovunlab yuvish",
+     "Kam uxlash",
+     "Sovuq suv ichish",
+     "Ko'p yugurish"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/chuvalchang.jpg",
+     "caption": "Kompost chuvalchangi: halqali chuvalchang",
+     "credit": "Rob Hille, CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Hasharotlar",
+   "summary": "Hasharotlar hayvonlarning eng ko'p turli guruhi. Ularni uch juft oyog'idan taniymiz.",
+   "body": [
+    "## Tashqi tuzilishi",
+    "Hasharot tanasi uch bo'limdan iborat: bosh, ko'krak va qorin. Ko'kragida uch juft oyoq, ko'pchiligida ikki juft qanot bor. Tanasi xitinli qoplam bilan himoyalangan. O'rgimchakda esa to'rt juft oyoq bo'ladi, shuning uchun u hasharot emas.",
+    "## Ichki tuzilishi",
+    "Hasharotlar traxeya naychalari bilan nafas oladi. Qon aylanish tizimi ochiq. Ko'zi ko'plab mayda ko'zchalardan tuzilgan murakkab ko'zdir.",
+    "## Rivojlanishi",
+    "- To'liq o'zgarish: tuxum → lichinka → g'umbak → voyaga yetgan hasharot (kapalak, asalari, qo'ng'iz)\n- Chala o'zgarish: tuxum → lichinka → voyaga yetgan hasharot (chigirtka, suvarak, qandala)",
+    "## Ahamiyati",
+    "Asalari o'simliklarni changlatadi va asal beradi. Ipak qurti pilla beradi. Xonqizi shiralarni yeb, ekinni himoya qiladi. Kolorado qo'ng'izi va chigirtka esa ekinga zarar yetkazadi."
+   ],
+   "terms": [
+    {
+     "t": "Traxeya",
+     "d": "Hasharotlarning havo naychalari"
+    },
+    {
+     "t": "G'umbak",
+     "d": "Lichinka va yetuk hasharot orasidagi bosqich"
+    },
+    {
+     "t": "Xitin",
+     "d": "Tashqi skeletni hosil qiluvchi pishiq modda"
+    }
+   ],
+   "questions": [
+    [
+     "Hasharotlarda nechta oyoq bor?",
+     "6 ta",
+     "8 ta",
+     "4 ta",
+     "10 ta"
+    ],
+    [
+     "Hasharotning oyoqlari qayerga birikkan?",
+     "Ko'krakka",
+     "Boshga",
+     "Qoringa",
+     "Qanotga"
+    ],
+    [
+     "Qaysi hasharot to'liq o'zgarish bilan rivojlanadi?",
+     "Kapalak",
+     "Chigirtka",
+     "Suvarak",
+     "Qandala"
+    ],
+    [
+     "Hasharotlar nima bilan nafas oladi?",
+     "Traxeya",
+     "Jabra",
+     "O'pka",
+     "Teri"
+    ],
+    [
+     "O'rgimchak nega hasharot emas?",
+     "To'rt juft oyog'i bor",
+     "U to'r to'qiydi",
+     "U yirtqich",
+     "Unda ko'z yo'q"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/hasharot.svg",
+     "caption": "Hasharotning tashqi tuzilishi (asalari misolida, bir tomoni ko'rinadi)",
+     "hotspots": [
+      {
+       "x": 34,
+       "y": 53.6,
+       "label": "Bosh",
+       "info": "Ko'z, mo'ylov va og'iz organlari joylashgan."
+      },
+      {
+       "x": 29.3,
+       "y": 47.9,
+       "label": "Murakkab ko'z",
+       "info": "Ko'plab mayda ko'zchalardan tuzilgan."
+      },
+      {
+       "x": 24.8,
+       "y": 27.1,
+       "label": "Mo'ylov",
+       "info": "Hid bilish va tuyg'u organi."
+      },
+      {
+       "x": 28,
+       "y": 62.9,
+       "label": "Og'iz organlari",
+       "info": "Asalarida kemirish va so'rishga moslashgan."
+      },
+      {
+       "x": 46.5,
+       "y": 52.1,
+       "label": "Ko'krak",
+       "info": "Oyoq va qanotlar shu bo'limga birikkan."
+      },
+      {
+       "x": 77,
+       "y": 17.1,
+       "label": "Oldingi qanot",
+       "info": "Uchish organi. Tomirlari qanotga mustahkamlik beradi."
+      },
+      {
+       "x": 76.5,
+       "y": 39.3,
+       "label": "Orqa qanot",
+       "info": "Oldingisidan kichikroq, u bilan birga harakatlanadi."
+      },
+      {
+       "x": 72,
+       "y": 57.9,
+       "label": "Qorin",
+       "info": "Hazm, ayirish va ko'payish organlari joylashgan."
+      },
+      {
+       "x": 62,
+       "y": 70.3,
+       "label": "Oyoq",
+       "info": "Bo'g'imlardan tuzilgan. Hammasi bo'lib uch juft."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Baliqlar",
+   "summary": "Baliqning tanasi suvda yashashga moslashgan: suyri shakl, suzgichlar va jabralar.",
+   "body": [
+    "## Suvga moslashish",
+    "Tanasi suyri, ko'pchiligining terisi tangacha va shilimshiq modda bilan qoplangan. Bu suvda ishqalanishni kamaytiradi. Yon chizig'i suv oqimi va tebranishni sezadi.",
+    "## Ichki tuzilishi",
+    "- Nafas olish: jabralar suvda erigan kislorodni oladi\n- Yuragi ikki kamerali: bitta bo'lmacha va bitta qorincha\n- Qon aylanishi: bitta doira\n- Suzgich pufagi: ko'pchilik suyakli baliqlarga kerakli chuqurlikda turishga yordam beradi\n- Tana harorati tashqi muhitga bog'liq",
+    "## Guruhlari",
+    "- Tog'ayli baliqlar: akula, skat. Suzgich pufagi yo'q\n- Suyakli baliqlar: zog'ora, laqqa, cho'rtan",
+    "## Ko'payishi va muhofazasi",
+    "Ko'pchilik baliqlar suvga uvildiriq tashlaydi, urug'lanish tashqi bo'ladi. Orol kurakburuni va bahri baliqlari juda kamayib ketgan va muhofazaga muhtoj."
+   ],
+   "terms": [
+    {
+     "t": "Uvildiriq",
+     "d": "Baliq tuxumlari"
+    },
+    {
+     "t": "Yon chiziq",
+     "d": "Suv harakatini sezuvchi organ"
+    },
+    {
+     "t": "Suzgich pufagi",
+     "d": "Suvda muallaq turishga yordam beruvchi organ"
+    }
+   ],
+   "questions": [
+    [
+     "Baliqning yuragi necha kamerali?",
+     "Ikki",
+     "Uch",
+     "To'rt",
+     "Bir"
+    ],
+    [
+     "Suv oqimini baliq nima bilan sezadi?",
+     "Yon chiziq",
+     "Dum suzgich",
+     "Tangacha",
+     "Jabra qopqog'i"
+    ],
+    [
+     "Qaysi biri tog'ayli baliq?",
+     "Akula",
+     "Zog'ora",
+     "Laqqa",
+     "Cho'rtan"
+    ],
+    [
+     "Baliqda nechta qon aylanish doirasi bor?",
+     "Bitta",
+     "Ikkita",
+     "Uchta",
+     "Umuman yo'q"
+    ],
+    [
+     "Baliq kislorodni qayerdan oladi?",
+     "Suvda erigan kisloroddan",
+     "Faqat havodan",
+     "Oziqdan",
+     "Suv o'simliklari ichidan"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/baliq.svg",
+     "caption": "Baliqning tashqi tuzilishi",
+     "hotspots": [
+      {
+       "x": 18.5,
+       "y": 45,
+       "label": "Ko'z",
+       "info": "Qovog'i yo'q, yaqin masofani yaxshi ko'radi."
+      },
+      {
+       "x": 26.2,
+       "y": 54.3,
+       "label": "Jabra qopqog'i",
+       "info": "Ostidagi jabralarni himoya qiladi."
+      },
+      {
+       "x": 52.5,
+       "y": 22.1,
+       "label": "Orqa suzgich",
+       "info": "Tanani tik holatda tutadi."
+      },
+      {
+       "x": 40,
+       "y": 60,
+       "label": "Ko'krak suzgich",
+       "info": "Burilish va to'xtashga yordam beradi. Juft."
+      },
+      {
+       "x": 47.5,
+       "y": 78.6,
+       "label": "Qorin suzgich",
+       "info": "Muvozanatni saqlaydi. Juft."
+      },
+      {
+       "x": 65.5,
+       "y": 76.4,
+       "label": "Anal suzgich",
+       "info": "Tanani tik holatda tutishga yordam beradi."
+      },
+      {
+       "x": 88,
+       "y": 48.6,
+       "label": "Dum suzgich",
+       "info": "Baliqni oldinga harakatlantiradi."
+      },
+      {
+       "x": 64,
+       "y": 49,
+       "label": "Yon chiziq",
+       "info": "Suv oqimi va tebranishini sezadi."
+      },
+      {
+       "x": 52,
+       "y": 37.9,
+       "label": "Tangachalar",
+       "info": "Tanani himoya qiladi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Qushlar",
+   "summary": "Qushlarning patlari, yengil suyaklari va kuchli mushaklari uchishga moslashgan.",
+   "body": [
+    "## Uchishga moslashish",
+    "- Old oyoqlari qanotga aylangan\n- Tanasi pat bilan qoplangan\n- Suyaklari yengil, ko'plari havo bilan to'lgan\n- To'sh suyagidagi qirraga kuchli uchish mushaklari birikkan\n- Tishlari yo'q, tumshug'i bor",
+    "## Ichki tuzilishi",
+    "Qushlar o'pka va havo xaltalari bilan nafas oladi, shuning uchun nafas olganda ham, chiqarganda ham o'pkadan kislorodga boy havo o'tadi. Yuragi to'rt kamerali, tana harorati doimiy (taxminan 40–42 °C).",
+    "## Ko'payishi",
+    "Qushlar ohak po'choqli tuxum qo'yadi va uni bosib yotadi.",
+    "- Jish ochuvchilar: jo'jasi patsiz va ojiz (kaptar, chumchuq)\n- Jo'ja ochuvchilar: jo'jasi parli, tezda ergashib yuradi (tovuq, o'rdak)",
+    "## Turlari",
+    "Qaldirg'och, laylak kabi qushlar issiq o'lkalarga uchib ketadi. Chumchuq, musicha o'troq yashaydi. Boyo'g'li kemiruvchilarni yeb, ekinni himoya qiladi."
+   ],
+   "terms": [
+    {
+     "t": "Havo xaltalari",
+     "d": "O'pkaga ulangan, nafas olishga yordam beruvchi bo'shliqlar"
+    },
+    {
+     "t": "Kontur pat",
+     "d": "Tanaga shakl beradigan va uchishga xizmat qiladigan pat"
+    },
+    {
+     "t": "Ko'chmanchi qush",
+     "d": "Mavsumga qarab uzoqqa uchib ketadigan qush"
+    }
+   ],
+   "questions": [
+    [
+     "Qushlarning yuragi necha kamerali?",
+     "To'rt",
+     "Uch",
+     "Ikki",
+     "Besh"
+    ],
+    [
+     "Qushlarda qanotga aylangan organ qaysi?",
+     "Old oyoqlar",
+     "Orqa oyoqlar",
+     "Dum",
+     "Bo'yin"
+    ],
+    [
+     "Qaysi qush jo'ja ochuvchi?",
+     "O'rdak",
+     "Kaptar",
+     "Chumchuq",
+     "Qaldirg'och"
+    ],
+    [
+     "Qishda issiq o'lkaga uchib ketadigan qush qaysi?",
+     "Laylak",
+     "Chumchuq",
+     "Musicha",
+     "Qarg'a"
+    ],
+    [
+     "Uchish mushaklari qayerga birikadi?",
+     "To'sh suyagi qirrasiga",
+     "Tumshuqqa",
+     "Dum umurtqalariga",
+     "Boldir suyagiga"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/sassiqpopishak.jpg",
+     "caption": "Sassiqpopishak: O'zbekistonda ham uchraydigan qush",
+     "credit": "Greg Schechter from San Francisco, USA, CC BY 2.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Sutemizuvchilar",
+   "summary": "Bolasini sut bilan boqadigan hayvonlar. Odam ham biologik jihatdan shu sinfga kiradi.",
+   "body": [
+    "## Asosiy belgilari",
+    "- Bolasini sut bilan boqadi\n- Tanasi jun bilan qoplangan\n- Tishlari turlicha: kurak, qoziq va jag' tishlar\n- Yuragi to'rt kamerali, tana harorati doimiy\n- Ko'krak va qorin bo'shlig'ini diafragma ajratadi\n- Bosh miya po'stlog'i yaxshi rivojlangan",
+    "## Ko'payish bo'yicha guruhlari",
+    "- Tuxum qo'yuvchilar: o'rdakburun, yexidna\n- Xaltalilar: kenguru, koala\n- Yo'ldoshlilar: qolgan ko'pchilik sutemizuvchilar",
+    "## Yo'ldoshlilarning turkumlari",
+    "- Kemiruvchilar: sichqon, olmaxon, yumronqoziq\n- Yirtqichlar: bo'ri, tulki, qor qoploni\n- Juft tuyoqlilar: qo'y, sigir, jayron\n- Toq tuyoqlilar: ot, qulon\n- Qo'lqanotlilar: ko'rshapalaklar\n- Primatlar: maymunlar",
+    "Qor qoploni, Buxoro bug'usi va jayron O'zbekistonda muhofaza qilinadi."
+   ],
+   "terms": [
+    {
+     "t": "Diafragma",
+     "d": "Ko'krak va qorin bo'shlig'ini ajratuvchi mushak"
+    },
+    {
+     "t": "Yo'ldosh",
+     "d": "Homila bilan ona organizmini bog'lovchi organ"
+    },
+    {
+     "t": "Kavsh qaytarish",
+     "d": "Oziqni og'izga qaytarib, qayta chaynash"
+    }
+   ],
+   "questions": [
+    [
+     "Faqat sutemizuvchilarga xos belgi qaysi?",
+     "Bolasini sut bilan boqish",
+     "To'rt kamerali yurak",
+     "O'pka bilan nafas olish",
+     "Umurtqa pog'onasi borligi"
+    ],
+    [
+     "Tuxum qo'yuvchi sutemizuvchi qaysi?",
+     "O'rdakburun",
+     "Kenguru",
+     "Ko'rshapalak",
+     "Delfin"
+    ],
+    [
+     "Ko'rshapalak qaysi turkumga kiradi?",
+     "Qo'lqanotlilar",
+     "Kemiruvchilar",
+     "Yirtqichlar",
+     "Primatlar"
+    ],
+    [
+     "Toq tuyoqli hayvon qaysi?",
+     "Ot",
+     "Sigir",
+     "Qo'y",
+     "Jayron"
+    ],
+    [
+     "Diafragma nimani ajratib turadi?",
+     "Ko'krak va qorin bo'shlig'ini",
+     "Yurak bo'lmachalarini",
+     "Bosh va bo'yinni",
+     "Oshqozon va ichakni"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/sutemizuvchilar.jpg",
+     "caption": "Sutemizuvchilar: o'rdakburun, fil, ko'rshapalak, kosatka, karkidon, tipratikan va boshqalar",
+     "credit": "ZKevinTheCat, CC BY 4.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  }
+ ]
+}

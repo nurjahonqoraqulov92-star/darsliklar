@@ -1,0 +1,781 @@
+{
+ "grade": 8,
+ "lessons": [
+  {
+   "title": "Skelet va mushaklar",
+   "summary": "Skelet gavdani tutib turadi, mushaklar esa uni harakatga keltiradi.",
+   "body": [
+    "## Skeletning vazifalari",
+    "Katta odamda odatda 206 ta suyak bor. Skelet tayanch bo'ladi, ichki organlarni himoya qiladi, mushaklar bilan birga harakatni ta'minlaydi. Qizil ilikda qon hujayralari hosil bo'ladi, suyaklarda kalsiy to'planadi.",
+    "## Bo'limlari",
+    "- Bosh skeleti: miya va yuz qismlari\n- Gavda skeleti: umurtqa pog'onasi, 12 juft qovurg'a, to'sh suyagi\n- Qo'l skeleti: yelka kamari, yelka, bilak, tirsak va panja suyaklari\n- Oyoq skeleti: chanoq, son, katta va kichik boldir, panja suyaklari",
+    "Umurtqa pog'onasida 33–34 ta umurtqa bor: 7 bo'yin, 12 ko'krak, 5 bel, 5 dumg'aza va 4–5 dum.",
+    "## Suyaklarning birikishi",
+    "Harakatsiz (bosh suyagi choklari), yarim harakatchan (umurtqalar orasi) va harakatchan (bo'g'imlar) bo'ladi.",
+    "## Mushaklar",
+    "Skelet mushaklari paylar bilan suyakka birikadi. Ular juft ishlaydi: ikki boshli mushak qo'lni bukadi, uch boshli mushak yozadi. To'g'ri o'tirish va jismoniy mashqlar qomatni saqlaydi."
+   ],
+   "terms": [
+    {
+     "t": "Bo'g'im",
+     "d": "Suyaklarning harakatchan birikmasi"
+    },
+    {
+     "t": "Pay",
+     "d": "Mushakni suyakka biriktiradi"
+    },
+    {
+     "t": "Boylam",
+     "d": "Suyakni suyakka biriktiradi"
+    },
+    {
+     "t": "Qizil ilik",
+     "d": "Qon hujayralari hosil bo'ladigan to'qima"
+    }
+   ],
+   "questions": [
+    [
+     "Odamda bo'yin umurtqalari nechta?",
+     "7 ta",
+     "5 ta",
+     "12 ta",
+     "4 ta"
+    ],
+    [
+     "Eng uzun suyak qaysi?",
+     "Son suyagi",
+     "Yelka suyagi",
+     "Boldir suyagi",
+     "Tirsak suyagi"
+    ],
+    [
+     "Bosh suyaklari asosan qanday birikkan?",
+     "Harakatsiz",
+     "Harakatchan",
+     "Yarim harakatchan",
+     "Birikmagan"
+    ],
+    [
+     "Mushakni suyakka nima biriktiradi?",
+     "Pay",
+     "Boylam",
+     "Tog'ay",
+     "Nerv"
+    ],
+    [
+     "Qon hujayralari qayerda hosil bo'ladi?",
+     "Qizil ilikda",
+     "Mushaklarda",
+     "Tog'ayda",
+     "Paylarda"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/skelet.jpg",
+     "caption": "Odam skeleti (old tomondan)",
+     "credit": "Mikael Häggström, Public domain, Wikimedia Commons (hajmi kichraytirilgan)",
+     "hotspots": [
+      {
+       "x": 46.5,
+       "y": 5,
+       "label": "Bosh suyagi",
+       "info": "Miyani himoya qiladi. Pastki jag'dan boshqa suyaklari harakatsiz birikkan."
+      },
+      {
+       "x": 36,
+       "y": 17.6,
+       "label": "O'mrov suyagi",
+       "info": "Kurakni to'sh suyagi bilan bog'laydi."
+      },
+      {
+       "x": 46.5,
+       "y": 23.5,
+       "label": "To'sh suyagi",
+       "info": "Ko'krak qafasining oldingi suyagi."
+      },
+      {
+       "x": 59,
+       "y": 29,
+       "label": "Qovurg'alar",
+       "info": "12 juft. Yurak va o'pkani himoya qiladi."
+      },
+      {
+       "x": 25.5,
+       "y": 25,
+       "label": "Yelka suyagi",
+       "info": "Yelkadan tirsakkacha bo'lgan suyak."
+      },
+      {
+       "x": 18,
+       "y": 43,
+       "label": "Bilak va tirsak suyaklari",
+       "info": "Qo'lning tirsakdan panjagacha qismi."
+      },
+      {
+       "x": 46.5,
+       "y": 37,
+       "label": "Umurtqa pog'onasi",
+       "info": "Gavdaning asosiy tayanchi, 33–34 umurtqadan iborat."
+      },
+      {
+       "x": 57,
+       "y": 41,
+       "label": "Chanoq suyagi",
+       "info": "Gavda og'irligini oyoqlarga uzatadi."
+      },
+      {
+       "x": 38,
+       "y": 58,
+       "label": "Son suyagi",
+       "info": "Odamdagi eng uzun suyak."
+      },
+      {
+       "x": 53,
+       "y": 69,
+       "label": "Tizza qopqog'i",
+       "info": "Tizza bo'g'imini himoya qiladi."
+      },
+      {
+       "x": 52,
+       "y": 80,
+       "label": "Katta boldir suyagi",
+       "info": "Boldirning asosiy tayanch suyagi."
+      },
+      {
+       "x": 37,
+       "y": 95,
+       "label": "Oyoq panjasi",
+       "info": "Yurganda zarbani yumshatadi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yurak va qon aylanishi",
+   "summary": "Yurak qonni butun organizm bo'ylab haydaydi. Uning kameralari va qon yo'lini ko'ramiz.",
+   "body": [
+    "## Yurak",
+    "Yurak ko'krak qafasida, o'rtadan biroz chapda joylashgan. U to'rt kamerali: ikkita bo'lmacha va ikkita qorincha. Tinch holatda daqiqasiga o'rtacha 60–80 marta uradi.",
+    "Rasmda yurak bizga qarab turgan odamniki kabi ko'rsatilgan, shuning uchun uning o'ng tomoni rasmning chap tomonida.",
+    "## Qon aylanish doiralari",
+    "- Katta doira: chap qorincha → aorta → organlar → kovak venalar → o'ng bo'lmacha\n- Kichik doira: o'ng qorincha → o'pka arteriyasi → o'pka → o'pka venalari → chap bo'lmacha",
+    "Kichik doirada qon o'pkada kislorodga to'yinadi. O'pka arteriyasida venoz, o'pka venalarida arterial qon oqadi.",
+    "## Qon tomirlari",
+    "- Arteriyalar: qonni yurakdan olib ketadi, devori qalin\n- Venalar: qonni yurakka olib keladi, ko'pida klapan bor\n- Kapillyarlar: eng ingichka tomirlar, modda almashinuvi shu yerda",
+    "## Qon tarkibi",
+    "- Eritrotsitlar: kislorod tashiydi\n- Leykotsitlar: mikroblardan himoya qiladi\n- Trombotsitlar: qon ivishida qatnashadi\n- Plazma: qonning suyuq qismi"
+   ],
+   "terms": [
+    {
+     "t": "Aorta",
+     "d": "Eng yirik arteriya"
+    },
+    {
+     "t": "Gemoglobin",
+     "d": "Eritrotsitlardagi kislorod tashuvchi oqsil"
+    },
+    {
+     "t": "Puls",
+     "d": "Arteriya devorining yurak urishiga mos tebranishi"
+    }
+   ],
+   "questions": [
+    [
+     "Aorta yurakning qaysi qismidan chiqadi?",
+     "Chap qorinchadan",
+     "O'ng qorinchadan",
+     "Chap bo'lmachadan",
+     "O'ng bo'lmachadan"
+    ],
+    [
+     "Kislorodni qaysi qon hujayralari tashiydi?",
+     "Eritrotsitlar",
+     "Leykotsitlar",
+     "Trombotsitlar",
+     "Limfotsitlar"
+    ],
+    [
+     "Kichik qon aylanish doirasi qayerda tugaydi?",
+     "Chap bo'lmachada",
+     "O'ng bo'lmachada",
+     "Chap qorinchada",
+     "O'ng qorinchada"
+    ],
+    [
+     "Qonni yurakka olib keladigan tomirlar qaysi?",
+     "Venalar",
+     "Arteriyalar",
+     "Kapillyarlar",
+     "Aorta"
+    ],
+    [
+     "O'pka arteriyasida qanday qon oqadi?",
+     "Venoz",
+     "Arterial",
+     "Aralash",
+     "Limfa"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/yurak.svg",
+     "caption": "Yurakning ichki tuzilishi (kesim, oldindan ko'rinish)",
+     "hotspots": [
+      {
+       "x": 33.3,
+       "y": 15.7,
+       "label": "Yuqori kovak vena",
+       "info": "Gavdaning yuqori qismidan venoz qonni olib keladi."
+      },
+      {
+       "x": 33.6,
+       "y": 95.7,
+       "label": "Pastki kovak vena",
+       "info": "Gavdaning pastki qismidan venoz qonni olib keladi."
+      },
+      {
+       "x": 33,
+       "y": 49.3,
+       "label": "O'ng bo'lmacha",
+       "info": "Kovak venalardan venoz qon keladi."
+      },
+      {
+       "x": 39.5,
+       "y": 79.3,
+       "label": "O'ng qorincha",
+       "info": "Venoz qonni o'pka arteriyasiga haydaydi."
+      },
+      {
+       "x": 62,
+       "y": 50,
+       "label": "Chap bo'lmacha",
+       "info": "O'pka venalaridan arterial qon keladi."
+      },
+      {
+       "x": 59.5,
+       "y": 76.4,
+       "label": "Chap qorincha",
+       "info": "Devori eng qalin. Qonni aortaga haydaydi."
+      },
+      {
+       "x": 49.5,
+       "y": 16.4,
+       "label": "Aorta",
+       "info": "Arterial qonni butun tanaga tarqatadi."
+      },
+      {
+       "x": 55.5,
+       "y": 34.3,
+       "label": "O'pka arteriyasi",
+       "info": "Venoz qonni o'pkaga olib boradi."
+      },
+      {
+       "x": 76.5,
+       "y": 47.9,
+       "label": "O'pka venalari",
+       "info": "Kislorodga boy qonni o'pkadan olib keladi."
+      },
+      {
+       "x": 31.8,
+       "y": 66.9,
+       "label": "Uch tavaqali klapan",
+       "info": "Qonning o'ng bo'lmachaga qaytishiga yo'l qo'ymaydi."
+      },
+      {
+       "x": 65.5,
+       "y": 64.7,
+       "label": "Ikki tavaqali klapan",
+       "info": "Qonning chap bo'lmachaga qaytishiga yo'l qo'ymaydi."
+      },
+      {
+       "x": 54.3,
+       "y": 90,
+       "label": "Yurak mushagi (miokard)",
+       "info": "Qisqarib, qonni haydaydi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nafas olish tizimi",
+   "summary": "Havo burundan alveolalargacha qanday yetib boradi va gazlar qanday almashinadi?",
+   "body": [
+    "## Havo yo'li",
+    "Burun bo'shlig'i → halqum → hiqildoq → traxeya → bronxlar → o'pka alveolalari.",
+    "Burunda havo iliydi, namlanadi va changdan tozalanadi. Shuning uchun burun orqali nafas olish foydali. Hiqildoqda tovush paychalari bor. Ovqat yutilganda hiqildoq usti tog'ayi havo yo'lini yopadi.",
+    "## O'pkada gaz almashinuvi",
+    "O'pkada yuz millionlab mayda pufakchalar, alveolalar bor. Ularni kapillyarlar o'rab turadi. Kislorod qonga, karbonat angidrid qondan alveolaga diffuziya yo'li bilan o'tadi.",
+    "## Nafas harakatlari",
+    "- Nafas olish: diafragma pastga tushadi, qovurg'alar ko'tariladi, ko'krak qafasi kengayadi\n- Nafas chiqarish: diafragma ko'tariladi, ko'krak qafasi torayadi",
+    "Nafas markazi uzunchoq miyada joylashgan.",
+    "## Salomatlik",
+    "Chekish alveolalarni yemiradi, o'pka saratoni xavfini oshiradi. Xonani shamollatish, toza havoda yurish va sport o'pka uchun foydali."
+   ],
+   "terms": [
+    {
+     "t": "Alveola",
+     "d": "Gaz almashinadigan o'pka pufakchasi"
+    },
+    {
+     "t": "Diafragma",
+     "d": "Nafas olishda qatnashuvchi asosiy mushak"
+    },
+    {
+     "t": "Diffuziya",
+     "d": "Moddaning ko'p joydan kam joyga o'tishi"
+    }
+   ],
+   "questions": [
+    [
+     "Gaz almashinuvi qayerda boradi?",
+     "Alveolalarda",
+     "Traxeyada",
+     "Bronxlarda",
+     "Hiqildoqda"
+    ],
+    [
+     "Tovush paychalari qayerda joylashgan?",
+     "Hiqildoqda",
+     "Traxeyada",
+     "Burunda",
+     "O'pkada"
+    ],
+    [
+     "Nafas olganda diafragma qanday harakatlanadi?",
+     "Pastga tushadi",
+     "Yuqoriga ko'tariladi",
+     "O'ngga suriladi",
+     "Harakatlanmaydi"
+    ],
+    [
+     "Nafas markazi qayerda?",
+     "Uzunchoq miyada",
+     "Orqa miyada",
+     "Miyachada",
+     "Yurakda"
+    ],
+    [
+     "Alveoladan qonga qaysi gaz o'tadi?",
+     "Kislorod",
+     "Karbonat angidrid",
+     "Is gazi",
+     "Vodorod"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/opka.jpg",
+     "caption": "O'pka va nafas yo'llari",
+     "credit": "Patrick J. Lynch, medical illustrator, CC BY 2.5, Wikimedia Commons (hajmi kichraytirilgan)",
+     "hotspots": [
+      {
+       "x": 49,
+       "y": 6,
+       "label": "Hiqildoq",
+       "info": "Tovush paychalari shu yerda joylashgan."
+      },
+      {
+       "x": 49.5,
+       "y": 25,
+       "label": "Traxeya",
+       "info": "Tog'ay yarim halqalari uni ochiq tutadi."
+      },
+      {
+       "x": 45,
+       "y": 55,
+       "label": "O'ng bosh bronx",
+       "info": "Havoni o'ng o'pkaga olib boradi."
+      },
+      {
+       "x": 58,
+       "y": 48,
+       "label": "Chap bosh bronx",
+       "info": "Havoni chap o'pkaga olib boradi."
+      },
+      {
+       "x": 13,
+       "y": 55,
+       "label": "O'ng o'pka",
+       "info": "Uchta bo'lakdan iborat."
+      },
+      {
+       "x": 88,
+       "y": 60,
+       "label": "Chap o'pka",
+       "info": "Ikkita bo'lakdan iborat, chunki yurak ham joy oladi."
+      },
+      {
+       "x": 26,
+       "y": 76,
+       "label": "Bronxiolalar",
+       "info": "Bronxlarning mayda tarmoqlari. Uchida alveolalar bor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ovqat hazm qilish tizimi",
+   "summary": "Ovqat og'izdan ichakkacha parchalanadi, foydali moddalar qonga so'riladi.",
+   "body": [
+    "## Hazm yo'li",
+    "Og'iz bo'shlig'i → halqum → qizilo'ngach → oshqozon → ingichka ichak → yo'g'on ichak → to'g'ri ichak.",
+    "## Qayerda nima bo'ladi?",
+    "- Og'iz: ovqat maydalanadi, so'lakdagi amilaza kraxmalni parchalay boshlaydi\n- Oshqozon: xlorid kislota mikroblarni o'ldiradi, pepsin oqsilni parchalaydi\n- O'n ikki barmoqli ichak: o't suyuqligi va oshqozon osti bezi shirasi quyiladi\n- Ingichka ichak: hazm tugaydi, foydali moddalar vorsinkalar orqali so'riladi\n- Yo'g'on ichak: asosan suv so'riladi",
+    "## Yirik bezlar",
+    "Jigar o't suyuqligi ishlab chiqaradi va zararli moddalarni zararsizlantiradi. O't yog'larni mayda tomchilarga ajratadi. Oshqozon osti bezi oqsil, yog' va uglevodlarni parchalovchi fermentlar chiqaradi.",
+    "## Sog'lom ovqatlanish",
+    "Ovqatni o'z vaqtida va yaxshi chaynab yeyish, sabzavot va mevani yuvish, shirinlikni kam iste'mol qilish kerak."
+   ],
+   "terms": [
+    {
+     "t": "Ferment",
+     "d": "Moddalarning parchalanishini tezlashtiruvchi oqsil"
+    },
+    {
+     "t": "Vorsinka",
+     "d": "Ingichka ichakdagi so'ruvchi mayda o'simta"
+    },
+    {
+     "t": "O't suyuqligi",
+     "d": "Jigar ishlab chiqaradigan, yog'larni maydalovchi suyuqlik"
+    }
+   ],
+   "questions": [
+    [
+     "Foydali moddalar asosan qayerda so'riladi?",
+     "Ingichka ichakda",
+     "Oshqozonda",
+     "Qizilo'ngachda",
+     "Yo'g'on ichakda"
+    ],
+    [
+     "O't suyuqligini qaysi organ ishlab chiqaradi?",
+     "Jigar",
+     "Oshqozon",
+     "Taloq",
+     "Buyrak"
+    ],
+    [
+     "Pepsin nimani parchalaydi?",
+     "Oqsilni",
+     "Yog'ni",
+     "Kraxmalni",
+     "Tuzni"
+    ],
+    [
+     "Kraxmalning parchalanishi qayerda boshlanadi?",
+     "Og'izda",
+     "Oshqozonda",
+     "Ingichka ichakda",
+     "Yo'g'on ichakda"
+    ],
+    [
+     "Yo'g'on ichakda asosan nima so'riladi?",
+     "Suv",
+     "Oqsil",
+     "Yog'",
+     "Kraxmal"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/hazm.svg",
+     "caption": "Ovqat hazm qilish tizimi",
+     "hotspots": [
+      {
+       "x": 50,
+       "y": 13.6,
+       "label": "Og'iz bo'shlig'i",
+       "info": "Ovqat chaynaladi va so'lak bilan namlanadi."
+      },
+      {
+       "x": 50.8,
+       "y": 29.3,
+       "label": "Qizilo'ngach",
+       "info": "Ovqatni oshqozonga o'tkazadi."
+      },
+      {
+       "x": 35,
+       "y": 47.9,
+       "label": "Jigar",
+       "info": "O't suyuqligi ishlab chiqaradi, zararli moddalarni zararsizlantiradi."
+      },
+      {
+       "x": 40,
+       "y": 57.1,
+       "label": "O't pufagi",
+       "info": "O't suyuqligini to'playdi."
+      },
+      {
+       "x": 59.5,
+       "y": 52.1,
+       "label": "Oshqozon",
+       "info": "Xlorid kislota va pepsin oqsilni parchalaydi."
+      },
+      {
+       "x": 58.5,
+       "y": 65.1,
+       "label": "Oshqozon osti bezi",
+       "info": "Hazm fermentlari va insulin ishlab chiqaradi."
+      },
+      {
+       "x": 50,
+       "y": 84,
+       "label": "Ingichka ichak",
+       "info": "Hazm tugaydi va foydali moddalar qonga so'riladi."
+      },
+      {
+       "x": 65.5,
+       "y": 80,
+       "label": "Yo'g'on ichak",
+       "info": "Suv so'riladi."
+      },
+      {
+       "x": 36.5,
+       "y": 97.6,
+       "label": "Ko'richak o'simtasi (appendiks)",
+       "info": "Ko'richakning ingichka o'simtasi. Yallig'lanishi appenditsit deyiladi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ayirish tizimi",
+   "summary": "Buyraklar qonni tozalaydi, ortiqcha suv va zararli moddalarni siydik bilan chiqaradi.",
+   "body": [
+    "## Ayirish organlari",
+    "Buyraklar, siydik yo'llari, siydik pufagi va siydik chiqarish kanali ayirish tizimini hosil qiladi. O'pka karbonat angidridni, teri esa ter orqali suv va tuzlarni chiqaradi.",
+    "## Buyrakning tuzilishi",
+    "Buyraklar bel sohasida, umurtqa pog'onasining ikki yonida joylashgan, shakli loviyaga o'xshaydi. Tashqi qismi po'stloq, ichki qismi mag'iz deyiladi. Siydik buyrak jomiga yig'iladi.",
+    "## Nefron va siydik hosil bo'lishi",
+    "Buyrakning ish birligi nefron bo'lib, har bir buyrakda 1 millionga yaqin nefron bor.",
+    "- Filtrlanish: kapillyar chigalidan suyuqlik kapsulaga o'tadi va birlamchi siydik hosil bo'ladi (kuniga 150–180 litr)\n- Qayta so'rilish: glyukoza, suv va kerakli tuzlar qonga qaytadi\n- Natijada kuniga 1,5 litrga yaqin ikkilamchi siydik chiqadi",
+    "## Salomatlik",
+    "Yetarli suv ichish, sovuqdan saqlanish va sho'r ovqatni kamaytirish kerak."
+   ],
+   "terms": [
+    {
+     "t": "Nefron",
+     "d": "Buyrakning tuzilish va ish birligi"
+    },
+    {
+     "t": "Birlamchi siydik",
+     "d": "Filtrlanishda hosil bo'lgan suyuqlik"
+    },
+    {
+     "t": "Mochevina",
+     "d": "Oqsillar parchalanishidan hosil bo'ladigan chiqindi"
+    }
+   ],
+   "questions": [
+    [
+     "Buyrakning ish birligi nima?",
+     "Nefron",
+     "Neyron",
+     "Alveola",
+     "Vorsinka"
+    ],
+    [
+     "Birlamchi siydik qanday hosil bo'ladi?",
+     "Qon filtrlanishidan",
+     "Ter bezlaridan",
+     "O't suyuqligidan",
+     "So'lakdan"
+    ],
+    [
+     "Sog'lom odamning siydigida odatda nima bo'lmaydi?",
+     "Glyukoza",
+     "Suv",
+     "Tuzlar",
+     "Mochevina"
+    ],
+    [
+     "Siydik qayerda to'planib turadi?",
+     "Siydik pufagida",
+     "Buyrak po'stlog'ida",
+     "Nefronda",
+     "Jigarda"
+    ],
+    [
+     "Karbonat angidrid asosan qaysi organ orqali chiqadi?",
+     "O'pka",
+     "Buyrak",
+     "Teri",
+     "Jigar"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/buyrak.jpg",
+     "caption": "Buyrakning kesimi",
+     "credit": "Artwork by Holly Fischer, CC BY 3.0, Wikimedia Commons (hajmi kichraytirilgan)",
+     "hotspots": [
+      {
+       "x": 95,
+       "y": 40,
+       "label": "Po'stloq qavati",
+       "info": "Nefronlarning kapsulalari asosan shu yerda."
+      },
+      {
+       "x": 61,
+       "y": 14,
+       "label": "Mag'iz (piramida)",
+       "info": "Siydik yig'uvchi naychalar shu qismda."
+      },
+      {
+       "x": 62,
+       "y": 47,
+       "label": "Buyrak kosachasi",
+       "info": "Piramidadan siydikni qabul qiladi."
+      },
+      {
+       "x": 38,
+       "y": 50,
+       "label": "Buyrak jomi",
+       "info": "Siydik shu yerda yig'iladi."
+      },
+      {
+       "x": 8,
+       "y": 40,
+       "label": "Buyrak arteriyasi",
+       "info": "Tozalanadigan qonni olib keladi."
+      },
+      {
+       "x": 8,
+       "y": 50,
+       "label": "Buyrak venasi",
+       "info": "Tozalangan qonni olib ketadi."
+      },
+      {
+       "x": 27,
+       "y": 75,
+       "label": "Siydik yo'li",
+       "info": "Siydikni siydik pufagiga olib boradi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Asab tizimi va sezgi organlari",
+   "summary": "Miya organizmni boshqaradi, sezgi organlari unga tashqi olamdan xabar yetkazadi.",
+   "body": [
+    "## Asab tizimining qismlari",
+    "- Markaziy asab tizimi: bosh miya va orqa miya\n- Periferik asab tizimi: nervlar va nerv tugunlari",
+    "Nerv hujayrasi neyron deyiladi. Kalta o'simtalari (dendritlar) signalni qabul qiladi, uzun o'simtasi (akson) uzatadi.",
+    "## Bosh miya",
+    "- Katta yarimsharlar: fikrlash, xotira, nutq, sezish\n- Miyacha: muvozanat va harakat aniqligi\n- Uzunchoq miya: nafas olish va yurak ishini boshqarish",
+    "## Refleks",
+    "Refleks organizmning ta'sirga asab tizimi orqali beradigan javobidir. Shartsiz refleks tug'ma (issiqdan qo'lni tortish), shartli refleks hayotda hosil bo'ladi (qo'ng'iroqqa javob).",
+    "## Sezgi organlari",
+    "- Ko'z: nur shox parda, qorachiq va gavhar orqali to'r pardaga tushadi\n- Quloq: tovush nog'ora pardani, eshitish suyakchalarini tebratadi va chig'anoqqa yetadi\n- Burun, til va teri: hid, ta'm va tegishni sezadi",
+    "Uyqu yetarli bo'lsa, xotira va diqqat yaxshilanadi."
+   ],
+   "terms": [
+    {
+     "t": "Neyron",
+     "d": "Nerv hujayrasi"
+    },
+    {
+     "t": "Refleks",
+     "d": "Ta'sirga asab tizimi orqali javob"
+    },
+    {
+     "t": "Akson",
+     "d": "Signalni uzatuvchi uzun o'simta"
+    },
+    {
+     "t": "To'r parda",
+     "d": "Ko'zning yorug'likni sezuvchi qavati"
+    }
+   ],
+   "questions": [
+    [
+     "Muvozanatni miyaning qaysi qismi boshqaradi?",
+     "Miyacha",
+     "Uzunchoq miya",
+     "Ensa bo'lagi",
+     "Orqa miya"
+    ],
+    [
+     "Nerv hujayrasi nima deyiladi?",
+     "Neyron",
+     "Nefron",
+     "Eritrotsit",
+     "Miotsit"
+    ],
+    [
+     "Shartsiz refleks qaysi?",
+     "Issiqdan qo'lni tortish",
+     "Qo'ng'iroqqa turish",
+     "Velosiped haydash",
+     "She'r aytish"
+    ],
+    [
+     "Ko'zning yorug'likni sezuvchi qavati qaysi?",
+     "To'r parda",
+     "Shox parda",
+     "Gavhar",
+     "Rangdor parda"
+    ],
+    [
+     "Nafas olishni miyaning qaysi qismi boshqaradi?",
+     "Uzunchoq miya",
+     "Miyacha",
+     "Katta yarimsharlar",
+     "Peshona bo'lagi"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/miya.jpg",
+     "caption": "Katta yarimsharlar bo'laklari va miyacha (yon tomondan, peshona chapda)",
+     "credit": "Mysid, arrows were added by Was a bee, Public domain, Wikimedia Commons (hajmi kichraytirilgan)",
+     "hotspots": [
+      {
+       "x": 22,
+       "y": 38,
+       "label": "Peshona bo'lagi",
+       "info": "Fikrlash, rejalash, nutq va ixtiyoriy harakatlar."
+      },
+      {
+       "x": 64,
+       "y": 30,
+       "label": "Tepa bo'lagi",
+       "info": "Tegish, og'riq va haroratni sezish."
+      },
+      {
+       "x": 52,
+       "y": 62,
+       "label": "Chakka bo'lagi",
+       "info": "Eshitish va xotira."
+      },
+      {
+       "x": 89,
+       "y": 48,
+       "label": "Ensa bo'lagi",
+       "info": "Ko'rish markazi."
+      },
+      {
+       "x": 72,
+       "y": 82,
+       "label": "Miyacha",
+       "info": "Muvozanat va harakat aniqligi."
+      },
+      {
+       "x": 61,
+       "y": 94,
+       "label": "Miya ustuni",
+       "info": "Miyani orqa miya bilan bog'laydi. Nafas va yurak markazlari shu yerda."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+# Baza, o'quvchilar ma'lumoti va yuklangan fayllar: hech qachon GitHub'ga chiqmaydi
+data/
+*.db
+*.db-*
+zaxira*/
+
+# Parol va kalitlar
+.env
+.env.*
+*.pem
+*.key
+
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

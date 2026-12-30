@@ -1,0 +1,563 @@
+{
+ "grade": 10,
+ "lessons": [
+  {
+   "title": "Oqsillar va hujayraning kimyoviy tarkibi",
+   "summary": "Hujayra suv, mineral tuzlar va organik moddalardan tuzilgan. Ular orasida oqsillar eng ko'p vazifani bajaradi.",
+   "body": [
+    "## Hujayradagi moddalar",
+    "- Suv: hujayra massasining taxminan 70–80%\n- Oqsillar, lipidlar, uglevodlar, nuklein kislotalar\n- Mineral tuzlar",
+    "## Oqsillarning tuzilishi",
+    "Oqsil aminokislotalardan tuzilgan polimer. Oqsillarda 20 xil asosiy aminokislota uchraydi, ular peptid bog'i bilan ulanadi.",
+    "- Birlamchi: aminokislotalar ketma-ketligi\n- Ikkilamchi: spiral yoki taxlam, vodorod bog'lari ushlab turadi\n- Uchlamchi: fazoviy o'ralgan shakl (globula)\n- To'rtlamchi: bir nechta zanjir birikmasi. Rasmdagi gemoglobin to'rtta zanjirdan iborat",
+    "## Vazifalari",
+    "- Fermentlar: reaksiyani tezlashtiradi (amilaza, pepsin)\n- Qurilish: kollagen, keratin\n- Tashish: gemoglobin\n- Himoya: antitelolar\n- Harakat: aktin va miozin",
+    "## Denaturatsiya",
+    "Yuqori harorat, kislota yoki spirt ta'sirida oqsil fazoviy shaklini yo'qotadi. Qaynagan tuxum oqining qotishi bunga misol."
+   ],
+   "terms": [
+    {
+     "t": "Aminokislota",
+     "d": "Oqsilning tuzilish birligi (monomeri)"
+    },
+    {
+     "t": "Peptid bog'i",
+     "d": "Aminokislotalarni ulovchi bog'"
+    },
+    {
+     "t": "Denaturatsiya",
+     "d": "Oqsil fazoviy tuzilishining buzilishi"
+    },
+    {
+     "t": "Ferment",
+     "d": "Biologik katalizator"
+    }
+   ],
+   "questions": [
+    [
+     "Oqsil monomeri nima?",
+     "Aminokislota",
+     "Nukleotid",
+     "Glyukoza",
+     "Yog' kislota"
+    ],
+    [
+     "Gemoglobin qaysi vazifani bajaradi?",
+     "Kislorod tashiydi",
+     "Antitelo hosil qiladi",
+     "Yog'ni parchalaydi",
+     "Energiya zaxiralaydi"
+    ],
+    [
+     "Oqsilning birlamchi tuzilishi nimani bildiradi?",
+     "Aminokislotalar ketma-ketligini",
+     "Zanjirning spiral shaklini",
+     "Globula shaklini",
+     "Zanjirlar sonini"
+    ],
+    [
+     "Tuxum oqining qaynatilganda qotishi nima?",
+     "Denaturatsiya",
+     "Replikatsiya",
+     "Fotosintez",
+     "Osmos"
+    ],
+    [
+     "Hujayrada eng ko'p uchraydigan modda qaysi?",
+     "Suv",
+     "Oqsil",
+     "Yog'",
+     "Glyukoza"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/gemoglobin.jpg",
+     "caption": "Gemoglobin molekulasi: to'rtta zanjir (qizil va ko'k), yashil rangda gem guruhlari",
+     "credit": "Zephyris at English Wikipedia, CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Energiya almashinuvi",
+   "summary": "Hujayra glyukozadan energiyani qanday ajratib oladi va uni ATF ko'rinishida saqlaydi?",
+   "body": [
+    "## Moddalar almashinuvi",
+    "- Assimilyatsiya (plastik almashinuv): murakkab moddalar sintezi, energiya sarflanadi\n- Dissimilyatsiya (energiya almashinuvi): moddalar parchalanadi, energiya ajraladi",
+    "ATF hujayraning universal energiya manbai. Uning fosfat bog'lari uzilganda energiya ajraladi.",
+    "## Uch bosqich",
+    "- Tayyorlov: hazm yo'li va lizosomalarda yirik moddalar parchalanadi. Energiya issiqlik bo'lib tarqaladi\n- Kislorodsiz (glikoliz): sitoplazmada glyukozadan 2 ATF olinadi\n- Kislorodli: mitoxondriyada karbonat angidrid va suv hosil bo'ladi, maktab hisobida 36 ATF olinadi",
+    "Jami bitta glyukozadan 38 ATF deb hisoblanadi. Zamonaviy o'lchovlarda haqiqiy unum kamroq, taxminan 30–32 ATF.",
+    "## Umumiy tenglama",
+    "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energiya",
+    "## Bijg'ish",
+    "Kislorod yetishmasa, mushaklarda sut kislota hosil bo'ladi, achitqilarda esa spirt va karbonat angidrid."
+   ],
+   "terms": [
+    {
+     "t": "ATF",
+     "d": "Hujayradagi universal energiya tashuvchi modda"
+    },
+    {
+     "t": "Glikoliz",
+     "d": "Glyukozaning kislorodsiz parchalanishi"
+    },
+    {
+     "t": "Krista",
+     "d": "Mitoxondriya ichki membranasining burmasi"
+    }
+   ],
+   "questions": [
+    [
+     "Glikoliz qayerda boradi?",
+     "Sitoplazmada",
+     "Yadroda",
+     "Golji majmuasida",
+     "Vakuolada"
+    ],
+    [
+     "Glikolizda bitta glyukozadan nechta ATF sof foyda bo'ladi?",
+     "2 ta",
+     "36 ta",
+     "38 ta",
+     "4 ta"
+    ],
+    [
+     "Kislorodli bosqich qayerda boradi?",
+     "Mitoxondriyada",
+     "Ribosomada",
+     "Lizosomada",
+     "Yadrochada"
+    ],
+    [
+     "Mitoxondriya ichki membranasining burmalari nima?",
+     "Kristalar",
+     "Granalar",
+     "Vorsinkalar",
+     "Xromatidalar"
+    ],
+    [
+     "Kislorod yetishmasa, mushakda nima to'planadi?",
+     "Sut kislota",
+     "Kraxmal",
+     "Kislorod",
+     "Mochevina"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/mitoxondriya.svg",
+     "caption": "Mitoxondriyaning tuzilishi",
+     "hotspots": [
+      {
+       "x": 50,
+       "y": 18.1,
+       "label": "Tashqi membrana",
+       "info": "Silliq, ko'p mayda molekulalarni o'tkazadi."
+      },
+      {
+       "x": 11.2,
+       "y": 50,
+       "label": "Membranalararo bo'shliq",
+       "info": "Bu yerda proton (H⁺) lar to'planadi."
+      },
+      {
+       "x": 88.2,
+       "y": 50,
+       "label": "Ichki membrana",
+       "info": "Nafas olish zanjiri oqsillari shu yerda joylashgan."
+      },
+      {
+       "x": 55,
+       "y": 55.7,
+       "label": "Krista",
+       "info": "Ichki membrana burmasi. Yuzani kengaytiradi."
+      },
+      {
+       "x": 37,
+       "y": 57.1,
+       "label": "Matriks",
+       "info": "Ichki suyuqlik. Krebs sikli shu yerda boradi."
+      },
+      {
+       "x": 16.8,
+       "y": 52.9,
+       "label": "Mitoxondriya DNKsi",
+       "info": "Mitoxondriyaning o'z halqasimon DNKsi."
+      },
+      {
+       "x": 38.6,
+       "y": 34.3,
+       "label": "ATF-sintaza",
+       "info": "ATF hosil qiluvchi ferment."
+      },
+      {
+       "x": 85,
+       "y": 47.1,
+       "label": "Ribosoma",
+       "info": "Mitoxondriyaning ayrim oqsillarini sintezlaydi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Oqsil biosintezi",
+   "summary": "DNKdagi yozuv qanday qilib tayyor oqsilga aylanadi?",
+   "body": [
+    "## Axborot yo'li",
+    "DNK → iRNK → oqsil",
+    "## Transkripsiya",
+    "Yadroda DNKning bir zanjiri asosida iRNK sintezlanadi. Bunda A ga U, T ga A, G ga S, S ga G mos keladi. Masalan:",
+    "DNK: TAS SGA TTT",
+    "iRNK: AUG GSU AAA",
+    "## Translatsiya",
+    "Ribosoma iRNK bo'ylab siljiydi. Har uchta nukleotid (kodon) bitta aminokislotani bildiradi. tRNK o'z antikodoni bilan kodonga mos kelib, kerakli aminokislotani keltiradi. Aminokislotalar peptid bog'i bilan ulanib, zanjir uzayadi.",
+    "## Genetik kod xossalari",
+    "- Tripletli: uchta nukleotid bitta aminokislotani kodlaydi\n- Bir ma'noli: bitta kodon faqat bitta aminokislotaga mos\n- Ortiqcha: bitta aminokislotaga bir nechta kodon mos kelishi mumkin\n- Deyarli universal: ko'pchilik organizmlarda bir xil",
+    "64 ta kodondan 61 tasi aminokislotani kodlaydi, 3 tasi (UAA, UAG, UGA) to'xtash belgisi. AUG boshlanish kodoni bo'lib, metioninni bildiradi."
+   ],
+   "terms": [
+    {
+     "t": "Kodon",
+     "d": "iRNKdagi uchta nukleotid"
+    },
+    {
+     "t": "Antikodon",
+     "d": "tRNKdagi kodonga mos uchta nukleotid"
+    },
+    {
+     "t": "Transkripsiya",
+     "d": "DNK asosida RNK sintezi"
+    },
+    {
+     "t": "Translatsiya",
+     "d": "iRNK asosida oqsil sintezi"
+    }
+   ],
+   "questions": [
+    [
+     "DNKdagi TAS ga iRNKda nima mos keladi?",
+     "AUG",
+     "ATG",
+     "UAS",
+     "TUG"
+    ],
+    [
+     "Bitta aminokislotani nechta nukleotid kodlaydi?",
+     "3 ta",
+     "1 ta",
+     "2 ta",
+     "4 ta"
+    ],
+    [
+     "Translatsiya qayerda boradi?",
+     "Ribosomada",
+     "Yadrochada",
+     "Lizosomada",
+     "Golji majmuasida"
+    ],
+    [
+     "Boshlanish kodoni qaysi?",
+     "AUG",
+     "UAA",
+     "UAG",
+     "UGA"
+    ],
+    [
+     "Aminokislotalarni ribosomaga nima keltiradi?",
+     "tRNK",
+     "iRNK",
+     "DNK",
+     "rRNK"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/oqsil-sintezi.svg",
+     "caption": "Translatsiya: ribosomada oqsil sintezi",
+     "hotspots": [
+      {
+       "x": 60,
+       "y": 22.9,
+       "label": "Ribosomaning katta qismi",
+       "info": "Aminokislotalarni peptid bog'i bilan ulaydi."
+      },
+      {
+       "x": 43,
+       "y": 90.7,
+       "label": "Ribosomaning kichik qismi",
+       "info": "iRNK bilan birikadi."
+      },
+      {
+       "x": 93,
+       "y": 80.3,
+       "label": "iRNK",
+       "info": "DNKdan olingan axborotni tashiydi."
+      },
+      {
+       "x": 17.3,
+       "y": 76,
+       "label": "Kodon (AUG)",
+       "info": "Uchta nukleotid. AUG boshlanish kodoni, metioninni bildiradi."
+      },
+      {
+       "x": 50,
+       "y": 50,
+       "label": "tRNK",
+       "info": "Aminokislotani ribosomaga keltiradi."
+      },
+      {
+       "x": 49.7,
+       "y": 67.1,
+       "label": "Antikodon",
+       "info": "tRNKning kodonga mos keladigan uchligi."
+      },
+      {
+       "x": 30,
+       "y": 27.1,
+       "label": "Peptid bog'i",
+       "info": "Aminokislotalarni bir-biriga ulaydi."
+      },
+      {
+       "x": 76.9,
+       "y": 20.7,
+       "label": "Navbatdagi aminokislota",
+       "info": "Fenilalanin keyingi UUU kodoniga keltirilmoqda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Organizmlarning ko'payishi",
+   "summary": "Jinssiz va jinsiy ko'payish: ularning turlari, farqi va ahamiyati.",
+   "body": [
+    "## Jinssiz ko'payish",
+    "Bitta organizm qatnashadi, avlod irsiy jihatdan unga deyarli bir xil bo'ladi.",
+    "- Ikkiga bo'linish: bakteriya, amyoba\n- Kurtaklanish: gidra, achitqi. Rasmdagi gidraga qarang: ona tanasida yangi organizm o'sib chiqadi\n- Sporalar bilan: zamburug', mox, qirqquloq\n- Vegetativ: tugunak (kartoshka), jingalak (qulupnay), qalamcha (tok)",
+    "## Jinsiy ko'payish",
+    "Odatda ikki organizm qatnashadi. Gametalar qo'shilib, zigota hosil bo'ladi. Avlod ikkala ota-onaning genlarini oladi, shuning uchun xilma-xil bo'ladi va o'zgaruvchan muhitga yaxshiroq moslashadi.",
+    "## Gametogenez",
+    "- Spermatogenez: bitta boshlang'ich hujayradan 4 ta spermatozoid\n- Ovogenez: bitta boshlang'ich hujayradan 1 ta tuxum hujayra va mayda qutb tanachalari",
+    "## Partenogenez",
+    "Tuxum hujayra urug'lanmasdan rivojlanadi. Asalarida erkak arilar shunday paydo bo'ladi."
+   ],
+   "terms": [
+    {
+     "t": "Zigota",
+     "d": "Gametalar qo'shilishidan hosil bo'lgan hujayra"
+    },
+    {
+     "t": "Kurtaklanish",
+     "d": "Ona tanasidagi o'simtadan yangi organizm hosil bo'lishi"
+    },
+    {
+     "t": "Partenogenez",
+     "d": "Urug'lanmagan tuxumdan rivojlanish"
+    }
+   ],
+   "questions": [
+    [
+     "Gidra jinssiz qanday ko'payadi?",
+     "Kurtaklanib",
+     "Spora bilan",
+     "Urug' bilan",
+     "Tugunak bilan"
+    ],
+    [
+     "Zigota nima?",
+     "Urug'langan tuxum hujayra",
+     "Spermatozoid",
+     "Qutb tanachasi",
+     "Spora"
+    ],
+    [
+     "Vegetativ ko'payishga misol qaysi?",
+     "Tokni qalamchadan ekish",
+     "Bug'doyni dondan ekish",
+     "Baliqning uvildirig'i",
+     "Qushning tuxumi"
+    ],
+    [
+     "Ovogenezda bitta hujayradan nechta tuxum hujayra hosil bo'ladi?",
+     "1 ta",
+     "2 ta",
+     "4 ta",
+     "3 ta"
+    ],
+    [
+     "Asalarida erkak arilar qanday paydo bo'ladi?",
+     "Partenogenez bilan",
+     "Kurtaklanib",
+     "Bo'linib",
+     "Spora bilan"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/gidra.jpg",
+     "caption": "Kurtaklanayotgan gidra: tanasida ikkita yosh gidra o'smoqda",
+     "credit": "Lifetrance, CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Organizmning individual rivojlanishi",
+   "summary": "Zigotadan voyaga yetgan organizmgacha: embrional va postembrional davrlar.",
+   "body": [
+    "## Ontogenez",
+    "Organizmning zigotadan hayotining oxirigacha bo'lgan rivojlanishi ontogenez deyiladi.",
+    "## Embrional davr",
+    "- Maydalanish: zigota ketma-ket bo'linadi, blastula hosil bo'ladi\n- Gastrulyatsiya: ektoderma, mezoderma va entoderma varaqlari shakllanadi\n- Organogenez: varaqlardan organlar rivojlanadi",
+    "## Embrion varaqlaridan nimalar hosil bo'ladi?",
+    "- Ektoderma: asab tizimi, teri epidermisi, sezgi organlari\n- Mezoderma: mushaklar, skelet, qon, yurak, buyraklar\n- Entoderma: ichak epiteliysi, jigar, oshqozon osti bezi, o'pka epiteliysi",
+    "## Postembrional davr",
+    "- Bevosita: yangi tug'ilgan organizm voyaga yetganga o'xshaydi (qush, sutemizuvchi)\n- Bilvosita: lichinka bosqichi bor (baqa, kapalak)",
+    "## Homilaga ta'sir",
+    "Ona organizmiga tushgan spirtli ichimlik, nikotin, giyohvand modda va ayrim dorilar homila rivojlanishini buzishi mumkin."
+   ],
+   "terms": [
+    {
+     "t": "Ontogenez",
+     "d": "Organizmning individual rivojlanishi"
+    },
+    {
+     "t": "Blastula",
+     "d": "Ichi bo'sh pufakcha shaklidagi embrion"
+    },
+    {
+     "t": "Ektoderma",
+     "d": "Embrionning tashqi varag'i"
+    }
+   ],
+   "questions": [
+    [
+     "Asab tizimi qaysi varaqdan rivojlanadi?",
+     "Ektodermadan",
+     "Mezodermadan",
+     "Entodermadan",
+     "Blastuladan"
+    ],
+    [
+     "Mushaklar qaysi varaqdan hosil bo'ladi?",
+     "Mezodermadan",
+     "Ektodermadan",
+     "Entodermadan",
+     "Epidermisdan"
+    ],
+    [
+     "Bilvosita rivojlanish qaysi hayvonda?",
+     "Baqada",
+     "Kaptarda",
+     "Mushukda",
+     "Otda"
+    ],
+    [
+     "Maydalanish natijasida nima hosil bo'ladi?",
+     "Blastula",
+     "Gastrula",
+     "Lichinka",
+     "Gameta"
+    ],
+    [
+     "Ontogenez nimadan boshlanadi?",
+     "Zigotadan",
+     "Tug'ilishdan",
+     "Lichinkadan",
+     "Gastruladan"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/homila.jpg",
+     "caption": "Odam embrioni, urug'lanishdan keyin 7–8 hafta",
+     "credit": "Lunar Caustic, CC BY 2.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Seleksiya asoslari",
+   "summary": "Odam yangi nav va zotlarni qanday yaratadi?",
+   "body": [
+    "## Seleksiya nima?",
+    "Seleksiya yangi o'simlik navlari, hayvon zotlari va mikroorganizm shtammlarini yaratish haqidagi fandir.",
+    "## Asosiy usullar",
+    "- Tanlash: ommaviy yoki yakka. Eng yaxshi organizmlar ko'paytirish uchun qoldiriladi\n- Duragaylash: turli nav yoki zotlarni chatishtirish\n- Sun'iy mutagenez: nur yoki kimyoviy modda bilan mutatsiya olish\n- Poliploidiya: xromosomalar sonini karrali oshirish",
+    "## Geterozis",
+    "Birinchi avlod duragaylarining ota-onasidan kuchli va hosildor bo'lishi geterozis deyiladi. Keyingi avlodlarda bu xususiyat kamayadi. Makkajo'xori duragaylari bunga misol.",
+    "## Madaniy o'simliklar markazlari",
+    "N. I. Vavilov madaniy o'simliklarning kelib chiqish markazlarini aniqlagan. O'rta Osiyo bug'doyning ayrim turlari, no'xat, sabzi, piyoz va o'rik kabi ekinlar bilan bog'liq.",
+    "## O'zbekistonda",
+    "G'o'za va bug'doyning mahalliy navlari yaratilgan. Qorako'l qo'y zoti teri sifati bilan mashhur."
+   ],
+   "terms": [
+    {
+     "t": "Nav",
+     "d": "Odam yaratgan o'simliklar guruhi"
+    },
+    {
+     "t": "Zot",
+     "d": "Odam yaratgan hayvonlar guruhi"
+    },
+    {
+     "t": "Geterozis",
+     "d": "Birinchi avlod duragaylarining ustunligi"
+    },
+    {
+     "t": "Poliploidiya",
+     "d": "Xromosomalar sonining karrali ortishi"
+    }
+   ],
+   "questions": [
+    [
+     "Seleksiya nima bilan shug'ullanadi?",
+     "Yangi nav va zotlar yaratish bilan",
+     "Qazilmalarni o'rganish bilan",
+     "Hujayrani bo'yash bilan",
+     "Ob-havoni kuzatish bilan"
+    ],
+    [
+     "Geterozis qaysi avlodda eng kuchli bo'ladi?",
+     "Birinchi",
+     "Ikkinchi",
+     "Uchinchi",
+     "To'rtinchi"
+    ],
+    [
+     "Madaniy o'simliklar markazlarini kim aniqlagan?",
+     "Vavilov",
+     "Mendel",
+     "Darvin",
+     "Linney"
+    ],
+    [
+     "Xromosomalar sonining karrali ortishi nima?",
+     "Poliploidiya",
+     "Geterozis",
+     "Krossingover",
+     "Modifikatsiya"
+    ],
+    [
+     "Odam yaratgan hayvonlar guruhi qanday ataladi?",
+     "Zot",
+     "Nav",
+     "Tur",
+     "Shtamm"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/makkajoxori.jpg",
+     "caption": "Teosinte (yuqorida), duragay (o'rtada) va madaniy makkajo'xori (pastda)",
+     "credit": "John Doebley, CC BY 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    },
+    {
+     "src": "/img/bugdoy.jpg",
+     "caption": "Bug'doy dalasi",
+     "credit": "kallerna, CC BY-SA 4.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  }
+ ]
+}

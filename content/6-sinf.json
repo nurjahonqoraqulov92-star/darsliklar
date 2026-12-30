@@ -1,0 +1,555 @@
+{
+ "grade": 6,
+ "lessons": [
+  {
+   "title": "Ildiz va uning vazifalari",
+   "summary": "Ildiz o'simlikni tuproqda tutadi, suv va mineral tuzlarni shimadi.",
+   "body": [
+    "## Ildizning vazifalari",
+    "- O'simlikni tuproqqa mahkamlaydi\n- Suv va unda erigan mineral tuzlarni shimadi\n- Ayrim o'simliklarda oziq modda to'playdi",
+    "## Ildiz tizimlari",
+    "- O'q ildiz tizimi: bosh ildiz yaxshi rivojlangan. G'o'za, loviya, beda kabi ikki pallalilarga xos\n- Popuk ildiz tizimi: ildizlar bir xil, dasta bo'lib o'sadi. Bug'doy, makkajo'xori, piyoz kabi bir pallalilarga xos",
+    "## Ildiz zonalari",
+    "Ildiz uchidan yuqoriga qarab quyidagi zonalar joylashadi: qincha bilan qoplangan bo'linish zonasi, o'sish zonasi, so'rish zonasi va o'tkazish zonasi. So'rish zonasidagi ildiz tukchalari suvni shimadi.",
+    "## Shakli o'zgargan ildizlar",
+    "Sabzi va lavlagida ildizmeva hosil bo'ladi. Dukkaklilar ildizidagi tugunaklarda azot to'plovchi bakteriyalar yashaydi va tuproqni azotga boyitadi."
+   ],
+   "terms": [
+    {
+     "t": "Ildiz tukchasi",
+     "d": "Suv shimadigan hujayraning uzun o'simtasi"
+    },
+    {
+     "t": "Ildiz qinchasi",
+     "d": "Ildiz uchini shikastlanishdan himoya qiladi"
+    },
+    {
+     "t": "Ildizmeva",
+     "d": "Oziq modda to'plagan yo'g'on ildiz"
+    }
+   ],
+   "questions": [
+    [
+     "Popuk ildiz qaysi o'simlikda bo'ladi?",
+     "Bug'doyda",
+     "Loviyada",
+     "G'o'zada",
+     "Bedada"
+    ],
+    [
+     "Suv ildizning qaysi qismi orqali shimiladi?",
+     "Ildiz tukchalari",
+     "Ildiz qinchasi",
+     "Bo'linish zonasi",
+     "O'tkazish zonasi"
+    ],
+    [
+     "Ildiz uchini nima himoya qiladi?",
+     "Qincha",
+     "Tukcha",
+     "Tugunak",
+     "Po'stloq"
+    ],
+    [
+     "Qaysi biri ildizmeva?",
+     "Sabzi",
+     "Kartoshka",
+     "Piyoz",
+     "Pomidor"
+    ],
+    [
+     "Dukkaklilar ildizidagi bakteriyalar nimani to'playdi?",
+     "Azotni",
+     "Kislorodni",
+     "Shakarni",
+     "Suvni"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/ildiz-tizimi.jpg",
+     "caption": "Ildiz tizimlari: A — popuk ildiz, B — o'q ildiz",
+     "credit": "KaitlinLiu, CC BY-SA 4.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Poya va novda",
+   "summary": "Poya barglarni yorug'likka olib chiqadi va moddalarni tashiydi.",
+   "body": [
+    "## Novda nima?",
+    "Barg va kurtaklari bor poya novda deyiladi. Barg birikkan joy bo'g'im, ikki bo'g'im orasi bo'g'im oralig'i deb ataladi. Kurtak esa hali ochilmagan novdadir.",
+    "## Daraxt poyasining ichki tuzilishi",
+    "- Po'stloq: himoya qiladi. Ichki qismi lubda organik moddalar barglardan pastga va boshqa organlarga oqadi\n- Kambiy: bo'linib, poyani yo'g'onlashtiradi\n- Yog'ochlik: suv va mineral tuzlarni ildizdan yuqoriga o'tkazadi\n- O'zak: markazda joylashgan, oziq modda to'playdi",
+    "## Yillik halqalar",
+    "Bahorda yirik, kuzda mayda yog'ochlik hujayralari hosil bo'ladi. Shuning uchun har yili bitta halqa qo'shiladi. Halqalarni sanab, daraxt yoshini taxminan aniqlash mumkin. Keng halqa o'sha yil o'sish uchun qulay bo'lganini bildiradi.",
+    "## Shakli o'zgargan novdalar",
+    "Kartoshka tugunagi, piyozbosh va g'umay ildizpoyasi yer osti novdalaridir."
+   ],
+   "terms": [
+    {
+     "t": "Kambiy",
+     "d": "Poyani eniga o'stiruvchi hujayralar qatlami"
+    },
+    {
+     "t": "Yog'ochlik",
+     "d": "Suv va tuzlarni yuqoriga o'tkazuvchi qism"
+    },
+    {
+     "t": "Lub",
+     "d": "Organik moddalarni tashuvchi qism"
+    },
+    {
+     "t": "Kurtak",
+     "d": "Boshlang'ich, ochilmagan novda"
+    }
+   ],
+   "questions": [
+    [
+     "Daraxt yoshini nimaga qarab aniqlaymiz?",
+     "Yillik halqalarga",
+     "Barglar soniga",
+     "Ildiz uzunligiga",
+     "Gullar rangiga"
+    ],
+    [
+     "Poyani eniga o'stiradigan qatlam qaysi?",
+     "Kambiy",
+     "O'zak",
+     "Po'kak",
+     "Lub"
+    ],
+    [
+     "Suv poyaning qaysi qismi orqali ko'tariladi?",
+     "Yog'ochlik",
+     "Lub",
+     "Po'stloq",
+     "Kurtak"
+    ],
+    [
+     "Kartoshka tugunagi nima?",
+     "Shakli o'zgargan novda",
+     "Shakli o'zgargan ildiz",
+     "Meva",
+     "Urug'"
+    ],
+    [
+     "Kurtak nima?",
+     "Ochilmagan novda",
+     "Ochilmagan meva",
+     "Quruq barg",
+     "Yosh ildiz"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/yillik-halqalar.jpg",
+     "caption": "Daraxt poyasi kesimidagi yillik halqalar",
+     "credit": "Arpingstone, Public domain, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "Barg va fotosintez",
+   "summary": "Barg fotosintez, nafas olish va suv bug'latish organidir. Uning ichki tuzilishini ko'ramiz.",
+   "body": [
+    "## Bargning tuzilishi",
+    "Barg yaprog'i ikki tomondan po'st (epiderma) bilan qoplangan. Oralig'ida mezofill, ya'ni yashil et joylashgan. Tomirlar moddalarni tashiydi va bargga tayanch bo'ladi.",
+    "## Fotosintez",
+    "Xloroplastlarda yorug'lik energiyasi yordamida suv va karbonat angidriddan glyukoza hosil bo'ladi, kislorod ajraladi.",
+    "Karbonat angidrid + suv + yorug'lik → glyukoza + kislorod",
+    "## Nafas olish va transpiratsiya",
+    "O'simlik kechayu kunduz nafas oladi: kislorodni yutib, karbonat angidrid chiqaradi. Suvning barg orqali bug'lanishi transpiratsiya deyiladi. U suvning ildizdan yuqoriga ko'tarilishiga yordam beradi va bargni sovitadi.",
+    "Labchalar ochilib-yopilib, gaz almashinuvi va bug'lanishni boshqaradi."
+   ],
+   "terms": [
+    {
+     "t": "Mezofill",
+     "d": "Bargning xloroplastli ichki to'qimasi"
+    },
+    {
+     "t": "Labcha",
+     "d": "Gaz almashinadigan mayda teshik"
+    },
+    {
+     "t": "Transpiratsiya",
+     "d": "Suvning barglar orqali bug'lanishi"
+    }
+   ],
+   "questions": [
+    [
+     "Fotosintez uchun qaysi gaz kerak?",
+     "Karbonat angidrid",
+     "Kislorod",
+     "Azot",
+     "Vodorod"
+    ],
+    [
+     "Bargda gaz almashinuvi nima orqali boradi?",
+     "Labchalar",
+     "Tomirlar",
+     "Kutikula",
+     "Barg bandi"
+    ],
+    [
+     "Suvning barg orqali bug'lanishi nima deyiladi?",
+     "Transpiratsiya",
+     "Fotosintez",
+     "Changlanish",
+     "Urug'lanish"
+    ],
+    [
+     "O'simlik qachon nafas oladi?",
+     "Kechayu kunduz",
+     "Faqat kechasi",
+     "Faqat kunduzi",
+     "Faqat bahorda"
+    ],
+    [
+     "Fotosintezda qaysi organik modda hosil bo'ladi?",
+     "Glyukoza",
+     "Osh tuzi",
+     "Kislorod",
+     "Suv"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/barg-kesimi.svg",
+     "caption": "Bargning ko'ndalang kesimi",
+     "hotspots": [
+      {
+       "x": 30,
+       "y": 14,
+       "label": "Kutikula",
+       "info": "Mumsimon qavat. Ortiqcha suv yo'qolishining oldini oladi."
+      },
+      {
+       "x": 72,
+       "y": 19.7,
+       "label": "Yuqori epiderma",
+       "info": "Bargni himoya qiladi, yorug'likni o'tkazadi."
+      },
+      {
+       "x": 36,
+       "y": 37.9,
+       "label": "Ustunsimon to'qima",
+       "info": "Xloroplastlar eng ko'p joy. Fotosintez asosan shu yerda boradi."
+      },
+      {
+       "x": 21.5,
+       "y": 57.1,
+       "label": "G'ovak to'qima",
+       "info": "Hujayralari siyrak joylashgan, orasida havo aylanadi."
+      },
+      {
+       "x": 48,
+       "y": 58.6,
+       "label": "Ksilema (yog'ochlik)",
+       "info": "Suv va mineral tuzlarni bargga olib keladi."
+      },
+      {
+       "x": 48,
+       "y": 70.7,
+       "label": "Floema (lub)",
+       "info": "Hosil bo'lgan organik moddalarni olib ketadi."
+      },
+      {
+       "x": 50,
+       "y": 87.4,
+       "label": "Labcha",
+       "info": "Gaz almashinadigan va suv bug'lanadigan teshik."
+      },
+      {
+       "x": 18.5,
+       "y": 87.9,
+       "label": "Pastki epiderma",
+       "info": "Pastki tomondagi himoya qavati. Labchalar ko'pincha shu yerda bo'ladi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gul va changlanish",
+   "summary": "Gul o'simlikning jinsiy ko'payish organi. Changlanish va urug'lanish qanday borishini ko'ramiz.",
+   "body": [
+    "## Gulning tuzilishi",
+    "Gul shakli o'zgargan qisqargan novdadir. Asosiy qismlari changchi va urug'chi. Gulkosa va gultoj ularni himoya qiladi va hasharotlarni jalb etadi.",
+    "## Changlanish",
+    "Changning changdondan urug'chi tumshuqchasiga tushishi changlanish deyiladi.",
+    "- Hasharotlar yordamida: gullari yirik, rangli, hidli va nektarli (olma, g'o'za)\n- Shamol yordamida: gullari mayda, changi ko'p va yengil (makkajo'xori, terak)\n- O'zidan changlanish: chang shu o'simlikning o'z guliga tushadi (no'xat, bug'doy)",
+    "## Urug'lanish",
+    "Chang tumshuqchada unib, chang naychasi hosil qiladi. Naycha orqali ikkita spermiy urug'kurtakka yetib boradi. Biri tuxum hujayra bilan, ikkinchisi markaziy hujayra bilan qo'shiladi. Bu qo'sh urug'lanish deyiladi. Undan keyin urug'kurtakdan urug', tugunchadan meva rivojlanadi."
+   ],
+   "terms": [
+    {
+     "t": "Changchi",
+     "d": "Gulning erkaklik organi: chang ipi va changdon"
+    },
+    {
+     "t": "Urug'chi",
+     "d": "Gulning urg'ochilik organi: tumshuqcha, ustuncha, tuguncha"
+    },
+    {
+     "t": "Qo'sh urug'lanish",
+     "d": "Gulli o'simliklarga xos ikki marta qo'shilish"
+    }
+   ],
+   "questions": [
+    [
+     "Chang qayerda yetiladi?",
+     "Changdonda",
+     "Tugunchada",
+     "Tumshuqchada",
+     "Gulkosada"
+    ],
+    [
+     "Meva gulning qaysi qismidan hosil bo'ladi?",
+     "Tugunchadan",
+     "Changdondan",
+     "Gultojdan",
+     "Chang ipidan"
+    ],
+    [
+     "Shamolda changlanadigan o'simlik qaysi?",
+     "Makkajo'xori",
+     "Olma",
+     "G'o'za",
+     "Atirgul"
+    ],
+    [
+     "Urug'chining eng yuqori qismi nima?",
+     "Tumshuqcha",
+     "Ustuncha",
+     "Tuguncha",
+     "Changdon"
+    ],
+    [
+     "Qo'sh urug'lanish qaysi o'simliklarga xos?",
+     "Gulli o'simliklarga",
+     "Moxlarga",
+     "Suvo'tlarga",
+     "Qirqquloqlarga"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/gul.svg",
+     "caption": "Gulning tuzilishi",
+     "hotspots": [
+      {
+       "x": 29,
+       "y": 45.7,
+       "label": "Gultojbarg",
+       "info": "Rangli bo'lib, hasharotlarni jalb qiladi."
+      },
+      {
+       "x": 37.5,
+       "y": 62.1,
+       "label": "Gulkosabarg",
+       "info": "G'unchani himoya qiladi."
+      },
+      {
+       "x": 40.7,
+       "y": 24.3,
+       "label": "Changdon",
+       "info": "Unda chang yetiladi."
+      },
+      {
+       "x": 42.5,
+       "y": 36.4,
+       "label": "Chang ipi",
+       "info": "Changdonni ko'tarib turadi."
+      },
+      {
+       "x": 50,
+       "y": 30.4,
+       "label": "Tumshuqcha",
+       "info": "Changni tutib qoladi."
+      },
+      {
+       "x": 50,
+       "y": 39.3,
+       "label": "Ustuncha",
+       "info": "Chang naychasi shu yerdan tugunchaga o'sib o'tadi."
+      },
+      {
+       "x": 50,
+       "y": 51.7,
+       "label": "Tuguncha",
+       "info": "Ichida urug'kurtaklar bor. Undan meva rivojlanadi."
+      },
+      {
+       "x": 50.2,
+       "y": 74.3,
+       "label": "Gulband",
+       "info": "Gulni poyaga biriktiradi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Meva va urug'",
+   "summary": "Meva urug'ni himoya qiladi va tarqatadi. Urug'dan yangi o'simlik unib chiqadi.",
+   "body": [
+    "## Urug'ning tuzilishi",
+    "Urug' po'st, murtak va zaxira oziq moddadan iborat. Murtakda boshlang'ich ildiz, poya, kurtak va urug'pallalar bor.",
+    "- Ikki pallali o'simliklar: murtagida ikkita urug'palla (loviya, g'o'za, no'xat)\n- Bir pallali o'simliklar: bitta urug'palla (bug'doy, makkajo'xori, piyoz)",
+    "## Mevalar",
+    "- Ho'l mevalar: rezavor meva (uzum, pomidor), danakli meva (o'rik, shaftoli), olma\n- Quruq mevalar: dukkak (no'xat), don (bug'doy), pista (kungaboqar), ko'sak (g'o'za)",
+    "## Tarqalishi",
+    "Qoqio't mevasini shamol, yopishqoq mevalarni hayvonlar, ayrimlarini suv tarqatadi. Dukkaklar yorilib, urug'ini o'zi sochadi.",
+    "## Urug'ning unishi",
+    "Unish uchun suv, havo (kislorod) va mos harorat kerak. Avval ildizcha, keyin poyacha chiqadi. Ko'p urug'lar qorong'ida ham una oladi."
+   ],
+   "terms": [
+    {
+     "t": "Murtak",
+     "d": "Urug' ichidagi boshlang'ich o'simlik"
+    },
+    {
+     "t": "Endosperm",
+     "d": "Urug'dagi zaxira oziq to'qima"
+    },
+    {
+     "t": "Urug'palla",
+     "d": "Murtakning birinchi bargi"
+    }
+   ],
+   "questions": [
+    [
+     "Bir pallali o'simlik qaysi?",
+     "Bug'doy",
+     "Loviya",
+     "G'o'za",
+     "No'xat"
+    ],
+    [
+     "Urug' unganda birinchi nima chiqadi?",
+     "Ildizcha",
+     "Barg",
+     "Gul",
+     "Meva"
+    ],
+    [
+     "Danakli meva qaysi?",
+     "O'rik",
+     "Uzum",
+     "Pomidor",
+     "No'xat"
+    ],
+    [
+     "Qoqio't mevasi qanday tarqaladi?",
+     "Shamol yordamida",
+     "Suv yordamida",
+     "Baliqlar yordamida",
+     "Yorilib sochiladi"
+    ],
+    [
+     "Urug' unishi uchun nima shart emas?",
+     "Tuproq o'g'iti",
+     "Suv",
+     "Kislorod",
+     "Mos harorat"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/uruglar.jpg",
+     "caption": "Turli o'simliklarning urug'lari",
+     "credit": "Alexander Klepnev, CC BY 4.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  },
+  {
+   "title": "O'simliklarning asosiy guruhlari",
+   "summary": "Suvo'tlardan gulli o'simliklargacha: guruhlar bir-biridan nimasi bilan farq qiladi?",
+   "body": [
+    "## Sporali o'simliklar",
+    "- Suvo'tlar: asosan suvda yashaydi, tanasi organlarga bo'linmagan\n- Moxlar: poya va bargi bor, haqiqiy ildizi yo'q, nam joyda o'sadi\n- Qirqquloqlar: haqiqiy ildizi, poyasi va bargi bor. Sporalari barg ostida yetiladi",
+    "Bu guruhlarda urug'lanish uchun suv zarur.",
+    "## Ochiq urug'lilar",
+    "Qarag'ay, archa va qoraqarag'ay shu guruhga kiradi. Urug'i qubba tangachalari ustida ochiq joylashadi, meva hosil qilmaydi. Barglari ko'pincha ninasimon va doim yashil.",
+    "## Yopiq urug'lilar (gulli o'simliklar)",
+    "Eng ko'p tarqalgan guruh. Gul va meva hosil qiladi, urug'i meva ichida himoyalangan.",
+    "- Ikki pallalilar: bargi to'rsimon tomirlangan, ko'pincha o'q ildizli\n- Bir pallalilar: bargi parallel yoki yoysimon tomirlangan, popuk ildizli",
+    "Muhim oilalar: murakkabguldoshlar, ra'nodoshlar, dukkakdoshlar, ituzumdoshlar, boshoqdoshlar."
+   ],
+   "terms": [
+    {
+     "t": "Qubba",
+     "d": "Ochiq urug'lilarning ko'payish organi"
+    },
+    {
+     "t": "Sorus",
+     "d": "Qirqquloq bargi ostidagi sporangiylar to'plami"
+    },
+    {
+     "t": "Oila",
+     "d": "O'xshash avlodlarni birlashtiruvchi guruh"
+    }
+   ],
+   "questions": [
+    [
+     "Qarag'ay qaysi guruhga kiradi?",
+     "Ochiq urug'lilar",
+     "Yopiq urug'lilar",
+     "Moxlar",
+     "Qirqquloqlar"
+    ],
+    [
+     "Meva hosil qiladigan guruh qaysi?",
+     "Yopiq urug'lilar",
+     "Ochiq urug'lilar",
+     "Qirqquloqlar",
+     "Suvo'tlar"
+    ],
+    [
+     "Haqiqiy ildizi yo'q o'simlik qaysi?",
+     "Mox",
+     "Qirqquloq",
+     "Archa",
+     "Bug'doy"
+    ],
+    [
+     "Qirqquloq nima bilan ko'payadi?",
+     "Spora",
+     "Urug'",
+     "Meva",
+     "Qubba"
+    ],
+    [
+     "Bir pallalilarning bargi odatda qanday tomirlangan?",
+     "Parallel",
+     "To'rsimon",
+     "Patsimon",
+     "Tomirsiz"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/qirqquloq.jpg",
+     "caption": "Qirqquloq: sporali o'simlik (botanika atlasidan)",
+     "credit": "Pratt, Anne; Pratt, Anne; Society for Promoting Christian Knowledge (Great Britain), Public domain, Wikimedia Commons (hajmi kichraytirilgan)"
+    },
+    {
+     "src": "/img/mox.jpg",
+     "caption": "Moxlar nam o'rmonda",
+     "credit": "IvoShandor, CC BY 2.5, Wikimedia Commons (hajmi kichraytirilgan)"
+    },
+    {
+     "src": "/img/oq-qaragay.jpg",
+     "caption": "Oq qarag'ay: ochiq urug'li o'simlik",
+     "credit": "Sapin88, CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    },
+    {
+     "src": "/img/ayiqtovon.jpg",
+     "caption": "Ayiqtovon: yopiq urug'li (gulli) o'simlik",
+     "credit": "Aiwok, CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,601 @@
+{
+ "grade": 9,
+ "lessons": [
+  {
+   "title": "Hujayra tuzilishi",
+   "summary": "Eukariot hujayraning organoidlari va ularning vazifalarini hayvon hujayrasi misolida o'rganamiz.",
+   "body": [
+    "## Hujayra nazariyasi",
+    "1838–1839-yillarda M. Shleyden va T. Shvann barcha o'simlik va hayvonlar hujayralardan tuzilganini asoslagan. R. Virxov esa har bir hujayra faqat hujayradan hosil bo'lishini ta'kidlagan.",
+    "## Prokariot va eukariot",
+    "- Prokariotlar (bakteriyalar, arxeyalar): shakllangan yadrosi va membranali organoidlari yo'q\n- Eukariotlar (o'simliklar, hayvonlar, zamburug'lar, protistlar): yadrosi membrana bilan o'ralgan",
+    "## Organoidlar",
+    "- Bir membranali: endoplazmatik to'r, Golji majmuasi, lizosoma, vakuola\n- Ikki membranali: mitoxondriya, plastidalar\n- Membranasiz: ribosoma, sentriolalar",
+    "## Membrana",
+    "Membrana ikki qavat fosfolipid va oqsillardan iborat. U tanlab o'tkazadi. Kislorod va karbonat angidrid diffuziya bilan, suv osmos bilan o'tadi. Ayrim moddalar energiya sarflab, konsentratsiyaga qarshi tashiladi."
+   ],
+   "terms": [
+    {
+     "t": "Organoid",
+     "d": "Hujayraning ma'lum vazifani bajaradigan doimiy qismi"
+    },
+    {
+     "t": "Eukariot",
+     "d": "Shakllangan yadroli hujayrasi bor organizm"
+    },
+    {
+     "t": "Osmos",
+     "d": "Suvning yarim o'tkazgich membrana orqali o'tishi"
+    }
+   ],
+   "questions": [
+    [
+     "Oqsil sintezi qaysi organoidda boradi?",
+     "Ribosomada",
+     "Lizosomada",
+     "Sentriolada",
+     "Vakuolada"
+    ],
+    [
+     "Ikki membranali organoid qaysi?",
+     "Mitoxondriya",
+     "Lizosoma",
+     "Ribosoma",
+     "Golji majmuasi"
+    ],
+    [
+     "Prokariot organizm qaysi?",
+     "Bakteriya",
+     "Zamburug'",
+     "Amyoba",
+     "Suvo'ti xlorella"
+    ],
+    [
+     "Hujayra ichida hazm vazifasini nima bajaradi?",
+     "Lizosoma",
+     "Ribosoma",
+     "Yadrocha",
+     "Sentriola"
+    ],
+    [
+     "«Har bir hujayra hujayradan» fikri kimniki?",
+     "Virxov",
+     "Mendel",
+     "Darvin",
+     "Paster"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/hayvon-hujayrasi.svg",
+     "caption": "Hayvon hujayrasining tuzilishi",
+     "hotspots": [
+      {
+       "x": 7.5,
+       "y": 60,
+       "label": "Membrana",
+       "info": "Hujayrani o'rab turadi, moddalarni tanlab o'tkazadi."
+      },
+      {
+       "x": 44,
+       "y": 40,
+       "label": "Yadro",
+       "info": "DNK saqlanadi, hujayra ishini boshqaradi."
+      },
+      {
+       "x": 50.8,
+       "y": 51.1,
+       "label": "Yadrocha",
+       "info": "Ribosoma qismlari shu yerda hosil bo'ladi."
+      },
+      {
+       "x": 27,
+       "y": 42.9,
+       "label": "Donador endoplazmatik to'r",
+       "info": "Ustida ribosomalar bor. Oqsil sintezi va tashilishida qatnashadi."
+      },
+      {
+       "x": 67.8,
+       "y": 65,
+       "label": "Silliq endoplazmatik to'r",
+       "info": "Lipid va uglevodlar almashinuvida qatnashadi."
+      },
+      {
+       "x": 76,
+       "y": 40.7,
+       "label": "Golji majmuasi",
+       "info": "Moddalarni saralaydi, qadoqlaydi va jo'natadi."
+      },
+      {
+       "x": 30,
+       "y": 22.9,
+       "label": "Mitoxondriya",
+       "info": "ATF hosil qiladi."
+      },
+      {
+       "x": 18.5,
+       "y": 65,
+       "label": "Lizosoma",
+       "info": "Fermentlari moddalar va eskirgan qismlarni parchalaydi."
+      },
+      {
+       "x": 47,
+       "y": 77.9,
+       "label": "Sentriolalar",
+       "info": "Bo'linishda duk iplarining hosil bo'lishida qatnashadi."
+      },
+      {
+       "x": 64,
+       "y": 84.3,
+       "label": "Ribosomalar",
+       "info": "Mayda nuqtalar. Ularda oqsil sintezlanadi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "DNK — irsiyat molekulasi",
+   "summary": "DNK irsiy axborotni to'rt xil nukleotid ketma-ketligida saqlaydi.",
+   "body": [
+    "## Tuzilishi",
+    "DNK ikki zanjirli qo'shaloq spiraldir. Uning modelini 1953-yilda J. Uotson va F. Krik taklif qilgan, bunda R. Franklin va M. Uilkinsning rentgen ma'lumotlari muhim bo'lgan.",
+    "Har bir nukleotid uch qismdan iborat: azotli asos, dezoksiriboza va fosfat qoldig'i.",
+    "## Komplementarlik",
+    "- Adenin (A) doim timin (T) bilan juftlashadi: 2 ta vodorod bog'i\n- Guanin (G) doim sitozin (S) bilan juftlashadi: 3 ta vodorod bog'i",
+    "Shuning uchun A soni T ga, G soni S ga teng (Chargaff qoidasi). Masalan, A 30% bo'lsa, T ham 30%, G va S esa 20% dan bo'ladi.",
+    "## Replikatsiya",
+    "Hujayra bo'linishidan oldin DNK ikki hissa ortadi. Zanjirlar ajraladi va har biri asosida yangi zanjir quriladi. Har bir yangi molekulada bitta eski, bitta yangi zanjir bo'ladi.",
+    "## RNK farqi",
+    "RNK odatda bir zanjirli, shakari riboza, timin o'rnida urasil (U) bor. Turlari: iRNK, tRNK, rRNK."
+   ],
+   "terms": [
+    {
+     "t": "Nukleotid",
+     "d": "DNK va RNK ning tuzilish birligi"
+    },
+    {
+     "t": "Komplementarlik",
+     "d": "Asoslarning bir-biriga mos juftlashishi"
+    },
+    {
+     "t": "Replikatsiya",
+     "d": "DNK ning ikki hissa ortishi"
+    },
+    {
+     "t": "Gen",
+     "d": "Ma'lum mahsulot haqida axborot saqlovchi DNK qismi"
+    }
+   ],
+   "questions": [
+    [
+     "DNKda adenin nima bilan juftlashadi?",
+     "Timin",
+     "Guanin",
+     "Sitozin",
+     "Urasil"
+    ],
+    [
+     "DNKda A 20% bo'lsa, G necha foiz?",
+     "30%",
+     "20%",
+     "60%",
+     "40%"
+    ],
+    [
+     "RNKda timin o'rnida nima bor?",
+     "Urasil",
+     "Adenin",
+     "Guanin",
+     "Sitozin"
+    ],
+    [
+     "G va S orasida nechta vodorod bog'i bor?",
+     "3 ta",
+     "2 ta",
+     "1 ta",
+     "4 ta"
+    ],
+    [
+     "DNKning ikki hissa ortishi nima deyiladi?",
+     "Replikatsiya",
+     "Translatsiya",
+     "Transkripsiya",
+     "Mutatsiya"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/dnk.svg",
+     "caption": "DNK ning tuzilishi: qo'shaloq spiral va asoslar juftligi",
+     "hotspots": [
+      {
+       "x": 14.8,
+       "y": 19.3,
+       "label": "Qand-fosfat zanjiri",
+       "info": "Spiralning tashqi tayanchi. Dezoksiriboza va fosfatdan tuzilgan."
+      },
+      {
+       "x": 32.5,
+       "y": 32.9,
+       "label": "Asoslar juftligi",
+       "info": "Ikki zanjirni bir-biriga bog'lab turadi."
+      },
+      {
+       "x": 27.8,
+       "y": 62.9,
+       "label": "Adenin (A)",
+       "info": "Faqat timin bilan juftlashadi."
+      },
+      {
+       "x": 27.8,
+       "y": 94.3,
+       "label": "Timin (T)",
+       "info": "Faqat adenin bilan juftlashadi."
+      },
+      {
+       "x": 43.8,
+       "y": 62.9,
+       "label": "Guanin (G)",
+       "info": "Faqat sitozin bilan juftlashadi."
+      },
+      {
+       "x": 43.8,
+       "y": 94.3,
+       "label": "Sitozin (S)",
+       "info": "Faqat guanin bilan juftlashadi."
+      },
+      {
+       "x": 43.8,
+       "y": 78.6,
+       "label": "Vodorod bog'lari",
+       "info": "G–S orasida uchta, A–T orasida ikkita."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mitoz",
+   "summary": "Mitozda bitta hujayradan irsiy jihatdan bir xil ikkita hujayra hosil bo'ladi.",
+   "body": [
+    "## Hujayra sikli",
+    "Hujayra hayotining ko'p qismi interfazada o'tadi. Bu davrda hujayra o'sadi, DNK ikki hissa ortadi va energiya to'planadi. Keyin mitoz boshlanadi.",
+    "## Mitoz fazalari",
+    "- Profaza: xromosomalar spirallashib yo'g'onlashadi, yadro qobig'i yo'qoladi, bo'linish duki hosil bo'ladi\n- Metafaza: xromosomalar hujayra markazida (ekvatorda) bir qatorga tiziladi\n- Anafaza: xromatidalar ajralib, qarama-qarshi qutblarga tortiladi\n- Telofaza: ikkita yangi yadro shakllanadi",
+    "Oxirida sitoplazma bo'linadi (sitokinez) va ikkita hujayra ajraladi.",
+    "## Xromosomalar soni",
+    "Odamda 46 xromosomali hujayradan 46 xromosomali ikkita hujayra hosil bo'ladi: 2n → 2n + 2n.",
+    "## Ahamiyati",
+    "Mitoz tufayli organizm o'sadi, to'qimalar yangilanadi, yaralar bitadi, jinssiz ko'payish amalga oshadi."
+   ],
+   "terms": [
+    {
+     "t": "Xromatida",
+     "d": "Ikki hissa ortgan xromosomaning bir yarmi"
+    },
+    {
+     "t": "Bo'linish duki",
+     "d": "Xromosomalarni tortuvchi iplar tizimi"
+    },
+    {
+     "t": "Interfaza",
+     "d": "Ikki bo'linish orasidagi davr"
+    }
+   ],
+   "questions": [
+    [
+     "DNK qachon ikki hissa ortadi?",
+     "Interfazada",
+     "Metafazada",
+     "Anafazada",
+     "Telofazada"
+    ],
+    [
+     "Xromosomalar ekvatorga qaysi fazada tiziladi?",
+     "Metafazada",
+     "Profazada",
+     "Anafazada",
+     "Telofazada"
+    ],
+    [
+     "Odam hujayrasi mitozidan so'ng har bir hujayrada nechta xromosoma bo'ladi?",
+     "46",
+     "23",
+     "92",
+     "44"
+    ],
+    [
+     "Mitoz natijasida nechta hujayra hosil bo'ladi?",
+     "2 ta",
+     "4 ta",
+     "1 ta",
+     "8 ta"
+    ],
+    [
+     "Xromatidalar qutblarga qaysi fazada tortiladi?",
+     "Anafazada",
+     "Profazada",
+     "Metafazada",
+     "Interfazada"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/mitoz.svg",
+     "caption": "Mitoz bosqichlari",
+     "hotspots": [
+      {
+       "x": 18,
+       "y": 8,
+       "label": "Interfaza",
+       "info": "DNK ikki hissa ortadi, hujayra bo'linishga tayyorlanadi."
+      },
+      {
+       "x": 50,
+       "y": 8,
+       "label": "Profaza",
+       "info": "Xromosomalar ko'rinadi, yadro qobig'i parchalanadi."
+      },
+      {
+       "x": 82,
+       "y": 8,
+       "label": "Metafaza",
+       "info": "Xromosomalar ekvatorga tiziladi."
+      },
+      {
+       "x": 18,
+       "y": 57,
+       "label": "Anafaza",
+       "info": "Xromatidalar qutblarga tortiladi."
+      },
+      {
+       "x": 50,
+       "y": 57,
+       "label": "Telofaza",
+       "info": "Ikki yadro shakllanadi, sitoplazma bo'lina boshlaydi."
+      },
+      {
+       "x": 82,
+       "y": 57,
+       "label": "Yangi hujayralar",
+       "info": "Irsiy jihatdan bir xil ikkita hujayra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Meyoz",
+   "summary": "Meyozda xromosomalar soni ikki marta kamayadi va jinsiy hujayralar hosil bo'ladi.",
+   "body": [
+    "## Meyoz nima uchun kerak?",
+    "Agar tuxum hujayra va spermatozoidda ham 46 tadan xromosoma bo'lsa, har avlodda ularning soni ikki marta oshib borardi. Meyoz sonni yarmiga tushiradi (2n → n), urug'lanishda esa u tiklanadi (n + n = 2n).",
+    "## Ikki bo'linish",
+    "- Meyoz I: gomologik xromosomalar juftlashadi (konyugatsiya), qism almashadi (krossingover) va turli hujayralarga ajraladi\n- Meyoz II: xromatidalar ajraladi, bu mitozga o'xshaydi",
+    "DNK faqat bir marta, meyoz I dan oldin ikki hissa ortadi. Natijada to'rtta gaploid hujayra hosil bo'ladi.",
+    "## Mitozdan farqi",
+    "- Mitoz: bitta bo'linish, 2 ta diploid hujayra, irsiy jihatdan bir xil\n- Meyoz: ikkita bo'linish, 4 ta gaploid hujayra, irsiy jihatdan har xil",
+    "## Ahamiyati",
+    "Krossingover va xromosomalarning tasodifiy taqsimlanishi xilma-xillikni oshiradi. Shu sababli aka-uka va opa-singillar bir-biridan farq qiladi."
+   ],
+   "terms": [
+    {
+     "t": "Gaploid",
+     "d": "Xromosomalari bir hissa bo'lgan hujayra (n)"
+    },
+    {
+     "t": "Diploid",
+     "d": "Xromosomalari ikki hissa bo'lgan hujayra (2n)"
+    },
+    {
+     "t": "Krossingover",
+     "d": "Gomologik xromosomalarning qism almashishi"
+    },
+    {
+     "t": "Gameta",
+     "d": "Jinsiy hujayra"
+    }
+   ],
+   "questions": [
+    [
+     "Meyoz natijasida nechta hujayra hosil bo'ladi?",
+     "4 ta",
+     "2 ta",
+     "6 ta",
+     "1 ta"
+    ],
+    [
+     "Odam gametasida nechta xromosoma bor?",
+     "23",
+     "46",
+     "92",
+     "22"
+    ],
+    [
+     "Krossingover qaysi bosqichda bo'ladi?",
+     "Meyoz I profazasida",
+     "Meyoz II metafazasida",
+     "Mitoz anafazasida",
+     "Interfazada"
+    ],
+    [
+     "Meyoz nimani hosil qiladi?",
+     "Jinsiy hujayralarni",
+     "Mushak hujayralarini",
+     "Teri hujayralarini",
+     "Suyak hujayralarini"
+    ],
+    [
+     "DNK meyoz davomida necha marta ortadi?",
+     "Bir marta, boshlanishidan oldin",
+     "Ikki marta",
+     "Uch marta",
+     "Umuman ortmaydi"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/meyoz.svg",
+     "caption": "Meyoz: bitta hujayradan to'rtta gaploid hujayra. Qizil va ko'k ranglar ota va onadan olingan xromosomalar; soddalik uchun krossingover ko'rsatilmagan"
+    }
+   ]
+  },
+  {
+   "title": "Mendel qonunlari",
+   "summary": "G. Mendel no'xat ustidagi tajribalarida belgilar qanday nasldan naslga o'tishini aniqlagan.",
+   "body": [
+    "## Asosiy tushunchalar",
+    "Dominant belgi (A) ustun chiqadi, retsessiv belgi (a) faqat aa holatda ko'rinadi. AA va aa gomozigota, Aa geterozigota deyiladi. Genlar yig'indisi genotip, tashqi belgilar fenotipdir.",
+    "## Birinchi qonun: bir xillik",
+    "AA × aa chatishtirilsa, birinchi avlodning hammasi Aa bo'ladi va dominant belgini namoyon qiladi. Qizil gulli va oq gulli no'xatdan faqat qizil gullilar chiqadi.",
+    "## Ikkinchi qonun: ajralish",
+    "Aa × Aa chatishtirilganda:",
+    "- Genotip: 1 AA : 2 Aa : 1 aa\n- Fenotip: 3 dominant : 1 retsessiv",
+    "Rasmdagi jadval Pennet katagi deyiladi. Unda ota-ona gametalari chetga, avlod genotiplari kataklarga yoziladi.",
+    "## Uchinchi qonun: mustaqil taqsimlanish",
+    "Turli xromosomalardagi belgilar bir-biridan mustaqil o'tadi. AaBb × AaBb da fenotip nisbati 9 : 3 : 3 : 1.",
+    "## Masala",
+    "Aa × aa chatishtirilsa, avlodning 50% i Aa, 50% i aa bo'ladi."
+   ],
+   "terms": [
+    {
+     "t": "Genotip",
+     "d": "Organizm genlarining yig'indisi"
+    },
+    {
+     "t": "Fenotip",
+     "d": "Organizmning kuzatiladigan belgilari"
+    },
+    {
+     "t": "Allel",
+     "d": "Bir genning turli ko'rinishi"
+    },
+    {
+     "t": "Geterozigota",
+     "d": "Ikki xil allelli organizm (Aa)"
+    }
+   ],
+   "questions": [
+    [
+     "Aa × Aa da fenotip nisbati qanday?",
+     "3 : 1",
+     "1 : 1",
+     "9 : 3 : 3 : 1",
+     "1 : 2 : 1"
+    ],
+    [
+     "Geterozigota qaysi?",
+     "Aa",
+     "AA",
+     "aa",
+     "BB"
+    ],
+    [
+     "Mendel qaysi o'simlikda tajriba o'tkazgan?",
+     "No'xat",
+     "Bug'doy",
+     "Makkajo'xori",
+     "Loviya"
+    ],
+    [
+     "AA × aa dan qanday avlod olinadi?",
+     "Hammasi Aa",
+     "Hammasi aa",
+     "Yarmi AA",
+     "Hammasi AA"
+    ],
+    [
+     "Aa × aa da retsessiv belgili avlod necha foiz?",
+     "50%",
+     "25%",
+     "75%",
+     "100%"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/pennet.svg",
+     "caption": "Pennet katagi: Aa × Aa chatishtirish natijasi"
+    }
+   ]
+  },
+  {
+   "title": "O'zgaruvchanlik",
+   "summary": "Bir turga kiruvchi organizmlar nega bir-biriga aynan o'xshamaydi?",
+   "body": [
+    "## Irsiy bo'lmagan o'zgaruvchanlik",
+    "Modifikatsion o'zgaruvchanlik muhit ta'sirida yuzaga keladi, genotip o'zgarmaydi va avlodga o'tmaydi. Masalan, quyoshda teri qorayadi, o'g'it berilgan o'simlik baland o'sadi. Belgining o'zgarish chegarasi reaksiya normasi deyiladi.",
+    "## Irsiy o'zgaruvchanlik",
+    "- Kombinativ: ota-ona genlarining yangi birikmalari. Manbalari: krossingover, xromosomalarning tasodifiy taqsimlanishi, gametalarning tasodifiy uchrashuvi\n- Mutatsion: irsiy moddaning to'satdan o'zgarishi",
+    "## Mutatsiya turlari",
+    "- Gen mutatsiyasi: DNK nukleotidlari o'zgaradi (o'roqsimon hujayrali anemiya, albinizm)\n- Xromosoma mutatsiyasi: xromosoma tuzilishi o'zgaradi\n- Genom mutatsiyasi: xromosomalar soni o'zgaradi (Daun sindromida 21-xromosoma uchta)",
+    "## Mutagenlar",
+    "Rentgen va ultrabinafsha nurlar, ayrim kimyoviy moddalar, ayrim viruslar mutatsiyani ko'paytiradi. Mutatsiyalar zararli, foydali yoki betaraf bo'lishi mumkin.",
+    "Rasmda bir turga mansub mollyuska chig'anoqlarining turli rang va naqshlari ko'rinadi."
+   ],
+   "terms": [
+    {
+     "t": "Modifikatsiya",
+     "d": "Muhit ta'siridagi, avlodga o'tmaydigan o'zgarish"
+    },
+    {
+     "t": "Mutatsiya",
+     "d": "Irsiy moddaning o'zgarishi"
+    },
+    {
+     "t": "Mutagen",
+     "d": "Mutatsiya keltirib chiqaruvchi omil"
+    },
+    {
+     "t": "Reaksiya normasi",
+     "d": "Belgining muhitga qarab o'zgarish chegarasi"
+    }
+   ],
+   "questions": [
+    [
+     "Qaysi o'zgarish avlodga o'tmaydi?",
+     "Quyoshda terining qorayishi",
+     "Gen mutatsiyasi",
+     "Albinizm",
+     "Xromosoma mutatsiyasi"
+    ],
+    [
+     "Daun sindromi nima bilan bog'liq?",
+     "21-xromosoma uchta bo'lishi",
+     "Bitta genning yo'qligi",
+     "Muhit ta'siri",
+     "X xromosoma yetishmasligi"
+    ],
+    [
+     "Mutagen omil qaysi?",
+     "Rentgen nurlari",
+     "Toza havo",
+     "Suv",
+     "Uyqu"
+    ],
+    [
+     "Kombinativ o'zgaruvchanlik manbasi qaysi?",
+     "Krossingover",
+     "O'g'itlash",
+     "Quyosh nuri",
+     "Ovqatlanish"
+    ],
+    [
+     "Reaksiya normasi nimani bildiradi?",
+     "Belgining o'zgarish chegarasini",
+     "Mutatsiya tezligini",
+     "Xromosoma sonini",
+     "Gen uzunligini"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/img/chiganoqlar.jpg",
+     "caption": "Bir tur (Donax variabilis) mollyuskalari chig'anog'ining xilma-xilligi",
+     "credit": "Debivort, CC BY-SA 3.0, Wikimedia Commons (hajmi kichraytirilgan)"
+    }
+   ]
+  }
+ ]
+}
