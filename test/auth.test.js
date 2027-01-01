@@ -26,7 +26,7 @@ test('kirish, ruxsat va sessiya', async () => {
 
     const st = await s.addStudent();
     assert.equal((await st('GET', '/api/me')).body.user.name, 'Aliyev Vali');
-    for (const [m, u, b] of [['GET', '/api/admin/students'], ['GET', '/api/admin/results'], ['GET', '/api/admin/lessons/1'], ['POST', '/api/admin/lessons', {}], ['PUT', '/api/admin/lessons/1', {}], ['DELETE', '/api/admin/lessons/1'], ['POST', '/api/admin/students/import', { text: 'x' }], ['POST', '/api/admin/textbooks', {}], ['POST', '/api/admin/upload?kind=image', Buffer.from('x')]])
+    for (const [m, u, b] of [['GET', '/api/admin/students'], ['GET', '/api/admin/results'], ['GET', '/api/admin/lessons/1'], ['POST', '/api/admin/lessons', {}], ['PUT', '/api/admin/lessons/1', {}], ['DELETE', '/api/admin/lessons/1'], ['POST', '/api/admin/students/import', { text: 'x' }], ['POST', '/api/admin/sections', {}], ['PUT', '/api/admin/sections/5', {}], ['DELETE', '/api/admin/sections/5'], ['POST', '/api/admin/upload?kind=image', Buffer.from('x')]])
       assert.equal((await st(m, u, b)).status, 403, m + u);
     assert.equal((await s.teacher('GET', '/api/lessons/1')).status, 200, "dars o'chmagan");
 

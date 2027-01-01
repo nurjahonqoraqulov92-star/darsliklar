@@ -1,5 +1,6 @@
 // Milliy sertifikatga tayyorlov sahifalari: o'quvchi va sertifikat ustozi uchun.
 import { h, api, toast, act, parseBody, renderBlocks, confetti, countUp } from './ui.js';
+import { section } from './bolim.js';
 
 const LET = 'ABCDEFGH';
 const SUBS = ['Nuklein kislotalar', 'Moddalar almashinuvi va fotosintez', "Irsiylanish va genlar ta'siri", 'Birikkan irsiylanish va jins', 'Mitoz, meyoz, gametogenez'];
@@ -47,7 +48,7 @@ async function home({ main, me, hero, go }) {
     h('section', { class: 'facts' }, [['43', 'topshiriq'], ['100', 'daqiqa test'], ['80', 'daqiqa yozma ish'], ['75', 'ball yozma ishda']].map(([n, t]) => h('div', {}, h('b', {}, n), h('span', {}, t)))),
     h('h2', {}, "Imtihon bo'limlari"),
     h('div', { class: 'cards blocks' }, d.blocks.map((b, i) => h('a', { class: 'card', href: '#/sert/bolim/' + b.id, style: { '--i': i } },
-      h('div', { class: 'card-text' }, h('span', { class: 'count' }, h('b', {}, String(b.count)), ' ta topshiriq'), h('h2', {}, b.name), h('p', {}, `Imtihonda ${b.nums}-topshiriqlar`.replace(/ (\d+)-topshiriqlar/, ' $1-topshiriq')),
+      h('div', { class: 'card-text' }, h('span', { class: 'how-many' }, h('b', {}, String(b.count)), ' ta topshiriq'), h('h2', {}, b.name), h('p', {}, `Imtihonda ${b.nums}-topshiriqlar`.replace(/ (\d+)-topshiriqlar/, ' $1-topshiriq')),
         h('div', { class: 'meter', style: { '--p': b.stat ? pct(b.stat) + '%' : '0%' } }), h('small', { class: 'muted' }, b.stat ? `${pct(b.stat)}% to'g'ri, ${b.stat.n} ta javob` : 'Hali mashq qilinmagan'))))),
     h('h2', {}, 'Sinov imtihonlarim'),
     d.exams.length ? h('ul', { class: 'rows' }, d.exams.map(e => h('li', {}, h('span', { class: 'grow' }, day(e.started)), h('span', { class: 'score ' + tone(100 * e.score / e.total) }, `Test ${e.score} / ${e.total}`), h('span', {}, written(e)), h('a', { href: '#/sert/imtihon/' + e.id }, "Tahlilni ko'rish"))))
@@ -60,7 +61,7 @@ async function block({ main, hero, link }, id) {
   main.replaceChildren(h('article', { class: 'lesson' }, hero('s', 's', link('#/sert', 'back', "← Sertifikat bo'limlari"), h('h1', {}, b.name), h('p', {}, `Imtihonda ${b.count} ta topshiriq (${b.nums})`),
     h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/sert/mashq/' + b.id }, 'Mashq qilish'), h('span', {}, `Bazada ${b.total} ta savol`))),
     h('div', { class: 'notes' }, secs.map(s => h('section', { class: 'panel' }, s.title && h('h2', {}, s.title), renderBlocks(s.blocks)))),
-    b.lessons.length > 0 && h('section', {}, h('h2', {}, 'Batafsil darslar'), h('ul', { class: 'books' }, b.lessons.map(l => h('li', {}, h('a', { href: '#/dars/' + l.id }, l.title), h('span', { class: 'muted' }, `${l.grade}-sinf`)))))));
+    b.lessons.length > 0 && h('section', {}, h('h2', {}, 'Batafsil darslar'), h('ul', { class: 'books' }, b.lessons.map(l => h('li', {}, h('a', { href: '#/dars/' + l.id }, l.title), h('span', { class: 'muted' }, section(l.grade))))))));
 }
 
 async function practice({ main, theme, link, route }, id) {

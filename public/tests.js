@@ -239,7 +239,7 @@ export function parseKey(text) {
 }
 
 /** PDF sahifalarini ustozning brauzerida rasmga aylantiradi. */
-async function pdfPages(file, say) {
+export async function pdfPages(file, say) {
   let pdf; try { pdf = await import('/vendor/pdfjs/pdf.min.mjs'); } catch { throw new Error('PDF ochadigan qism yuklanmadi. Internetni tekshiring yoki brauzerni yangilang.'); }
   pdf.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
   let data; try { data = new Uint8Array(await file.arrayBuffer()); } catch { throw new Error("Fayl o'qilmadi. Uni qayta tanlang."); }
@@ -274,7 +274,7 @@ export async function testEditor(box, arg) {
   const starts = h('input', { type: 'datetime-local', required: true, value: local(t?.starts ?? at(19, late)), disabled: locked }), ends = h('input', { type: 'datetime-local', required: true, value: local(t?.ends ?? at(21, late)), disabled: done });
   const first = { starts: starts.value, ends: ends.value }, time = (el, k) => t && el.value === first[k] ? t[k] : new Date(el.value).getTime();
   starts.addEventListener('change', () => { const a = new Date(starts.value).getTime(); if (a && !(new Date(ends.value).getTime() > a)) ends.value = local(a + 2 * 36e5); });
-  const picks = classes.map(c => { const i = h('input', { type: 'checkbox', value: c.class, disabled: done }); i.checked = !!t?.classes.includes(c.class); return h('label', { class: 'pick' }, i, h('span', {}, `${c.class || 'Sinfsiz'} `, h('small', {}, `${c.n} ta`))); });
+  const picks = classes.map(c => { const i = h('input', { type: 'checkbox', value: c.class, disabled: done }); i.checked = !!t?.classes.includes(c.class); return h('label', { class: 'pick' }, i, h('span', {}, `${c.class || 'Guruhsiz'} `, h('small', {}, `${c.n} ta`))); });
 
   const file = h('input', { type: 'file', accept: 'application/pdf,.pdf' }), say = h('p', { class: 'muted', 'aria-live': 'polite' }, pages.length ? `${pages.length} sahifa` : ''), look = h('div');
   const preview = () => look.replaceChildren(...(pages.length ? [viewer(pages)] : [])); preview();

@@ -9,6 +9,12 @@ import * as auth from './lib/auth.js';
 import { sertRoutes, seedSert } from './lib/sert.js';
 import { supportRoutes } from './lib/support.js';
 import { testRoutes } from './lib/tests.js';
+import { tutorRoutes, dayOf } from './lib/repetitor.js';
+import { chekRoutes } from './lib/chek.js';
+import { createReader } from './lib/oqish.js';
+import { accountRoutes } from './lib/hisob.js';
+import { payRoutes, payKeys } from './lib/tolov.js';
+import { SECTIONS, GROUPS } from './public/bolim.js';
 
 const ROOT = import.meta.dirname;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -20,7 +26,7 @@ const SRC_RE = /^\/(img|uploads)\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp|gif)$/;
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const bad = msg => new HttpError(400, msg);
 
-export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, ipHeader = 'x-forwarded-for', teacherPassword, sertPassword, supportPassword, accounts, limits = {} }) {
+export async function createApp({ reader: givenReader, dataDir, contentDir = path.join(ROOT, 'content'), trustProxy = false, ipHeader = 'x-forwarded-for', teacherPassword, sertPassword, supportPassword, accounts, pay: payEnv = {}, limits = {} }) {
   const maxImage = limits.image ?? 10 * MB, maxPdf = limits.pdf ?? 150 * MB, maxVideo = limits.video ?? 2048 * MB;
   const db = openDb(dataDir);
   // Yuklash paytida server o'chib qolgan bo'lsa, chala fayllar qoladi
@@ -58,7 +64,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   function lessonFull(id, withAnswers) {
     const l = get('SELECT * FROM lessons WHERE id=?', id);
     if (!l) throw new HttpError(404, 'Dars topilmadi');
-    l.terms = JSON.parse(l.terms);
+    l.terms = JSON.parse(l.terms); l.slides = JSON.parse(l.slides);
     l.images = all('SELECT id,src,caption,credit FROM images WHERE lesson_id=? ORDER BY ord', id)
       .map(im => ({ ...im, hotspots: all('SELECT id,x,y,label,info FROM hotspots WHERE image_id=? ORDER BY id', im.id) }));
     l.questions = all('SELECT id,text,options,correct FROM questions WHERE lesson_id=? ORDER BY ord', id).map(q => {
@@ -70,7 +76,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     return l;
   }
 
-  // Darsga biriktirilgan videoning sinfi doim darsnikidan olinadi
+  // Darsga biriktirilgan videoning bo'limi doim darsnikidan olinadi
   const VIDEOS = 'SELECT v.id, COALESCE(l.grade, v.grade) AS grade, v.lesson_id, l.title AS lesson, v.title, v.url FROM videos v LEFT JOIN lessons l ON l.id=v.lesson_id';
 
   function cleanVideo(b) {
@@ -101,8 +107,9 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   function removeUnused(urls) {
     for (const u of new Set(urls)) {
       if (!u.startsWith('/uploads/')) continue;
-      if (get('SELECT 1 FROM images WHERE src=?', u) || get('SELECT 1 FROM textbooks WHERE url=?', u) || get('SELECT 1 FROM videos WHERE url=?', u) || get('SELECT 1 FROM users WHERE avatar=?', u) || get('SELECT 1 FROM tests WHERE instr(pages, ?)', u)) continue;
+      if (get('SELECT 1 FROM images WHERE src=?', u) || get('SELECT 1 FROM textbooks WHERE url=?', u) || get('SELECT 1 FROM videos WHERE url=?', u) || get('SELECT 1 FROM users WHERE avatar=?', u) || get('SELECT 1 FROM lessons WHERE instr(slides, ?)', u) || get('SELECT 1 FROM tests WHERE instr(pages, ?)', u) || tutor.uses(u)) continue;
       try { unlinkSync(path.join(dataDir, 'uploads', path.basename(u))); } catch {}
+      run('DELETE FROM hw_files WHERE name=?', path.basename(u));
     }
   }
 
@@ -117,7 +124,14 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     if (!Array.isArray(v) || v.length > max) throw bad(`${name}: ro'yxat noto'g'ri`);
     return v;
   };
-  const gradeOf = v => { const g = Number(v); if (!Number.isInteger(g) || g < 5 || g > 11) throw bad("Sinf 5–11 oralig'ida bo'lishi kerak"); return g; };
+  const sections = () => all('SELECT id, name, look FROM sections ORDER BY id');
+  const gradeOf = v => { const g = Number(v); if (!Number.isInteger(g) || !get('SELECT 1 FROM sections WHERE id=?', g)) throw bad("Bo'limni tanlang"); return g; };
+  const image = v => { if (!SRC_RE.test(v)) throw bad("Rasm manzili noto'g'ri"); return v; };
+  function cleanSection(b, id = 0) {
+    const name = str(b.name, 60, "Bo'lim nomi", true), look = Number(b.look); if (!SECTIONS[look]) throw bad('Rangini tanlang');
+    if (get('SELECT 1 FROM sections WHERE name=? COLLATE NOCASE AND id<>?', name, id)) throw new HttpError(409, "Bu nomli bo'lim bor");
+    return [name, look];
+  }
 
   function cleanLesson(b) {
     return {
@@ -125,8 +139,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       title: str(b.title, 200, 'Mavzu nomi', true), summary: str(b.summary, 1000, 'Qisqacha'), body: str(b.body, 50000, 'Matn'),
       terms: list(b.terms, 60, 'Atamalar').map(t => ({ t: str(t?.t, 100, 'Atama', true), d: str(t?.d, 600, 'Atama izohi') })),
       images: list(b.images, 20, 'Rasmlar').map(im => {
-        if (!SRC_RE.test(im?.src)) throw bad("Rasm manzili noto'g'ri");
-        return { id: im.id, src: im.src, caption: str(im.caption, 300, 'Rasm izohi'), credit: str(im.credit, 300, 'Muallif'),
+        return { id: im?.id, src: image(im?.src), caption: str(im.caption, 300, 'Rasm izohi'), credit: str(im.credit, 300, 'Muallif'),
           hotspots: list(im.hotspots, 40, 'Nuqtalar').map(h => {
             const x = Number(h?.x), y = Number(h?.y);
             if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) throw bad("Nuqta o'rni noto'g'ri");
@@ -139,14 +152,22 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
         if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= options.length) throw bad(`${i + 1}-savolda to'g'ri javob belgilanmagan`);
         return { text: str(q.text, 500, `${i + 1}-savol`, true), options, correct: q.correct };
       }),
+      slides: list(b.slides, 80, 'Slaydlar').map((s, i) => {
+        const x = { src: s?.src ? image(s.src) : '', title: str(s?.title, 200, `${i + 1}-slayd sarlavhasi`), text: str(s?.text, 3000, `${i + 1}-slayd matni`) };
+        if (!x.src && !x.title && !x.text) throw bad(`${i + 1}-slayd bo'sh. Rasm qo'ying yoki matn yozing.`);
+        return x;
+      }),
     };
   }
 
-  async function readJson(req, max) {
-    if (!/^application\/json/.test(req.headers['content-type'] ?? '')) throw new HttpError(415, 'JSON kutilgan edi');
+  async function readRaw(req, max) {
     let size = 0; const chunks = [];
     for await (const c of req) { if ((size += c.length) > max) throw new HttpError(413, "So'rov juda katta"); chunks.push(c); }
-    let v; try { v = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw bad("JSON noto'g'ri"); }
+    return Buffer.concat(chunks).toString('utf8');
+  }
+  async function readJson(req, max) {
+    if (!/^application\/json/.test(req.headers['content-type'] ?? '')) throw new HttpError(415, 'JSON kutilgan edi');
+    let v; try { v = JSON.parse(await readRaw(req, max)); } catch (e) { throw e instanceof HttpError ? e : bad("JSON noto'g'ri"); }
     if (!v || typeof v !== 'object' || Array.isArray(v)) throw bad("JSON noto'g'ri");
     return v;
   }
@@ -165,8 +186,8 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
   const kindOf = ext => ext === 'pdf' ? 'pdf' : ext === 'mp4' || ext === 'webm' ? 'video' : 'image';
   const WRONG = { pdf: 'Bu PDF fayl emas', video: "Video MP4 yoki WebM bo'lishi kerak", image: "Rasm PNG, JPG, WEBP yoki GIF bo'lishi kerak" };
 
-  async function upload(req, kind) {
-    const max = { pdf: maxPdf, video: maxVideo, image: maxImage }[kind];
+  async function upload(req, kind, most = Infinity) {
+    const max = Math.min(most, { pdf: maxPdf, video: maxVideo, image: maxImage }[kind]);
     const tooBig = () => new HttpError(413, `Fayl juda katta (eng ko'pi ${Math.round(max / MB)} MB)`);
     const length = Number(req.headers['content-length']) || 0;
     if (length > max) throw tooBig();
@@ -188,9 +209,20 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     } catch (e) { try { unlinkSync(tmp); } catch {} throw e; }
   }
 
-  const support = supportRoutes({ db, tx, all, get, run, str, HttpError });
+  const support = supportRoutes({ db, tx, all, get, run, str, HttpError, pay: () => pay });
   const tests = testRoutes({ db, tx, all, get, run, str, list, bad, HttpError, removeUnused, notice: support.notice });
-  const timer = setInterval(() => { try { tests.tick(); } catch (e) { console.error(e); } }, 15e3); timer.unref();
+  async function verifyPassword(user, password) {
+    const key = 'parol|' + user.id;
+    if (byLogin.blocked(key)) throw new HttpError(429, "Urinishlar ko'payib ketdi. 5 daqiqadan keyin qayta urinib ko'ring.");
+    byLogin.hit(key);
+    if (!await auth.checkPassword(String(password ?? '').trim().slice(0, 200), get('SELECT pass FROM users WHERE id=?', user.id).pass)) throw bad("Hozirgi parol noto'g'ri");
+    byLogin.clear(key);
+  }
+  const account = accountRoutes({ db, tx, all, get, run, str, bad, HttpError, notice: support.notice, tutor: () => tutor, verifyPassword, sessionRow: sid => auth.sessionId(db, sid) });
+  const tutor = tutorRoutes({ db, tx, all, get, run, str, list, bad, HttpError, removeUnused, notice: support.notice, log: account.log, prefsOf: account.prefsOf, online: u => ({ ...pay.online(u), chek: chek.mine(u) }), dropped: id => pay.dropped(id) });
+  const pay = payRoutes({ db, tx, all, get, run, HttpError, bad, tutor, notice: support.notice, keys: payKeys(payEnv) });
+  const reader = givenReader ?? createReader(), chek = chekRoutes({ db, tx, all, get, run, str, bad, HttpError, tutor, notice: support.notice, log: account.log, removeUnused, dataDir, reader });
+  const timer = setInterval(() => { for (const x of [tests, tutor, pay, chek]) try { x.tick(); } catch (e) { console.error(e); } }, 15e3); timer.unref();
   const sert = sertRoutes({ db, all, get, run, str, list, bad, HttpError, removeUnused, limits });
 
   function profile(u) {
@@ -209,17 +241,21 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     for (let i = 2; get('SELECT 1 FROM users WHERE login=? UNION SELECT 1 FROM requests WHERE login=?', login, login); i++) login = base + i;
     return login; };
   const person = b => {
-    const name = auth.cleanName(b.name), cls = auth.normalizeClass(b.class);
+    const name = auth.cleanName(b.name), cls = auth.cleanGroup(b.class);
     if (!name) throw bad("Familiya va ismni to'liq yozing, masalan: Aliyev Vali");
-    if (!cls) throw bad("Sinf yoki guruhni shunday yozing: 8-A yoki 1-guruh");
+    if (!cls) throw bad("Guruh nomini yozing (30 belgigacha), masalan: 1-guruh");
     return { name, cls };
   };
   const myStudent = (id, user) => { const u = get("SELECT * FROM users WHERE id=? AND role='student' AND track=?", id, user.track); if (!u) throw new HttpError(404, "O'quvchi topilmadi"); return u; };
 
+  /** To'lov muddati o'tgan o'quvchiga faqat shular ochiq: to'lash, chek yuborish, Jarvis, hisob xavfsizligi va chiqish. */
+  const UNLOCKED = /^\/api\/(me|login|logout|register|wallet|pay\/order|chek(\/upload)?|chat(\/\w+)?|settings|security(\/.*)?|password)$/;
+  const isLocked = u => u?.role === 'student' && tutor.payOf(u.id).locked;
   // ---------- Marshrutlar: [usul, yo'l, ruxsat, funksiya] ----------
   const routes = [
-    ['GET', '/api/me', 'any', ({ user }) => ({ user: user ?? null })],
-    ['POST', '/api/login', 'any', async ({ body, ip, res, secure }) => {
+    ['GET', '/api/me', 'any', ({ user }) => ({ user: user ? { ...user, lock: isLocked(user) } : null })],
+    ['GET', '/api/sections', 'user', () => ({ sections: sections() })],
+    ['POST', '/api/login', 'any', async ({ body, ip, ua, res, secure }) => {
       const login = str(body.login, 60, 'Login', true).toLowerCase(), password = typeof body.password === 'string' ? body.password.trim() : '';
       const key = ip + '|' + login;
       if (byLogin.blocked(key) || byIp.blocked(ip)) throw new HttpError(429, "Urinishlar ko'payib ketdi. 5 daqiqadan keyin qayta kiring.");
@@ -229,26 +265,35 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       if (ok && (u || wait)) byIp.undo(ip);
       if (wait && ok) { byLogin.clear(key); throw new HttpError(403, "Arizangizni ustoz hali tasdiqlamagan. Tasdiqlagach, shu login va parol bilan kirasiz."); }
       // Tekshiruv paytida ustoz parolni almashtirgan bo'lsa, eskisi bilan kirilmasin
-      if (!u || !ok || get('SELECT pass FROM users WHERE id=?', u.id)?.pass !== u.pass) throw new HttpError(401, "Login yoki parol noto'g'ri");
+      if (!u || !ok || get('SELECT pass FROM users WHERE id=?', u.id)?.pass !== u.pass) { if (u) account.entered(u.id, 0, ua, ip); throw new HttpError(401, "Login yoki parol noto'g'ri"); }
       byLogin.clear(key);
-      const s = auth.createSession(db, u.id);
+      if (u.role === 'student' && tutor.state(u.id) === 'ketgan') throw new HttpError(403, 'Hisobingiz arxivga olingan. Qayta ochish uchun ustozingizga ayting.');
+      if (account.twofa(u.id)) {
+        const code = str(body.code, 40, 'Kod'), k = 'kod|' + u.id; if (!code) return { code: true };
+        if (byLogin.blocked(k)) throw new HttpError(429, "Urinishlar ko'payib ketdi. 5 daqiqadan keyin qayta kiring."); byLogin.hit(k);
+        if (!account.secondStep(u.id, code)) { account.entered(u.id, 2, ua, ip); throw new HttpError(401, "Kod noto'g'ri. Ilovadagi yangi kodni yozing."); }
+        byLogin.clear(k);
+      }
+      account.entered(u.id, 1, ua, ip);
+      const s = auth.createSession(db, u.id, { ua, ip });
       res.setHeader('Set-Cookie', `sid=${s.token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${s.maxAge}${secure ? '; Secure' : ''}`);
-      return { user: { id: u.id, name: u.name, class: u.class, login: u.login, role: u.role, track: u.track, avatar: u.avatar } };
+      return { user: { id: u.id, name: u.name, class: u.class, login: u.login, role: u.role, track: u.track, avatar: u.avatar, prefs: JSON.parse(u.prefs), lock: isLocked(u) } };
     }],
     // Ro'yxatdan o'tish: ariza ustoz tasdiqlaguncha kutadi
     ['POST', '/api/register', 'any', async ({ body, ip }) => {
-      const { name, cls } = person(body), password = str(body.password, 200, 'Parol', true);
+      const group = GROUPS.find(g => g.name === auth.cleanGroup(body.class)); if (!group) throw bad(`Guruhingizni tanlang: ${GROUPS.map(g => g.name).join(' yoki ')}`);
+      const { track } = group, { name, cls } = person(body), phone = tutor.phone(body.phone, 'Telefon'), password = str(body.password, 200, 'Parol', true);
       if (password.length < 8) throw bad("Parol kamida 8 belgi bo'lsin");
       if (auth.weakPassword(password, auth.makeLogin(name))) throw bad(EASY);
-      if (!['oddiy', 'sertifikat'].includes(body.track)) throw bad('Nima uchun yozilayotganingizni tanlang');
+      if (all("SELECT prefs FROM users WHERE role='teacher' AND track=?", track).some(t => JSON.parse(t.prefs).open === false)) throw new HttpError(403, "Hozircha yangi o'quvchi qabul qilinmayapti. Ustozga murojaat qiling.");
       if (byRegister.blocked(ip)) throw new HttpError(429, "Arizalar ko'payib ketdi. Bir soatdan keyin qayta urinib ko'ring.");
       byRegister.hit(ip);
       const pass = await auth.hashPassword(password);
       return tx(db, () => {
         if (get('SELECT COUNT(*) AS n FROM requests').n >= MAX_REQUESTS) throw new HttpError(429, "Kutayotgan arizalar juda ko'p. Ustozga ayting.");
-        if (get('SELECT 1 FROM requests WHERE name=? COLLATE NOCASE AND class=? AND track=?', name, cls, body.track)) throw new HttpError(409, 'Bu ism bilan ariza yuborilgan. Ustoz tasdiqlashini kuting.');
+        if (get('SELECT 1 FROM requests WHERE name=? COLLATE NOCASE AND class=? AND track=?', name, cls, track)) throw new HttpError(409, 'Bu ism bilan ariza yuborilgan. Ustoz tasdiqlashini kuting.');
         const login = freeLogin(name);
-        run('INSERT INTO requests(name,class,login,pass,track,at) VALUES(?,?,?,?,?,?)', name, cls, login, pass, body.track, Date.now());
+        run('INSERT INTO requests(name,class,login,pass,track,at,phone) VALUES(?,?,?,?,?,?,?)', name, cls, login, pass, track, Date.now(), phone);
         return { login };
       });
     }],
@@ -257,14 +302,15 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       res.setHeader('Set-Cookie', 'sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
       return { ok: true };
     }],
-    ['GET', '/api/profile', 'user', ({ user }) => user.role === 'student' ? profile(user) : user.role === 'support' ? { avatar: user.avatar, waiting: support.waiting() } : { avatar: user.avatar, students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND track=?", user.track).n, lessons: get('SELECT COUNT(*) AS n FROM lessons').n, videos: get('SELECT COUNT(*) AS n FROM videos').n }],
+    ['GET', '/api/profile', 'user', ({ user }) => user.role === 'student' ? { ...profile(user), pay: tutor.payOf(user.id) } : user.role === 'support' ? { avatar: user.avatar, waiting: support.waiting() } : { avatar: user.avatar, students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND track=?", user.track).n, lessons: get('SELECT COUNT(*) AS n FROM lessons').n, videos: get('SELECT COUNT(*) AS n FROM videos').n }],
     ['DELETE', '/api/avatar', 'user', ({ user }) => { setAvatar(user.id, ''); return { ok: true }; }],
     ['GET', '/api/catalog', 'user', ({ user }) => ({
       lessons: all(`SELECT l.id, l.grade, l.ord, l.title, l.summary,
-          (SELECT src FROM images WHERE lesson_id=l.id ORDER BY ord LIMIT 1) AS cover,
+          json_array_length(l.slides) AS slides,
+          COALESCE((SELECT src FROM images WHERE lesson_id=l.id ORDER BY ord LIMIT 1), (SELECT value->>'$.src' FROM json_each(l.slides) WHERE value->>'$.src'<>'' ORDER BY key LIMIT 1)) AS cover,
           (SELECT MAX(100*score/total) FROM results WHERE lesson_id=l.id AND user_id=?) AS best
         FROM lessons l ORDER BY l.grade, l.ord, l.id`, user.id),
-      textbooks: all('SELECT * FROM textbooks ORDER BY grade, title'),
+      sections: sections(),
       videos: all(VIDEOS + ' ORDER BY 2, l.ord, v.id'),
     })],
     ['GET', '/api/lessons/:id', 'user', ({ id }) => lessonFull(id, false)],
@@ -316,27 +362,22 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     ['PUT', '/api/admin/lessons/:id', 'teacher', ({ id, body }) => {
       const before = lessonFull(id, false), l = cleanLesson(body);
       tx(db, () => saveLesson(db, l, id));
-      removeUnused(before.images.map(i => i.src));
+      removeUnused([...before.images, ...before.slides].map(i => i.src));
       return { id };
     }],
     ['DELETE', '/api/admin/lessons/:id', 'teacher', ({ id }) => {
       const before = lessonFull(id, false);
       run('DELETE FROM lessons WHERE id=?', id);
-      removeUnused(before.images.map(i => i.src));
+      removeUnused([...before.images, ...before.slides].map(i => i.src));
       return { ok: true };
     }],
-    ['POST', '/api/admin/textbooks', 'teacher', ({ body }) => {
-      const url = str(body.url, 1000, 'Havola', true), title = str(body.title, 200, 'Kitob nomi', true), grade = gradeOf(body.grade);
-      if (!/^\/uploads\/[a-f0-9]+\.pdf$/.test(url)) {
-        let ok = false; try { ok = /^https?:$/.test(new URL(url).protocol); } catch {}
-        if (!ok) throw bad("Havola https:// bilan boshlanishi kerak");
-      }
-      return { id: Number(run('INSERT INTO textbooks(grade,title,url) VALUES(?,?,?)', grade, title, url).lastInsertRowid) };
-    }],
-    ['DELETE', '/api/admin/textbooks/:id', 'teacher', ({ id }) => {
-      const t = get('SELECT url FROM textbooks WHERE id=?', id);
-      if (!t) throw new HttpError(404, 'Kitob topilmadi');
-      run('DELETE FROM textbooks WHERE id=?', id); removeUnused([t.url]);
+    ['POST', '/api/admin/sections', 'teacher', ({ body }) => { const v = cleanSection(body); if (sections().length >= 40) throw bad("Bo'limlar soni 40 tadan oshmasin"); return { id: Number(run('INSERT INTO sections(name,look) VALUES(?,?)', ...v).lastInsertRowid) }; }],
+    ['PUT', '/api/admin/sections/:id', 'teacher', ({ id, body }) => { if (!run('UPDATE sections SET name=?, look=? WHERE id=?', ...cleanSection(body, id), id).changes) throw new HttpError(404, "Bo'lim topilmadi"); return { id }; }],
+    ['DELETE', '/api/admin/sections/:id', 'teacher', ({ id }) => {
+      if (get('SELECT 1 FROM lessons WHERE grade=?', id) || get('SELECT 1 FROM videos v LEFT JOIN lessons l ON l.id=v.lesson_id WHERE COALESCE(l.grade, v.grade)=?', id)) throw new HttpError(409, "Bo'limda mavzu yoki video bor. Avval ularni boshqa bo'limga o'tkazing yoki o'chiring.");
+      if (sections().length === 1) throw bad("Kamida bitta bo'lim qolsin");
+      if (!run('DELETE FROM sections WHERE id=?', id).changes) throw new HttpError(404, "Bo'lim topilmadi");
+      run('UPDATE videos SET grade=(SELECT grade FROM lessons WHERE id=lesson_id) WHERE grade=? AND lesson_id IS NOT NULL', id); // mavzusi boshqa bo'limga ko'chgan video
       return { ok: true };
     }],
     ['POST', '/api/admin/videos', 'teacher', ({ body }) => {
@@ -354,10 +395,10 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       run('DELETE FROM videos WHERE id=?', id); removeUnused([v.url]);
       return { ok: true };
     }],
-    ['GET', '/api/admin/students', 'teacher', ({ user }) => ({ students: people("u.role='student' AND u.track=?", user.track) })],
+    ['GET', '/api/admin/students', 'teacher', ({ user }) => ({ students: people("u.role='student' AND u.track=?", user.track).map(u => ({ ...u, state: tutor.state(u.id), balance: tutor.balance(u.id), pay: tutor.payOf(u.id) })) })],
     ['GET', '/api/admin/students/:id', 'teacher', ({ id, user }) => profile(myStudent(id, user))],
     ['DELETE', '/api/admin/students/:id/avatar', 'teacher', ({ id, user }) => { myStudent(id, user); setAvatar(id, ''); return { ok: true }; }],
-    ['GET', '/api/admin/requests', 'teacher', ({ user }) => ({ requests: all(`SELECT q.id, q.name, q.class, q.login, q.at,
+    ['GET', '/api/admin/requests', 'teacher', ({ user }) => ({ requests: all(`SELECT q.id, q.name, q.class, q.login, q.at, q.phone,
         (SELECT u.class FROM users u WHERE u.role='student' AND u.name=q.name COLLATE NOCASE LIMIT 1) AS same
         FROM requests q WHERE q.track=? ORDER BY q.id`, user.track) })],
     ['POST', '/api/admin/requests/:id/approve', 'teacher', ({ id, body, user }) => tx(db, () => {
@@ -365,7 +406,8 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       if (!q) throw new HttpError(404, 'Ariza topilmadi');
       const { name, cls } = person(body);
       if (get("SELECT 1 FROM users WHERE role='student' AND name=? COLLATE NOCASE AND class=?", name, cls)) throw new HttpError(409, `${name} (${cls}) ro'yxatda bor. Paroli unutilgan bo'lsa, arizani rad etib, profilidan yangi parol bering.`);
-      run("INSERT INTO users(name,class,login,pass,role,track) VALUES(?,?,?,?,'student',?)", name, cls, q.login, q.pass, q.track);
+      const uid = Number(run("INSERT INTO users(name,class,login,pass,role,track) VALUES(?,?,?,?,'student',?)", name, cls, q.login, q.pass, q.track).lastInsertRowid);
+      tutor.ensureGroup(q.track, cls); run('INSERT INTO cards(user_id,phone,joined) VALUES(?,?,?)', uid, q.phone, dayOf());
       run('DELETE FROM requests WHERE id=?', id);
       return { name, login: q.login };
     })],
@@ -382,7 +424,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
         for (const c of created) {
           if (get("SELECT 1 FROM users WHERE role='student' AND name=? AND class=?", c.name, c.class)) { errors.push({ line: `${c.name} ${c.class}`, why: "Bu o'quvchi ro'yxatda bor" }); continue; }
           const login = freeLogin(c.name);
-          run("INSERT INTO users(name,class,login,pass,role,track) VALUES(?,?,?,?,'student',?)", c.name, c.class, login, c.hash, user.track);
+          run("INSERT INTO users(name,class,login,pass,role,track) VALUES(?,?,?,?,'student',?)", c.name, c.class, login, c.hash, user.track); tutor.ensureGroup(user.track, c.class);
           added.push({ name: c.name, class: c.class, login, password: c.password });
         }
       });
@@ -393,19 +435,19 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       if (!u) throw new HttpError(404, "O'quvchi topilmadi");
       const password = auth.randomPassword();
       run('UPDATE users SET pass=? WHERE id=?', await auth.hashPassword(password), id);
-      run('DELETE FROM sessions WHERE user_id=?', id);
+      run('DELETE FROM sessions WHERE user_id=?', id); run('DELETE FROM twofa WHERE user_id=?', id); account.log(user.id, 'Yangi parol berildi', u.name);
       return { ...u, password };
     }],
     // O'quvchini boshqa profilga o'tkazish: natijalari saqlanadi
     ['PUT', '/api/admin/students/:id/track', 'teacher', ({ id, user }) => {
       const next = user.track === 'sertifikat' ? 'oddiy' : 'sertifikat';
-      if (!run("UPDATE users SET track=? WHERE id=? AND role='student' AND track=?", next, id, user.track).changes) throw new HttpError(404, "O'quvchi topilmadi");
+      const u = myStudent(id, user); run('UPDATE users SET track=? WHERE id=?', next, id); tutor.ensureGroup(next, u.class); account.log(user.id, "O'quvchi boshqa ustozga o'tkazildi", u.name);
       return { track: next };
     }],
     ['DELETE', '/api/admin/students/:id', 'teacher', ({ id, user }) => {
-      const photos = [...sert.photosOf(id), myStudent(id, user).avatar];
+      const u = myStudent(id, user), photos = [...sert.photosOf(id), u.avatar, ...tutor.filesOf(id)];
       if (!run("DELETE FROM users WHERE id=? AND role='student' AND track=?", id, user.track).changes) throw new HttpError(404, "O'quvchi topilmadi");
-      removeUnused(photos);
+      removeUnused(photos); account.log(user.id, "O'quvchi o'chirildi", `${u.name} (${u.class})`);
       return { ok: true };
     }],
     ['GET', '/api/admin/results', 'teacher', ({ user }) => ({
@@ -414,19 +456,15 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
         FROM results r JOIN users u ON u.id=r.user_id JOIN lessons l ON l.id=r.lesson_id
         WHERE u.track=? GROUP BY u.id, l.id ORDER BY last DESC`, user.track),
     })],
-    ['POST', '/api/password', 'user', async ({ body, user }) => {
-      const key = 'parol|' + user.id;
-      if (byLogin.blocked(key)) throw new HttpError(429, "Urinishlar ko'payib ketdi. 5 daqiqadan keyin qayta urinib ko'ring.");
+    ['POST', '/api/password', 'user', async ({ body, user, ip, ua }) => {
       const next = str(body.next, 200, 'Yangi parol', true);
       if (next.length < 8) throw bad("Yangi parol kamida 8 belgi bo'lsin");
       if (auth.weakPassword(next, user.login)) throw bad(EASY);
-      byLogin.hit(key);
-      if (!await auth.checkPassword(String(body.current ?? '').trim().slice(0, 200), get('SELECT pass FROM users WHERE id=?', user.id).pass)) throw bad("Hozirgi parol noto'g'ri");
-      byLogin.clear(key);
+      await verifyPassword(user, body.current);
       run('UPDATE users SET pass=? WHERE id=?', await auth.hashPassword(next), user.id);
       run('DELETE FROM sessions WHERE user_id=?', user.id);
-      const s = auth.createSession(db, user.id);
-      return { ok: true, _session: s };
+      account.log(user.id, 'Parol almashtirildi');
+      return { ok: true, _session: auth.createSession(db, user.id, { ua, ip }) };
     }],
     // Operator hamma profilni ko'radi, lekin hech narsani o'zgartira olmaydi
     ['GET', '/api/support/people', 'support', () => ({ people: people("u.role<>'support'") })],
@@ -435,7 +473,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
       const base = u.role === 'student' ? profile(u) : { id: u.id, name: u.name, class: u.class, login: u.login, track: u.track, avatar: u.avatar, students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND track=?", u.track).n };
       return { ...base, role: u.role, chat: !!get('SELECT 1 FROM chats WHERE user_id=? AND asked IS NOT NULL', id) };
     }],
-    ...sert.routes, ...support.routes, ...tests.routes,
+    ...sert.routes, ...support.routes, ...tests.routes, ...tutor.routes, ...chek.routes, ...account.routes, ...pay.routes,
   ].map(([m, p, role, fn]) => ({ m, role, fn, re: new RegExp('^' + p.replace(':id', '(?<id>\\d{1,12})') + '$') }));
 
   function leaders(cls) {
@@ -484,8 +522,16 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     const p = url.pathname;
     // Chala so'rov yuborib ulanishni band qilib turish mumkin emas; katta fayl yuklash bundan mustasno
     const slow = setTimeout(() => { if (!req.complete) req.destroy(); }, bodyMs); slow.unref(); res.once('close', () => { if (req.complete) clearTimeout(slow); });
-    const file = kind => { clearTimeout(slow); return upload(req, kind); };
+    const file = (kind, most) => { clearTimeout(slow); return upload(req, kind, most); };
+    const ua = String(req.headers['user-agent'] ?? '').slice(0, 300);
 
+    // Payme va Click serverlari: login yo'q, har bir so'rovning kaliti yoki imzosi tekshiriladi
+    const gate = /^\/api\/pay\/(payme|click)$/.exec(p)?.[1];
+    if (gate) {
+      if (!pay.on(gate)) throw new HttpError(404, 'Topilmadi');
+      const raw = await readRaw(req, 64 * 1024), out = gate === 'payme' ? pay.payme(req.method, req.headers.authorization, raw) : pay.click(raw);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(out)); return;
+    }
     if (p.startsWith('/api/')) {
       const user = auth.sessionUser(db, sid);
       const write = req.method !== 'GET';
@@ -499,12 +545,15 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
         if (role === 'sertUstoz' && (user.role !== 'teacher' || user.track !== 'sertifikat')) throw new HttpError(403, "Bu bo'lim faqat sertifikat ustozi uchun");
       };
       if (write && user) { const k = String(user.id); if (byWriter.blocked(k)) throw new HttpError(429, "Juda ko'p so'rov yuborildi. Bir daqiqa kuting."); byWriter.hit(k); }
+      if (user && !UNLOCKED.test(p) && isLocked(user)) throw new HttpError(423, "To'lov muddati o'tgan, sayt vaqtincha yopilgan");
       let out;
       if (p === '/api/avatar' && req.method === 'POST') {
         need('user'); const k = String(user.id);
         if (byAvatar.blocked(k)) throw new HttpError(429, "Rasm juda ko'p almashtirildi, birozdan keyin urinib ko'ring");
         byAvatar.hit(k); out = await file('image'); setAvatar(user.id, out.url);
       } else if (p === '/api/sert/upload' && req.method === 'POST') { need('sert'); sert.canUpload(user); out = await file('image'); }
+      else if (p === '/api/homework/upload' && req.method === 'POST') { need('user'); tutor.canUpload(user); out = await file(url.searchParams.get('kind') === 'pdf' ? 'pdf' : 'image', 20 * MB); tutor.uploaded(out.url, user); }
+      else if (p === '/api/chek/upload' && req.method === 'POST') { need('user'); out = await chek.send(user, () => file(url.searchParams.get('kind') === 'pdf' ? 'pdf' : 'image', 10 * MB)); }
       else if (p === '/api/admin/upload' && req.method === 'POST') { need('teacher'); out = await file(['pdf', 'video'].find(k => k === url.searchParams.get('kind')) ?? 'image'); }
       else {
         const r = routes.find(r => r.m === req.method && r.re.test(p));
@@ -512,7 +561,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
         need(r.role);
         const id = Number(r.re.exec(p).groups?.id);
         const body = req.method === 'POST' || req.method === 'PUT' ? await readJson(req, r.role === 'any' ? 16 * 1024 : user.role === 'teacher' ? 2 * MB : 256 * 1024) : undefined;
-        out = await r.fn({ user, id, body, ip, res, sid, secure });
+        out = await r.fn({ user, id, body, ip, ua, res, sid, secure, origin: /^[\w.:-]+$/.test(req.headers.host ?? '') ? `${secure ? 'https' : 'http'}://${req.headers.host}` : '', q: url.searchParams });
       }
       if (out._session) { res.setHeader('Set-Cookie', cookie(out._session)); delete out._session; }
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -522,14 +571,16 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'Mumkin emas');
     const name = path.basename(p);
     if (p.startsWith('/uploads/')) {
-      if (!auth.sessionUser(db, sid)) throw new HttpError(401, 'Avval tizimga kiring');
-      if (p !== `/uploads/${name}` || !/^[a-f0-9]+\.(png|jpg|webp|gif|pdf|mp4|webm)$/.test(name)) throw new HttpError(404, 'Topilmadi');
+      const user = auth.sessionUser(db, sid); if (!user) throw new HttpError(401, 'Avval tizimga kiring');
+      if (p !== `/uploads/${name}` || !/^[a-f0-9]+\.(png|jpg|webp|gif|pdf|mp4|webm)$/.test(name) || !tutor.mayOpen(name, user)) throw new HttpError(404, 'Topilmadi');
+      if (isLocked(user) && !get('SELECT 1 FROM users WHERE avatar=? UNION SELECT 1 FROM cheks WHERE file=? AND user_id=?', p, p, user.id)) throw new HttpError(423, "To'lov muddati o'tgan, sayt vaqtincha yopilgan");
       return sendFile(req, res, path.join(dataDir, 'uploads', name), 'private, max-age=86400');
     }
     if (/^\/img\/[a-zA-Z0-9_-]+\.(svg|png|jpg|webp)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', 'img', name), 'public, max-age=3600');
     if (/^\/vendor\/pdfjs\/((wasm|standard_fonts)\/)?[\w-]+(\.[\w-]+)*\.(mjs|js|wasm|ttf|pfb)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', p), 'public, max-age=86400');
     if (/^\/fonts\/[a-z-]+\.(woff2|css)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', 'fonts', name), 'public, max-age=86400');
-    if (['/scenes.js', '/sert.js', '/profile.js', '/chat.js', '/tests.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
+    if (p === '/vendor/qr.mjs') return sendFile(req, res, path.join(ROOT, 'public', 'vendor', name), 'public, max-age=86400');
+    if (['/bolim.js', '/slayd.js', '/repetitor.js', '/kabinet.js', '/chek.js', '/sozlama.js', '/winter.js', '/winter.css', '/scenes.js', '/sert.js', '/profile.js', '/chat.js', '/tests.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
     if (p === '/') {
       res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'");
       return sendFile(req, res, path.join(ROOT, 'public', 'index.html'), 'no-cache');
@@ -547,7 +598,7 @@ export async function createApp({ dataDir, contentDir = path.join(ROOT, 'content
     });
   });
   server.requestTimeout = 3 * 3600e3; // katta video sekin internetda ham yuklansin
-  return { server, db, routes, imported, firstPassword, firstSertPassword, firstSupport, tests, close: () => new Promise(r => { clearInterval(timer); server.closeAllConnections(); server.close(() => { db.close(); r(); }); }) };
+  return { server, db, routes, imported, firstPassword, firstSertPassword, firstSupport, tests, tutor, pay, close: () => new Promise(r => { clearInterval(timer); server.closeAllConnections(); server.close(() => { reader.close().finally(() => { db.close(); r(); }); }); }) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
@@ -561,7 +612,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     // Railway foydalanuvchi manzilini X-Real-IP da beradi, X-Forwarded-For oxirida esa o'zining oraliq serveri turadi
     ipHeader: (process.env.IP_HEADER || (process.env.RAILWAY_ENVIRONMENT_ID ? 'x-real-ip' : 'x-forwarded-for')).toLowerCase(),
     teacherPassword: process.env.TEACHER_PASSWORD,
-    sertPassword: process.env.SERT_PASSWORD, supportPassword: process.env.SUPPORT_PASSWORD, accounts: process.env.ACCOUNTS,
+    sertPassword: process.env.SERT_PASSWORD, supportPassword: process.env.SUPPORT_PASSWORD, accounts: process.env.ACCOUNTS, pay: process.env,
   });
   app.server.listen(port, host, () => {
     console.log(`Sayt ishlayapti: http://localhost:${port}`);

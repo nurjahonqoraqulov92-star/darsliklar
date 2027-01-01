@@ -11,4 +11,5 @@ if (!t) { console.log("Bunday hisob topilmadi. Avval saytni ishga tushiring: npm
 const pass = randomPassword(10);
 db.prepare('UPDATE users SET pass=? WHERE id=?').run(await hashPassword(pass), t.id);
 db.prepare('DELETE FROM sessions WHERE user_id=?').run(t.id);
+db.prepare('DELETE FROM twofa WHERE user_id=?').run(t.id); // telefoni yo'qolgan bo'lsa ham kira olsin
 console.log(`Login: ${t.login}\nYangi parol: ${pass}`);

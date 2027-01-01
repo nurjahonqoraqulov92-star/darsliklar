@@ -1,24 +1,82 @@
-# Biologiya sayti (5–11-sinflar)
+# Biologiya: repetitor sayti
+
+Biologiya repetitori uchun: davomat, uy vazifa, to'lovlar, testlar va rasmli mavzular bir joyda.
 
 ## Kompyuterda ishga tushirish
 
 1. [Node.js](https://nodejs.org) 22.13 yoki undan yangi versiyasini o'rnating.
-2. Shu papkada: `npm start`
+2. Shu papkada bir marta `npm install`, keyin `npm start`
 3. Brauzerda oching: http://localhost:3000
 
 Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Yozib oling. Parol yo'qolsa: `npm run ustoz` yangi parol beradi (sertifikat ustozi uchun `npm run ustoz -- ustoz.sertifikat`, operator uchun `npm run ustoz -- support`).
 
-## Ustoz uchun
+## Birinchi kuni nima qilinadi
 
-- **Darslar**: dars qo'shish va tahrirlash. Rasm yuklab, ustiga bosib nuqta qo'yasiz. Kamida 3 nuqtali rasm "Joyini top" o'yiniga o'zi qo'shiladi.
-- **Ikki profil**: `ustoz` oddiy guruhlar, `ustoz.sertifikat` sertifikatga tayyorlanuvchilar uchun. Har biri faqat o'z o'quvchilarini ko'radi. O'quvchilar bo'limidagi tugma o'quvchini boshqa profilga o'tkazadi. Darslar, videolar va kitoblar umumiy.
+1. **Guruhlar**: guruh oching, to'lov turi (har oy yoki har dars uchun) va narxini yozing.
+2. **O'quvchilar**: ro'yxatni qo'shing yoki kelgan arizalarni tasdiqlang.
+3. **Profil → Tanishtiruvim**: ism, tajriba, telefon, Telegram, karta raqami. Buni o'quvchilar ko'radi.
+4. **Mavzular → + Mavzu qo'shish**: o'z mavzuingizni matn yoki tayyor slaydlar bilan qo'shing.
+5. **Profil → Xavfsizlik**: parolni almashtiring va ikki bosqichli kirishni yoqing.
+
+## Repetitor ishi
+
+- **Bugun**: guruhlarning bugungi davomati, qarzdorlar, yangi arizalar, tekshirilmagan vazifalar, ketma-ket kelmaganlar va tug'ilgan kunlar.
+- **Davomat**: keldi, kechikdi, sababli, kelmadi, darsdagi baho (1–5), izoh va o'tilgan mavzu. Guruh yoki bitta o'quvchi uchun, bugun yoki o'tgan istalgan kunga qo'yiladi. Oylik jurnal Excel uchun yuklab olinadi. Dars jadvali saytda yuritilmaydi.
+- **Uy vazifalar**: matn, rasm yoki PDF bilan, muddat va guruh tanlanadi. O'quvchi yozadi yoki daftarini rasmga olib yuboradi, ustoz ball va izoh qo'yadi yoki qayta ishlashga beradi.
+- **To'lovlar**: qarz o'zi hisoblanadi. Oylik to'lov har oy bir marta, dars uchun to'lov davomatga qarab qo'shiladi. Alohida narx, chegirma, bepul o'quvchi, xarajatlar va oylar bo'yicha sof daromad bor. Eslatish, tekshirish, yopish va ochishni Jarvis o'zi qiladi: pastdagi "To'lovlar: Jarvis nima qiladi" bo'limiga qarang.
+- **Karta va chek**: Payme yoki Click ulanmagan bo'lsa ham ishlaydi. O'quvchi avval to'laydigan kartasining oxirgi 4 raqamini va summani belgilaydi, shundan keyin ustozning kartasi chiqadi. To'lagach chekni (rasm yoki PDF) yuboradi. Jarvis undagi ikkala karta, summa, vaqt va holatni solishtiradi, takror yuborilgan yoki tahrirlangan chekni belgilaydi. Bu tafsilotni faqat ustoz ko'radi: o'quvchiga hammasi mos bo'lsa «To'lov o'tdi», aks holda «Chek o'qilmadi, pul tushmadi» deb chiqadi. Chek rasmi pul tushganini isbotlamaydi, shuning uchun hisobga faqat ustoz «Pul tushdi»ni bosganda yoziladi. Karta tekshirilishi uchun ustoz Tanishtiruvim'da 16 raqamini to'liq yozgan bo'lsin.
+- **E'lonlar**: hammaga yoki tanlangan guruhlarga.
+- **O'quvchi kartasi**: telefon, ota-onasining telefoni, maqsadi, izoh, to'lov, davomat, vazifa va test natijalari. O'qishni to'xtatgan o'quvchi arxivga olinadi: sayt unga yopiladi, ma'lumoti saqlanadi.
+
+## To'lovlar: Jarvis nima qiladi
+
+| Kun | Nima bo'ladi |
+|---|---|
+| 1 | Oylik hisoblanadi, o'quvchiga summa va muddat yoziladi |
+| 3 va 5 | Eslatma: to'lov kunidan 2 kun oldin va shu kuni |
+| 8, 11, 14 | To'lanmaguncha har 3 kunda eslatma |
+| 16, soat 6:00 | To'lamagan o'quvchiga sayt yopiladi, ustozga ro'yxati keladi |
+| Istalgan kun | To'lov yozilsa yoki Payme/Click'dan tushsa, sayt o'zi ochiladi |
+
+- **To'lov kuni** (5) va **oxirgi kun** (15) Profil → Ish tartibi'da o'zgartiriladi. Saytni yopish butunlay o'chirib qo'yilsa ham bo'ladi.
+- **Sayt yopilgan o'quvchi** faqat "To'lov qiling" oynasini, Jarvisni va "Chiqish"ni ko'radi. Natijalari joyida turadi.
+- **Ochish**: To'lovlar'da ismi yonidagi **Naqd to'ladi** (summa yoziladi) yoki **Muhlat berish** (qarz qoladi, tanlangan kungacha ochiq turadi).
+- **"To'lov qilingan"** belgisi faqat shu oyning oyligi to'liq yopilganda chiqadi. Uni ustoz (guruhlar, o'quvchilar, to'lovlar, o'quvchi kartasi) va o'quvchining o'zi ko'radi, guruhdoshlari ko'rmaydi.
+- **Kimga yopilmaydi**: har dars uchun to'laydigan, bepul va ta'tildagi o'quvchiga. Hisob yozilganiga 7 kun bo'lmagan yangi o'quvchiga ham. Bu tizim ishga tushgunicha yig'ilgan eski qarz uchun ham yopilmaydi: oyning 10-kunigacha ishga tushsa shu oydan, keyin bo'lsa kelasi oydan boshlab hisoblanadi.
+- **Jarvisdan so'rash**: ustoz "kim to'lamadi?", "shu oy qancha tushdi?", "Aliyev Vali to'ladimi?" deb, o'quvchi "qancha to'layman?" deb so'raydi.
+- Xabarlar sayt ichidagi chatga boradi, SMS yuborilmaydi. Karta raqamiga oddiy o'tkazmani Payme/Click ulanishi ko'rmaydi: o'quvchi chek yuboradi, ustoz tasdiqlaydi (yuqoridagi "Karta va chek").
+
+### Payme va Click'ni ulash
+
+Tugmalar kalitlar kiritilgandan keyin chiqadi. Kalitsiz ham qolgan hammasi ishlaydi. Kalitlar faqat serverning sozlamasiga (Railway → Variables) yoziladi, kodga emas.
+
+| O'zgaruvchi | Qayerdan olinadi |
+|---|---|
+| `PAYME_ID`, `PAYME_KEY` | Payme Business: kassa ID va kaliti (Merchant API) |
+| `PAYME_URL` | Ixtiyoriy: sinov uchun `https://test.paycom.uz` (sinov kaliti bilan) |
+| `PAYME_IKPU`, `PAYME_PACKAGE`, `PAYME_VAT` | Ixtiyoriy: fiskal chek kerak bo'lsa, MXIK kodi, qadoq kodi va QQS foizi |
+| `CLICK_MERCHANT`, `CLICK_SERVICE`, `CLICK_SECRET` | Click Merchant: `merchant_id`, `service_id`, `secret_key` (SHOP API) |
+
+Ularning kabinetida ko'rsatiladigan manzillar (`sayt-manzili` o'rniga o'z manzilingiz):
+
+- Payme, Endpoint URL: `https://sayt-manzili/api/pay/payme`, hisob maydoni (account) nomi: `order_id`
+- Click, Prepare URL va Complete URL ikkalasi ham: `https://sayt-manzili/api/pay/click`
+
+**Hali haqiqiy pul bilan sinalmagan.** Avval sinov muhitida, keyin kichik summada bitta haqiqiy to'lov bilan tekshiring. Payme orqali tushgan to'lov saytdan o'chirilmaydi: pulni Payme kabinetidan qaytarsangiz, saytda o'zi bekor bo'ladi.
+
+## Materiallar va o'quvchilar
+
+- **Mavzular**: mavzuni ustoz o'zi qo'shadi va tahrirlaydi, ikki ko'rinishda:
+  - *Matnli*: matn, rasm, atamalar va test. Rasm ustiga bosib nuqta qo'yasiz, kamida 3 nuqtali rasm "Joyini top" o'yiniga o'zi qo'shiladi.
+  - *Slaydli*: PDF tanlansa, har bir sahifasi slayd bo'ladi (60 sahifagacha). Rasmlardan yoki yozma slayd ham qo'shiladi, tartibi almashtiriladi. PowerPoint faylini avval PDF qilib saqlang. O'quvchi slaydlarni `←` `→` yoki barmoq bilan varaqlaydi, to'liq ekranda ham ochadi.
+- **Bo'limlar**: Ustoz paneli → Mavzular'da yangi bo'lim ochiladi, nomi va rangi o'zgartiriladi, bo'shi o'chiriladi. Boshlang'ich yettita nom `public/bolim.js` da.
+- **Ikki profil**: `ustoz` oddiy guruhlar, `ustoz.sertifikat` sertifikatga tayyorlanuvchilar uchun. Har biri faqat o'z o'quvchilarini ko'radi. O'quvchilar bo'limidagi tugma o'quvchini boshqa profilga o'tkazadi. Mavzular, bo'limlar va videolar umumiy.
 - **Sertifikat ustozi**: Imtihonlar (yozma ishni baholash), O'sish (kim qaysi bo'limda qiynalyapti), Savollar (qo'shish, tahrirlash), Konspekt.
-- **Profil** (yuqori o'ngdagi belgi): rasm qo'yish, natijalarni ko'rish, parolni almashtirish. O'quvchining rasmini o'zi, ustozi va operator ko'radi, nojo'ya rasmni ustoz olib tashlay oladi.
-- **O'quvchilar**: hamma o'quvchining profil kartochkasi. Ustiga bossangiz, to'liq natijalari ochiladi. Yangi o'quvchi uchun ro'yxatni joylang (`Aliyev Vali 8-A`, har qatorda bittadan). Login va parollar yaratiladi, ularni darhol chop eting: keyin ko'rib bo'lmaydi, faqat yangilash mumkin.
-- **Yangi arizalar**: o'quvchi kirish sahifasida o'zi ro'yxatdan o'tadi va login oladi, lekin siz O'quvchilar bo'limida tasdiqlamaguningizcha kira olmaydi. Tasdiqlashdan oldin ism va sinfni to'g'rilash mumkin. Ariza o'quvchi tanlagan yo'nalishga qarab `ustoz` yoki `ustoz.sertifikat` profiliga tushadi.
+- **Profil** (yuqori o'ngdagi belgi): rasm, shaxsiy ma'lumot, yozuv o'lchami, bezak, bildirishnomalar, xavfsizlik. O'quvchining rasmini o'zi, ustozi va operator ko'radi, nojo'ya rasmni ustoz olib tashlay oladi.
+- **O'quvchilar**: hamma o'quvchining profil kartochkasi. Ustiga bossangiz, to'liq natijalari ochiladi. Yangi o'quvchi uchun guruhni yozib, ro'yxatni joylang (`Aliyev Vali`, har qatorda bittadan). Login va parollar yaratiladi, ularni darhol chop eting: keyin ko'rib bo'lmaydi, faqat yangilash mumkin.
+- **Yangi arizalar**: saytga birinchi marta kirgan odamga ro'yxatdan o'tish sahifasi ochiladi. O'quvchi ismini yozadi, 1-guruh yoki 2-guruhni tanlaydi, parol o'ylab topadi va login oladi, lekin siz O'quvchilar bo'limida tasdiqlamaguningizcha kira olmaydi. Tasdiqlashdan oldin ism va guruhni to'g'rilash mumkin. Joy qolmasa, Profil → Ish tartibi'da yangi arizalarni yopib qo'yasiz. 1-guruh (biologiya kursi) arizalari `ustoz` profiliga, 2-guruh (milliy sertifikat) arizalari `ustoz.sertifikat` profiliga tushadi. Bu ro'yxat `public/bolim.js` dagi `GROUPS`da.
 - **Natijalar**: har bir o'quvchining eng yaxshi test natijasi.
 - **Videolar**: o'z video darsingizni yuklash (MP4 yoki WebM, 2 GB gacha) yoki YouTube havolasini qo'yish. Darsga biriktirilsa, dars sahifasida ham chiqadi.
-- **Kitoblar**: PDF yuklash yoki havola qo'yish. Faqat tarqatishga huquqingiz bor fayllarni yuklang.
 
 ## Testlar (PDF, vaqt bilan)
 
@@ -34,7 +92,7 @@ Birinchi ishga tushishda ustoz logini va paroli ekranda **bir marta** chiqadi. Y
 
 ## Yordam: Jarvis va operator
 
-- Har bir o'quvchi va ustozda pastki o'ngda **Jarvis** tugmasi bor. U faqat saytdan foydalanishni tushuntiradi. Javoblari `lib/jarvis.js` faylida, yozishmalar tashqi xizmatga yuborilmaydi.
+- Har bir o'quvchi va ustozda pastki o'ngda **Jarvis** tugmasi bor. U saytdan foydalanishni tushuntiradi, to'lovlarni kuzatadi va to'lov haqidagi savolga bazadagi aniq raqam bilan javob beradi. Javoblari `lib/jarvis.js` faylida, yozishmalar tashqi xizmatga yuborilmaydi.
 - Foydalanuvchi "operator" deb yozsa yoki tugmani bossa, suhbat **support** hisobiga tushadi. Operator o'sha hisob bilan kirib, "Murojaatlar"da javob beradi va oxirida suhbatni yakunlaydi.
 - Operator "Profillar"da hamma o'quvchi va ustozlarni (rasm, login, natijalar) ko'radi, lekin hech narsani o'zgartira olmaydi va parollarni ko'rmaydi. Suhbatlardan faqat o'zi chaqirilganlarini o'qiydi.
 
@@ -68,17 +126,30 @@ sayt-nomi.uz {
 
 nginx ishlatilsa, `client_max_body_size 2g;` va `proxy_request_buffering off;` qo'shing, aks holda katta videolar yuklanmaydi. Videolar serverda ko'p joy oladi: diskni shunga qarab tanlang yoki YouTube havolasidan foydalaning.
 
+## Xavfsizlik
+
+- **Ikki bosqichli kirish** (ixtiyoriy): paroldan keyin telefondagi ilova (Google Authenticator va shunga o'xshash) kodi so'raladi. 8 ta bir martalik zaxira kod beriladi. Telefon ham, kodlar ham yo'qolsa: `npm run ustoz` parolni yangilaydi va ikkinchi bosqichni o'chiradi.
+- **Qurilmalar va kirishlar**: Profil → Xavfsizlik'da qayerdan kirilgani, xato urinishlar ko'rinadi, begona qurilmani chiqarib yuborish mumkin. Ustoz yangi qurilmadan kirsa, chatiga xabar keladi.
+- **Amallar tarixi**: to'lov, qarz, parol va o'chirish kabi ishlar yozib boriladi.
+- Ustoz va operator hisobi 14 kun ishlatilmasa, qayta kirish so'raladi.
+
 ## Zaxira nusxa
 
-Saytni to'xtatib, `data/` papkasini boshqa joyga nusxalang. Darslar, o'quvchilar, natijalar va yuklangan fayllar shu yerda.
+Saytni to'xtatib, `data/` papkasini boshqa joyga nusxalang. Mavzular, o'quvchilar, to'lovlar, natijalar va yuklangan fayllar shu yerda.
 
 ## Dasturchi uchun
 
 - Sertifikat: savollar `content/sertifikat/` da, birinchi ishga tushishda bazaga bir marta yuklanadi. Tuzilishi BMBA ning biologiya test spetsifikatsiyasiga asoslangan (gov.uz/oz/uzbmb/sections/view/49468), savollar o'zimizniki.
-- Dizayn: ranglar `public/style.css` boshida (`data-grade` har sinf uchun), jonli rasmlar `public/scenes.js` da. Shriftlar (Rubik, Onest, OFL litsenziyasi) `public/fonts/` da, tashqi saytga murojaat yo'q.
+- Dizayn: ranglar `public/style.css` boshida (`data-grade` har bo'lim uchun), jonli rasmlar `public/scenes.js` da. Shriftlar (Rubik, Onest, OFL litsenziyasi) `public/fonts/` da, tashqi saytga murojaat yo'q.
 
+- Chek: qoidalar `lib/chek.js`, rasm va PDF'dan matn o'qish `lib/oqish.js`, sahifalar `public/chek.js`. O'qish serverning o'zida bo'ladi, chek tashqi xizmatga yuborilmaydi. Yangi ilovaning cheki o'qilmasa, `lib/chek.js` boshidagi so'zlarga qo'shing.
+- Repetitor qismi: server `lib/repetitor.js`, ustoz sahifalari `public/repetitor.js`, o'quvchi sahifalari `public/kabinet.js`. Payme va Click: `lib/tolov.js`. Sozlama va xavfsizlik: `lib/hisob.js`, `public/sozlama.js`.
+- Kutish belgisi: qaysi tugma kamida necha soniya kutishi `public/ui.js` dagi `PACE` ro'yxatida. Kirishdagi 3 soniya `public/app.js` dagi `loginPage` da. Server uzoqroq ishlasa, ustiga vaqt qo'shilmaydi.
+- Qishki bezak: `public/winter.css` va `public/winter.js`. 1-dekabrda o'zi yoqiladi, 1-martda o'zi o'chadi. Manzilga `?qish=0` yoki `?qish=1` qo'shib, ikkala ko'rinishni istalgan kuni ko'rish mumkin.
+- Butunlay o'chirish uchun `winter.js` dagi `isWinter` funksiyasi `false` qaytarsin.
 - Testlar: `npm test`
 - `content/*.json` boshlang'ich darslar, faqat baza bo'sh bo'lganda yuklanadi. Savolda to'g'ri javob birinchi yoziladi, saytda o'rni almashadi.
+- Hamma o'quvchini birdaniga o'chirish: `node scripts/oquvchilar.js sanash`, keyin `node scripts/oquvchilar.js ochir <soni>`. Oldin zaxira oladi, ustozlar va arizalar qoladi. Sayt to'xtatilgan paytda ishlatiladi.
 - Chizmalar: `scripts/rasmlar.mjs`. Fotosuratlarning muallifi va litsenziyasi har bir rasm ostida yozilgan.
 
 ## GitHub va maxfiylik
@@ -88,6 +159,10 @@ Saytni to'xtatib, `data/` papkasini boshqa joyga nusxalang. Darslar, o'quvchilar
 ## Boshqa manbalar
 
 - `public/vendor/pdfjs/`: Mozilla pdf.js 6.5.438 (Apache 2.0, litsenziyalari shu papkada). Ustozning brauzeri PDF sahifalarini u bilan rasmga aylantiradi, o'quvchi faqat rasmlarni oladi.
+
+- `public/vendor/qr.mjs`: qrcode-generator 2.0.4 (MIT). Ikki bosqichli kirishdagi QR kodni brauzerning o'zi chizadi, kalit tashqi saytga yuborilmaydi.
+
+- Tesseract.js 7.0.0 (Apache 2.0), ingliz va rus tili fayllari bilan: chekdagi yozuvni o'qiydi, `npm install` bilan o'rnatiladi.
 
 ## Rasm va shriftlar
 

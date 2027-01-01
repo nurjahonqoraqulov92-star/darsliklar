@@ -1,149 +1,170 @@
-import { h, api, toast, act, parseBody, renderBlocks, figure, picClass, videoBox, confetti, countUp, badge, loadRequests, setCount } from './ui.js';
-
+import { h, api, toast, act, parseBody, renderBlocks, figure, picClass, videoBox, confetti, countUp, badge, loadRequests, setCount, cover } from './ui.js';
+import { SECTIONS, GROUPS, section, sections, setSections, look } from './bolim.js';
 import { scene } from './scenes.js';
+import { winter, winterScene, snow } from './winter.js';
 import { sertPage } from './sert.js';
-import { avatar, myProfile, peoplePage } from './profile.js';
+import { avatar, peoplePage } from './profile.js';
+import { cabinet, walletPage, lockPage, homeworkPage } from './kabinet.js';
+import { settingsPage, applyView } from './sozlama.js';
 import { syncChat, loadChats, supportPage } from './chat.js';
 import { syncTests, testBadge, testsPage, watchTests } from './tests.js';
+import { deck, slideView, swipe } from './slayd.js';
 
 const main = document.getElementById('main'), top = document.getElementById('top');
 let me = null, cleanup = null;
-export const GRADES = { 5: 'Tirik tabiat bilan tanishuv', 6: "Botanika: o'simliklar", 7: 'Zoologiya: hayvonlar', 8: 'Odam anatomiyasi', 9: 'Sitologiya va genetika', 10: 'Molekula va hujayra', 11: 'Evolyutsiya va ekologiya' };
+let homeworkOpen = 0; // menyudagi topshirilmagan vazifalar soni
 
-/** Har sinfning o'z rangi bor (style.css: body[data-grade]). */
+/** Har bo'limning o'z rangi bor (style.css: body[data-grade]). g: rang raqami, bo'limniki look(id) dan olinadi. */
 const theme = g => { if (g) document.body.dataset.grade = g; else delete document.body.dataset.grade; };
-const hero = (g, pic, before, ...text) => { theme(g); return h('section', { class: 'hero' }, before, h('div', { class: 'hero-row' }, h('div', { class: 'hero-text' }, text), pic instanceof Node ? pic : scene(pic))); };
+const hero = (g, pic, before, ...text) => { theme(g); return snow(h('section', { class: 'hero' }, before, h('div', { class: 'hero-row' }, h('div', { class: 'hero-text' }, text), pic instanceof Node ? pic : scene(pic)))); };
 
 const go = hash => { location.hash = hash; };
 const link = (href, cls, ...k) => h('a', { href, class: cls }, ...k);
 
 function drawTop() {
-  syncChat(me); syncTests(me);
+  syncChat(me); syncTests(me?.lock ? null : me);
   document.body.classList.toggle('guest', !me);
   if (!me) { top.replaceChildren(); return; }
-  const cur = location.hash, sert = me.track === 'sertifikat', operator = me.role === 'support';
+  const leave = h('button', { class: 'quiet', onclick: act(async () => { await api('POST', '/api/logout', {}); me = null; setCount(0); homeworkOpen = 0; applyView(); go(''); route(); }) }, 'Chiqish');
+  if (me.lock) { top.replaceChildren(link('#/', 'brand', h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya'), h('span', { class: 'grow' }), h('div', { class: 'who' }, h('span', { class: 'me' }, avatar(me, { person: true }), h('span', { class: 'me-name' }, me.name)), leave)); return; }
+  const cur = location.hash, sert = me.track === 'sertifikat', operator = me.role === 'support', pupil = me.role === 'student', teacher = me.role === 'teacher';
   const item = (href, t, on, extra) => h('a', { href, 'aria-current': on ? 'page' : undefined }, t, extra);
   top.replaceChildren(
     link('#/', 'brand', h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya'),
     h('nav', {},
       operator && item('#/murojaat', 'Murojaatlar', cur === '' || cur.startsWith('#/murojaat'), badge()),
       operator && item('#/profillar', 'Profillar', cur.startsWith('#/profillar')),
-      sert && item('#/sert', 'Sertifikat', cur === '' || cur.startsWith('#/sert')),
-      item('#/', 'Darslar', !/^#\/(oyin|kitob|video|ustoz|hisob|sert|murojaat|profillar|testlar)/.test(cur) && !((sert || operator) && cur === '')),
-      me.role === 'student' && item('#/testlar', 'Testlar', cur.startsWith('#/testlar'), testBadge()),
+      pupil && item('#/', 'Bosh sahifa', cur === '' || cur === '#/'),
+      teacher && item('#/', 'Ustoz paneli', cur === '' || cur === '#/' || cur.startsWith('#/ustoz'), badge()),
+      pupil && item('#/vazifalar', 'Vazifalar', cur.startsWith('#/vazifalar'), h('span', { class: 'hwcount', title: 'Topshirilmagan vazifalar', hidden: !homeworkOpen }, String(homeworkOpen))),
+      pupil && item('#/testlar', 'Testlar', cur.startsWith('#/testlar'), testBadge()),
+      sert && item('#/sert', 'Sertifikat', cur.startsWith('#/sert')),
+      item('#/darslar', 'Mavzular', /^#\/(dars|bolim|sinf)/.test(cur)),
       item('#/oyin', 'Joyini top', cur.startsWith('#/oyin')),
-      item('#/kitoblar', 'Kitoblar', cur.startsWith('#/kitob')),
-      item('#/videolar', 'Videolar', cur.startsWith('#/video')),
-      me.role === 'teacher' && item('#/ustoz', 'Ustoz paneli', cur.startsWith('#/ustoz'), badge())),
+      item('#/videolar', 'Videolar', cur.startsWith('#/video'))),
     h('div', { class: 'who' }, h('a', { href: '#/hisob', class: 'me', title: 'Profilim', 'aria-label': 'Profilim: ' + me.name, 'aria-current': cur.startsWith('#/hisob') ? 'page' : undefined }, avatar(me, { person: true }), h('span', { class: 'me-name' }, me.name, me.class && h('small', {}, ' ' + me.class))),
-      h('button', { class: 'quiet', onclick: act(async () => { await api('POST', '/api/logout', {}); me = null; setCount(0); go(''); route(); }) }, 'Chiqish')));
+      leave));
 }
 
-/** Kirish va ro'yxatdan o'tish sahifalarining umumiy ko'rinishi. */
-function guestPage(form) {
-  const art = h('div', { class: 'login-art' }), order = [8, 6, 7, 9, 5, 11, 10]; let k = 0;
-  const next = () => { const g = order[k++ % 7]; theme(g); art.replaceChildren(scene(g), h('p', {}, h('b', {}, `${g}-sinf`), GRADES[g])); };
-  next(); const timer = setInterval(() => { if (!document.hidden) next(); }, 6000); cleanup = () => clearInterval(timer);
-  main.replaceChildren(h('div', { class: 'login' }, art, form));
+/** Kirish va ro'yxatdan o'tish sahifalarining umumiy ko'rinishi: chapda jonli rasm, o'ngda kartochka va uning tagidagi havola. */
+function guestPage(form, ...alt) {
+  const art = h('div', { class: 'login-art' });
+  if (winter) { theme(7); art.append(winterScene()); snow(art, 170); }
+  else {
+    const order = [8, 6, 7, 9, 5, 11, 10]; let k = 0;
+    const next = () => { const g = order[k++ % 7]; theme(g); art.replaceChildren(scene(g), h('p', {}, SECTIONS[g])); };
+    next(); const timer = setInterval(() => { if (!document.hidden) next(); }, 6000); cleanup = () => clearInterval(timer);
+  }
+  form.classList.add('login-card');
+  main.replaceChildren(h('div', { class: 'login' }, art, h('div', { class: 'login-side' }, form, h('p', { class: 'login-alt' }, alt))));
 }
+const logo = (tag = 'p') => h(tag, { class: 'login-logo' }, h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya');
+
+/** Nomi ichida turadigan maydon: yozganda nomi tepaga chiqadi. */
+const float = (t, el, extra) => { if (!el.placeholder) el.placeholder = ' '; return h('div', { class: 'float' }, el, h('label', { for: el.id }, t), extra); };
 
 /** Parol maydoni va "Ko'rsatish" tugmasi. */
-function secret(id, autocomplete, props = {}) {
+function secret(t, id, autocomplete, props = {}) {
   const el = h('input', { id, type: 'password', autocomplete, required: true, maxlength: 200, ...props });
   const show = h('button', { type: 'button', class: 'quiet', onclick: () => { el.type = el.type === 'password' ? 'text' : 'password'; show.textContent = el.type === 'password' ? "Ko'rsatish" : 'Yashirish'; } }, "Ko'rsatish");
-  return { el, row: h('div', { class: 'row tight' }, el, show) };
+  const row = float(t, el, show); row.classList.add('has-show');
+  return { el, row };
 }
 
-const submit = (err, fn) => async e => {
+/** Kirish va ro'yxat shakllari: ish tugaguncha kartochkada belgi aylanadi. fn(c): c.say() yozuvni almashtiradi, c.rest(ms) shu vaqtgacha kutadi. */
+const submit = (err, fn, text = 'Tekshirilmoqda…') => async e => {
   e.preventDefault(); err.textContent = '';
-  const b = e.currentTarget.querySelector('[type=submit]'); b.disabled = true;
-  try { await fn(); } catch (x) { err.textContent = x.message; } finally { b.disabled = false; }
+  const form = e.currentTarget, b = form.querySelector('[type=submit]'), at = document.activeElement; b.disabled = true;
+  const c = cover(form, text), free = () => { c.off(); b.disabled = false; };
+  try { await fn(c); } catch (x) { free(); err.textContent = x.message; if (form.contains(at)) at.focus({ preventScroll: true }); } finally { free(); }
 };
 
-let newLogin = ''; // hozirgina yuborilgan arizaning logini
+const loadSections = async () => { try { setSections((await api('GET', '/api/sections')).sections); } catch {} }; // ochilmasa, boshlang'ich nomlar turadi
+
+/** Shu qurilmada eslab qolinadigan kichik belgi. Brauzer xotirasi yopiq bo'lsa, shunchaki eslanmaydi. */
+const memo = (key, value) => { try { if (value === undefined) return localStorage.getItem(key) ?? ''; if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch {} return ''; };
+let newLogin = memo('ariza'); // shu qurilmadan yuborilgan, hali kirilmagan arizaning logini
 function loginPage() {
   const login = h('input', { id: 'login', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', required: true, value: newLogin });
-  const pass = secret('pass', 'current-password'), err = h('p', { class: 'error', role: 'alert' });
-  guestPage(h('form', { onsubmit: submit(err, async () => { me = (await api('POST', '/api/login', { login: login.value, password: pass.el.value })).user; newLogin = ''; route(); }) },
-    h('h1', {}, 'Biologiya'), h('p', { class: 'muted' }, '5–11-sinf darslari. Milliy sertifikatga tayyorlov.'),
-    h('label', { for: 'login' }, 'Login'), login, h('label', { for: 'pass' }, 'Parol'), pass.row,
-    err, h('button', { type: 'submit', class: 'primary' }, 'Kirish'),
-    h('p', { class: 'swap-form' }, "Loginingiz yo'qmi? ", h('a', { href: '#/royxat' }, "Ro'yxatdan o'tish"))));
-  (newLogin ? pass.el : login).focus();
+  const pass = secret('Parol', 'pass', 'current-password'), err = h('p', { class: 'error', role: 'alert' });
+  const enter = async (c, code) => {
+    const r = await api('POST', '/api/login', { login: login.value, password: pass.el.value, code }); if (r.code) return codeStep(enter);
+    await c.rest(1500); c.say('Xush kelibsiz!'); await loadSections(); await c.rest(3000);
+    me = r.user; newLogin = ''; memo('ariza', ''); memo('tanish', '1'); applyView(me.prefs); await route();
+  };
+  guestPage(h('form', { onsubmit: submit(err, c => enter(c)) },
+    logo('h1'), h('p', { class: 'muted' }, 'Repetitor bilan biologiya va milliy sertifikatga tayyorlov.'),
+    float('Login', login), pass.row, err, h('button', { type: 'submit', class: 'primary' }, 'Kirish')),
+  "Loginingiz yo'qmi? ", h('a', { href: '#/royxat' }, "Ro'yxatdan o'tish"));
+  (newLogin ? pass.el : login).focus({ preventScroll: true });
+}
+
+/** Ikkinchi bosqich: telefondagi ilova ko'rsatgan kod. */
+function codeStep(enter) {
+  const code = h('input', { id: 'code', autocomplete: 'one-time-code', autocapitalize: 'none', spellcheck: 'false', required: true, maxlength: 12 }), err = h('p', { class: 'error', role: 'alert' });
+  guestPage(h('form', { onsubmit: submit(err, c => enter(c, code.value)) }, logo(), h('h1', {}, 'Kodni kiriting'), h('p', { class: 'muted' }, "Telefoningizdagi ilova ko'rsatgan 6 xonali kod. Telefon yoningizda bo'lmasa, zaxira kodni yozing."), float('Kod', code), err, h('button', { type: 'submit', class: 'primary' }, 'Kirish')),
+    h('button', { type: 'button', class: 'quiet', onclick: () => route() }, '← Boshqa hisob bilan kirish')); code.focus({ preventScroll: true });
 }
 
 function registerPage() {
   const name = h('input', { id: 'name', autocomplete: 'name', required: true, maxlength: 80, placeholder: 'Aliyev Vali' });
-  const cls = h('input', { id: 'cls', required: true, maxlength: 10, placeholder: '8-A yoki 1-guruh', autocomplete: 'off' });
-  const pass = secret('pass', 'new-password', { minlength: 8 }), err = h('p', { class: 'error', role: 'alert' });
-  const kind = (v, t, d) => h('label', { class: 'kind' }, h('input', { type: 'radio', name: 'track', value: v, required: true }), h('span', {}, h('b', {}, t), h('small', {}, d)));
+  const pass = secret("Parol (kamida 8 belgi)", 'pass', 'new-password', { minlength: 8 }), err = h('p', { class: 'error', role: 'alert' });
   const form = h('form', { onsubmit: submit(err, async () => {
-    const r = await api('POST', '/api/register', { name: name.value, class: cls.value, password: pass.el.value, track: form.querySelector('[name=track]:checked')?.value });
-    newLogin = r.login;
-    form.replaceWith(h('form', { class: 'sent', onsubmit: e => { e.preventDefault(); go(''); } }, h('h1', {}, 'Ariza yuborildi'),
-      h('p', {}, 'Ustoz tasdiqlagach, saytga kira olasiz. Loginingizni yozib oling:'), h('p', { class: 'my-login' }, r.login),
-      h('p', { class: 'muted' }, "Parol: hozir o'zingiz o'ylab topgan parol."), h('button', { type: 'submit', class: 'primary' }, 'Kirish sahifasi')));
+    const r = await api('POST', '/api/register', { name: name.value, class: form.querySelector('[name=guruh]:checked')?.value, password: pass.el.value });
+    newLogin = r.login; memo('ariza', r.login); memo('tanish', '1');
+    form.nextSibling?.remove();
+    form.replaceWith(h('form', { class: 'login-card sent', onsubmit: e => { e.preventDefault(); go('#/kirish'); } }, logo(), h('h1', {}, 'Ariza yuborildi'),
+      h('p', {}, 'Ustoz tasdiqlagach, saytga kira olasiz. Loginingiz:'), h('p', { class: 'my-login' }, r.login),
+      h('p', { class: 'muted' }, "Parol: hozir o'zingiz o'ylab topgan parol. Ikkalasini yozib oling."), h('button', { type: 'submit', class: 'primary' }, 'Kirish sahifasi')));
     scrollTo(0, 0);
-  }) },
-  h('h1', {}, "Ro'yxatdan o'tish"), h('p', { class: 'muted' }, 'Arizangizni ustoz tasdiqlaydi.'),
-  h('label', { for: 'name' }, 'Familiya va ism'), name, h('label', { for: 'cls' }, 'Sinf yoki guruh'), cls,
-  h('fieldset', { class: 'kinds' }, h('legend', {}, "Nimani o'rganasiz?"), kind('oddiy', 'Maktab darslari', '5–11-sinf mavzulari'), kind('sertifikat', 'Milliy sertifikat', 'Darslar va imtihonga tayyorlov')),
-  h('label', { for: 'pass' }, "Parol o'ylab toping (kamida 8 belgi)"), pass.row,
-  err, h('button', { type: 'submit', class: 'primary' }, 'Ariza yuborish'),
-  h('p', { class: 'swap-form' }, 'Loginingiz bormi? ', h('a', { href: '#/' }, 'Kirish')));
-  guestPage(form); name.focus();
+  }, 'Arizangiz yuborilmoqda…') },
+  logo(), h('h1', {}, "Ro'yxatdan o'tish"), h('p', { class: 'muted' }, 'Ismingizni yozing, guruhingizni tanlang va parol o\'ylab toping.'),
+  float('Familiya va ism', name),
+  h('fieldset', { class: 'kinds groups' }, h('legend', {}, 'Guruhingiz'), GROUPS.map(g => h('label', { class: 'kind' }, h('input', { type: 'radio', name: 'guruh', value: g.name, required: true }), h('span', {}, h('b', {}, g.name), h('small', {}, g.about))))),
+  pass.row, err, h('button', { type: 'submit', class: 'primary' }, "Ro'yxatdan o'tish"));
+  guestPage(form, 'Loginingiz bormi? ', h('a', { href: '#/kirish' }, 'Kirish')); name.focus({ preventScroll: true });
 }
 
-async function home(gradeArg) {
-  const { lessons, textbooks } = await api('GET', '/api/catalog');
-  const own = /guruh/.test(me.class) ? 0 : parseInt(me.class) || 0;
-  const grade = Number(gradeArg) || own || 5;
-  const list = lessons.filter(l => l.grade === grade), books = textbooks.filter(b => b.grade === grade);
+async function lessonsPage(gradeArg) {
+  const { lessons, sections: all } = await api('GET', '/api/catalog'); setSections(all);
+  const known = id => sections().some(s => s.id === Number(id)), kept = localStorage.getItem('bolim'), grade = known(gradeArg) ? Number(gradeArg) : known(kept) ? Number(kept) : sections()[0].id; localStorage.setItem('bolim', grade); // oxirgi ochilgan bo'lim
+  const list = lessons.filter(l => l.grade === grade), teacher = me.role === 'teacher';
   const done = list.filter(l => l.best !== null).length;
   main.replaceChildren(
-    hero(grade, grade, h('div', { class: 'grades', role: 'navigation', 'aria-label': 'Sinflar' }, Object.keys(GRADES).map(g =>
-      h('a', { href: '#/sinf/' + g, 'aria-current': +g === grade ? 'page' : undefined }, h('b', {}, g), h('span', {}, +g === own ? 'sening sinfing' : 'sinf')))),
-    h('h1', {}, GRADES[grade]),
-      h('p', { class: 'muted' }, `${grade}-sinf, ${list.length} ta mavzu` + (me.role === 'student' && list.length ? `. Test ishlangan: ${done} ta` : '')),
+    hero(look(grade), look(grade), h('div', { class: 'grades', role: 'navigation', 'aria-label': "Bo'limlar" }, sections().map(s =>
+      h('a', { href: '#/bolim/' + s.id, 'aria-current': s.id === grade ? 'page' : undefined }, s.name))),
+    h('h1', {}, section(grade)),
+      h('p', { class: 'muted' }, `${list.length} ta mavzu` + (me.role === 'student' && list.length ? `. Test ishlangan: ${done} ta` : '')),
+      teacher && h('div', { class: 'row' }, link('#/ustoz/dars/yangi-' + grade, 'btn primary', "+ Mavzu qo'shish"), link('#/ustoz/darslar', 'btn', "Bo'limlarni boshqarish")),
       me.role === 'student' && list.length > 0 && h('div', { class: 'steps', 'aria-hidden': 'true' }, list.map((l, i) => h('i', { class: l.best !== null ? 'done' : '', style: { '--i': i } })))),
     list.length ? h('div', { class: 'cards' }, list.map((l, i) => h('a', { href: '#/dars/' + l.id, class: 'card', style: { '--i': i } },
       h('div', { class: 'cover' }, l.cover ? h('img', { src: l.cover, alt: '', loading: 'lazy' }) : null),
-      h('div', { class: 'card-text' }, h('h2', {}, `${i + 1}. ${l.title}`), h('p', {}, l.summary),
+      h('div', { class: 'card-text' }, h('h2', {}, `${i + 1}. ${l.title}`), h('p', {}, l.summary), l.slides > 0 && h('span', { class: 'score done' }, `${l.slides} ta slayd`), ' ',
         l.best !== null && h('span', { class: 'score ' + (l.best >= 80 ? 'good' : l.best >= 50 ? 'mid' : 'low') }, `Test: ${l.best}%`)))))
-      : h('p', { class: 'empty' }, "Bu sinfga hali dars qo'shilmagan."),
-    books.length ? h('section', {}, h('h2', {}, 'Darsliklar'), bookList(books)) : '');
-}
-
-const bookList = books => h('ul', { class: 'books' }, books.map(b => h('li', {}, h('a', { href: b.url, target: '_blank', rel: 'noopener' }, b.title),
-  h('span', { class: 'muted' }, `${b.grade}-sinf, ${b.url.startsWith('/') ? 'PDF' : 'tashqi havola'}`))));
-
-async function books() {
-  const { textbooks } = await api('GET', '/api/catalog');
-  main.replaceChildren(hero(6, 6, null, h('h1', {}, 'Darsliklar'), h('p', {}, "Ustoz qo'ygan kitoblar. Ustiga bosing, yangi oynada ochiladi.")),
-    textbooks.length ? bookList(textbooks) : h('p', { class: 'empty' }, me.role === 'teacher' ? "Hali kitob yo'q. Ustoz paneli → Kitoblar bo'limida PDF yuklang." : "Ustoz hali kitob qo'shmagan."));
+      : h('p', { class: 'empty' }, teacher ? "Bu bo'lim hali bo'sh. «+ Mavzu qo'shish»ni bosing: matn yozasiz yoki tayyor slaydlarni yuklaysiz." : "Bu bo'limga hali mavzu qo'shilmagan."));
 }
 
 async function videos(gradeArg) {
   const { videos: all } = await api('GET', '/api/catalog');
-  const grades = [...new Set(all.map(v => v.grade))], own = parseInt(me.class);
-  const grade = grades.includes(Number(gradeArg)) ? Number(gradeArg) : !/guruh/.test(me.class) && grades.includes(own) ? own : grades[0];
-  main.replaceChildren(hero(grade ?? 7, grade ?? 7, null, h('h1', {}, 'Videolar'), h('p', {}, "Ustozning video darslari. Istagan vaqtda to'xtatib, qayta ko'ring.")),
-    all.length ? h('nav', { class: 'tabs', 'aria-label': 'Sinflar' }, grades.map(g => h('a', { href: '#/videolar/' + g, 'aria-current': g === grade ? 'page' : undefined }, `${g}-sinf`))) : '',
+  const grades = [...new Set(all.map(v => v.grade))], grade = grades.includes(Number(gradeArg)) ? Number(gradeArg) : grades[0];
+  main.replaceChildren(hero(grade ? look(grade) : 7, grade ? look(grade) : 7, null, h('h1', {}, 'Videolar'), h('p', {}, "Ustozning video darslari. Istagan vaqtda to'xtatib, qayta ko'ring.")),
+    all.length ? h('nav', { class: 'tabs', 'aria-label': "Bo'limlar" }, grades.map(g => h('a', { href: '#/videolar/' + g, 'aria-current': g === grade ? 'page' : undefined }, section(g)))) : '',
     all.length ? h('div', { class: 'videos' }, all.filter(v => v.grade === grade).map(v => videoBox(v, true)))
       : h('p', { class: 'empty' }, me.role === 'teacher' ? "Hali video yo'q. Ustoz paneli → Videolar bo'limida qo'shing." : "Ustoz hali video qo'shmagan."));
 }
 
 async function lesson(id) {
   const l = await api('GET', '/api/lessons/' + id);
-  const sections = parseBody(l.body);
+  const parts = parseBody(l.body);
   main.replaceChildren(h('article', { class: 'lesson' }, h('div', { class: 'reading', 'aria-hidden': 'true' }),
-    hero(l.grade, l.grade, link('#/sinf/' + l.grade, 'back', `← ${l.grade}-sinf mavzulari`),
+    hero(look(l.grade), look(l.grade), link('#/bolim/' + l.grade, 'back', `← ${section(l.grade)}`),
       h('h1', {}, l.title), h('p', { class: 'lead' }, l.summary),
       h('div', { class: 'row' },
-        h('button', { class: 'primary', onclick: () => projector(l, sections) }, 'Proyektorda ochish'),
+        h('button', { class: 'primary', onclick: () => projector(l, parts) }, 'Proyektorda ochish'),
         me.role === 'teacher' && link('#/ustoz/dars/' + l.id, 'btn', 'Tahrirlash'))),
+    l.slides.length > 0 && deck(l.slides, (n, back) => projector(l, parts, n + 1, k => back(k - 1))),
     l.images.slice(0, 1).map(im => figure(im, { eager: true })),
-    h('div', { class: 'prose' }, sections.map(s => h('section', {}, s.title && h('h2', {}, s.title), renderBlocks(s.blocks)))),
+    h('div', { class: 'prose' }, parts.map(s => h('section', {}, s.title && h('h2', {}, s.title), renderBlocks(s.blocks)))),
     l.videos.length > 0 && h('section', {}, h('h2', {}, 'Video dars'), h('div', { class: 'videos' }, l.videos.map(v => videoBox(v)))),
     l.images.slice(1).map(im => figure(im)),
     l.terms.length > 0 && h('section', { class: 'terms' }, h('h2', {}, 'Atamalar'), h('dl', {}, l.terms.map(t => h('div', {}, h('dt', {}, t.t), h('dd', {}, t.d))))),
@@ -181,22 +202,23 @@ function quiz(l) {
 }
 
 // ---------- Proyektor ----------
-function projector(l, sections) {
-  const slides = [() => h('div', { class: 's-title' }, h('p', {}, `${l.grade}-sinf`), h('h1', {}, l.title), h('p', { class: 'lead' }, l.summary))];
+/** parts: matn bo'laklari, n: qaysi slayddan boshlash, back: yopilganda qaysi slaydda to'xtagani. */
+function projector(l, parts, n = 0, back = null) {
+  const slides = [() => h('div', { class: 's-title' }, h('p', {}, section(l.grade)), h('h1', {}, l.title), h('p', { class: 'lead' }, l.summary)), ...l.slides.map(s => () => slideView(s))];
   l.images.forEach((im, i) => {
     slides.push(() => { const f = figure(im, { eager: true }); f.setHidden(hidden); return f; });
-    if (i === 0) sections.forEach(s => slides.push(textSlide(s)));
+    if (i === 0) parts.forEach(s => slides.push(textSlide(s)));
   });
-  if (!l.images.length) sections.forEach(s => slides.push(textSlide(s)));
+  if (!l.images.length) parts.forEach(s => slides.push(textSlide(s)));
   if (l.terms.length) slides.push(() => h('div', { class: 's-text' }, h('h2', {}, 'Atamalar'), h('dl', {}, l.terms.map(t => h('div', {}, h('dt', {}, t.t), h('dd', {}, t.d))))));
   l.questions.forEach((q, i) => slides.push(() => h('div', { class: 's-text' }, h('p', { class: 'muted' }, `Savol ${i + 1}`), h('h2', {}, q.text), h('ol', { class: 'opts' }, q.options.map(o => h('li', {}, o))))));
   function textSlide(s) { return () => h('div', { class: 's-text' }, s.title && h('h2', {}, s.title), renderBlocks(s.blocks)); }
 
-  let n = 0, hidden = false;
+  let hidden = false;
   const body = h('div', { class: 's-body' }), num = h('span', { class: 'muted' });
   const hide = h('button', { onclick: () => toggle() }, 'Nomlarni yashirish');
   const prev = h('button', { 'aria-label': 'Oldingi', onclick: () => move(-1) }, '←'), next = h('button', { 'aria-label': 'Keyingi', onclick: () => move(1) }, '→');
-  const box = h('div', { class: 'projector', role: 'dialog', 'aria-modal': 'true', 'aria-label': l.title, 'data-grade': l.grade }, body,
+  const box = h('div', { class: 'projector', role: 'dialog', 'aria-modal': 'true', 'aria-label': l.title, 'data-grade': look(l.grade) }, body,
     h('div', { class: 's-bar' }, prev, num, next, hide, h('button', { onclick: () => close() }, 'Yopish')));
   function draw(d = 1) {
     const el = slides[n](); el.classList.add(d > 0 ? 'from-right' : 'from-left'); body.replaceChildren(el);
@@ -221,23 +243,23 @@ function projector(l, sections) {
     if (!open) return; open = false;
     removeEventListener('keydown', key); document.removeEventListener('fullscreenchange', fs);
     if (document.fullscreenElement) document.exitFullscreen();
-    box.remove(); document.body.classList.remove('locked'); cleanup = null;
+    box.remove(); document.body.classList.remove('locked'); cleanup = null; back?.(n);
   }
-  addEventListener('keydown', key);
+  addEventListener('keydown', key); swipe(body, move);
   document.body.append(box); document.body.classList.add('locked'); cleanup = close;
   document.documentElement.requestFullscreen?.().then(() => document.addEventListener('fullscreenchange', fs)).catch(() => {});
   draw(); next.focus();
 }
 
 // ---------- O'yin ----------
-const board = rows => h('section', { class: 'board' }, h('h2', {}, me.class ? /guruh/.test(me.class) ? `${me.class} reytingi` : `${me.class} sinfi reytingi` : 'Umumiy reyting'),
+const board = rows => h('section', { class: 'board' }, h('h2', {}, me.class ? `Guruh reytingi: ${me.class}` : 'Umumiy reyting'),
   rows.length ? h('ol', {}, rows.map(r => h('li', { class: r.name === me.name ? 'me' : '' }, h('span', {}, r.name, !me.class && h('small', {}, ' ' + r.class)), h('b', {}, String(r.score))))) : h('p', { class: 'muted' }, "Hali hech kim o'ynamagan. Birinchi bo'ling!"));
 
 async function gameMenu() {
   const g = await api('GET', '/api/game');
   main.replaceChildren(hero(9, 5, null, h('h1', {}, 'Joyini top'), h('p', {}, "Sayt qism nomini aytadi, siz uni rasmdan topasiz. Qancha tez va xatosiz bo'lsa, shuncha ko'p ball. Har rasmdan eng yaxshi natija hisoblanadi.")),
-    h('div', { class: 'split' }, h('div', { class: 'cards small' }, g.images.map((i, n) => h('a', { href: '#/oyin/' + i.id, class: 'card', 'data-grade': i.grade, style: { '--i': n } }, h('div', { class: 'cover' }, h('img', { src: i.src, alt: '', loading: 'lazy' })),
-      h('div', { class: 'card-text' }, h('h2', {}, i.caption || i.title), h('p', {}, `${i.grade}-sinf, ${i.points} ta qism`), i.best !== null && h('span', { class: 'score good' }, `${i.best} ball`))))), board(g.leaders)));
+    h('div', { class: 'split' }, h('div', { class: 'cards small' }, g.images.map((i, n) => h('a', { href: '#/oyin/' + i.id, class: 'card', 'data-grade': look(i.grade), style: { '--i': n } }, h('div', { class: 'cover' }, h('img', { src: i.src, alt: '', loading: 'lazy' })),
+      h('div', { class: 'card-text' }, h('h2', {}, i.caption || i.title), h('p', {}, `${section(i.grade)}, ${i.points} ta qism`), i.best !== null && h('span', { class: 'score good' }, `${i.best} ball`))))), board(g.leaders)));
 }
 
 async function play(id) {
@@ -282,38 +304,50 @@ async function play(id) {
 /** Menyudagi qizil raqam. */
 function watch() {
   if (me.role === 'teacher') loadRequests().catch(() => {});
-  if (me.role === 'student') watchTests().catch(() => {});
+  if (me.role === 'student') { watchTests().catch(() => {}); watchHomework().catch(() => {}); }
   if (me.role === 'support') loadChats().catch(() => {});
 }
 
+async function watchHomework() { homeworkOpen = (await api('GET', '/api/homework/open')).n; for (const b of document.querySelectorAll('.hwcount')) { b.textContent = homeworkOpen; b.hidden = !homeworkOpen; } }
+addEventListener('homework', () => watchHomework().catch(() => {}));
+
 let turn = 0;
-export async function route() {
+/** pause: bosilgan havola sezilishi uchun qisqa kutish (ms). */
+export async function route(pause = 0) {
   const mine = ++turn;
   cleanup?.(); cleanup = null;
+  if (me && /^#\/(kirish|royxat)$/.test(location.hash)) history.replaceState(null, '', '#/');
   drawTop();
-  if (!me) { if (location.hash === '#/royxat') registerPage(); else loginPage(); scrollTo(0, 0); return; }
-  watch();
+  // Bu qurilmada hali kirilmagan bo'lsa, birinchi bo'lib ro'yxatdan o'tish ochiladi
+  if (!me) { main.removeAttribute('aria-busy'); if (location.hash === '#/royxat' || (location.hash !== '#/kirish' && !memo('tanish'))) registerPage(); else loginPage(); scrollTo(0, 0); return; }
+  const setCleanup = f => { if (mine === turn) cleanup = f; else f(); };
+  if (!me.lock) watch();
   const [, page, a, b] = location.hash.split('/');
   main.setAttribute('aria-busy', 'true');
   try {
-    if (page === 'dars') await lesson(a);
+    if (pause) { await new Promise(r => setTimeout(r, pause)); if (mine !== turn) return; }
+    if (me.lock) await (theme(), lockPage({ main, setCleanup, opened: () => { me.lock = false; toast('Sayt ochildi, xush kelibsiz!'); return route(); } }));
+    else if (page === 'dars') await lesson(a);
     else if (page === 'oyin') await (a ? play(a) : gameMenu());
-    else if (page === 'kitoblar') await books();
     else if (page === 'videolar') await videos(a);
     else if (page === 'testlar' && me.role === 'student') await testsPage({ main, me, hero, route, setCleanup: f => { cleanup = f; } }, a);
-    else if (page === 'hisob') await myProfile({ main, me, hero, onChange: drawTop });
+    else if (page === 'hisob') await settingsPage({ main, me, hero, onChange: drawTop }, a);
     else if (me.role === 'support' && page === 'profillar') await peoplePage(main, a);
     else if (me.role === 'support' && (page === 'murojaat' || page === undefined || page === '')) await supportPage({ main, go, setCleanup: f => { cleanup = f; } }, a);
-    else if (me.track === 'sertifikat' && (page === 'sert' || page === undefined)) await sertPage({ main, me, hero, theme, link, go, route, setCleanup: f => { cleanup = f; } }, a, b);
-    else if (page === 'ustoz' && me.role === 'teacher') await (theme(), (await import('./admin.js')).admin(main, a, b, me));
-    else await home(page === 'sinf' ? a : null);
-    if (mine === turn) { scrollTo(0, 0); for (const n of document.querySelectorAll('#top nav, .tabs')) { const c = n.querySelector('[aria-current]'); if (c) n.scrollLeft = c.offsetLeft - n.offsetLeft - n.clientWidth / 2 + c.offsetWidth / 2; } main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
+    else if (me.track === 'sertifikat' && page === 'sert') await sertPage({ main, me, hero, theme, link, go, route, setCleanup: f => { cleanup = f; } }, a, b);
+    else if (me.role === 'student' && page === 'tolov') await walletPage({ main, hero, setCleanup });
+    else if (me.role === 'student' && page === 'vazifalar') await homeworkPage({ main, hero }, a);
+    else if (me.role === 'teacher' && (!page || page === 'ustoz')) await (theme(), (await import('./admin.js')).admin(main, a, b, me));
+    else if (me.role === 'student' && !page) await cabinet({ main, me, hero });
+    else await lessonsPage(page === 'bolim' || page === 'sinf' ? a : null);
+    if (mine === turn) { scrollTo(0, 0); for (const n of document.querySelectorAll('#top nav, .tabs, .grades')) { const c = n.querySelector('[aria-current]'); if (c) n.scrollLeft = c.offsetLeft - n.offsetLeft - n.clientWidth / 2 + c.offsetWidth / 2; } main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
   } catch (e) {
-    if (mine === turn && me) main.replaceChildren(h('div', { class: 'empty' }, h('p', {}, e.message), h('button', { class: 'btn', onclick: () => route() }, 'Qayta urinish')));
-  } finally { main.removeAttribute('aria-busy'); }
+    if (mine === turn && me) main.replaceChildren(h('div', { class: 'empty' }, h('p', {}, e.message), h('button', { class: 'btn', onclick: () => route(300) }, 'Qayta urinish')));
+  } finally { if (mine === turn) main.removeAttribute('aria-busy'); }
 }
-addEventListener('hashchange', route);
-setInterval(() => { if (me && !document.hidden) watch(); }, 30e3);
-addEventListener('signed-out', () => { if (me) { me = null; route(); toast('Qaytadan kiring', true); } });
-try { me = (await api('GET', '/api/me')).user; route(); }
-catch (e) { main.replaceChildren(h('p', { class: 'empty' }, e.message)); }
+addEventListener('hashchange', () => route(300));
+setInterval(() => { if (me && !me.lock && !document.hidden) watch(); }, 30e3);
+addEventListener('locked', () => { if (me && !me.lock) { me.lock = true; homeworkOpen = 0; route(); } });
+addEventListener('signed-out', () => { if (me) { me = null; homeworkOpen = 0; applyView(); route(); toast('Qaytadan kiring', true); } });
+try { me = (await api('GET', '/api/me')).user; if (me) { memo('tanish', '1'); applyView(me.prefs); await loadSections(); } route(); }
+catch (e) { main.removeAttribute('aria-busy'); main.replaceChildren(h('p', { class: 'empty' }, e.message)); }

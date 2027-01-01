@@ -11,12 +11,14 @@ const users = { oquvchi: ['student', 'oddiy'], sert: ['student', 'sertifikat'], 
 const user = k => ({ role: users[k][0], track: users[k][1] });
 
 test('Jarvis turlicha yozilgan savolni tushunadi', () => {
-  const lessons = [{ id: 3, title: 'Barg va fotosintez', grade: 6 }];
+  const lessons = [{ id: 3, title: 'Barg va fotosintez', section: 'Botanika' }];
   for (const [k, text, q] of [
     ['oquvchi', 'porolni uzgartirmoqchiman', 'Parolni qanday almashtiraman?'], ['oquvchi', 'parolim esimdan chiqdi', "Parolni unutsam nima bo'ladi?"],
     ['oquvchi', 'расм қўйиш', "Profilimga rasm qanday qo'yaman?"], ['oquvchi', 'video ochilmayapti', 'Video ochilmayapti'], ['oquvchi', 'uyin qanday uynaladi', "«Joyini top» o'yini qanday o'ynaladi?"],
     ['oquvchi', 'men bu saytni tushunmayapman', 'Saytda nimalar bor?'], ['ustoz', 'yangi uquvchi qushish', "Yangi o'quvchini qanday qo'shaman?"], ['ustoz', 'uquvchi parolini unutib quydi', "O'quvchi parolini unutdi"],
     ['ustoz', 'rasmga nuqta quyish', "Rasmga nuqta va izoh qanday qo'yaman?"], ['ustoz', 'youtube video qushish', "Video qanday qo'shaman?"], ['sert', 'yozma ishni qanday yuboraman', 'Yozma ishni qanday yuboraman?'], ['sertUstoz', 'yozma ishni baholash', 'Yozma ishni qanday baholayman?'],
+    ['oquvchi', 'sayt ishlamayapti', 'Sayt ishlamayapti yoki sekin'], ['oquvchi', 'uyga vazifani qayerga yuboraman', 'Uy vazifani qanday topshiraman?'], ['oquvchi', 'onlayn darsga kirolmayapman', 'Onlayn darsga qanday kiraman?'], ['oquvchi', 'necha marta kelmaganman', "Davomatimni qayerdan ko'raman?"], ['oquvchi', 'profilimga birov kirgan', "Hisobimga begona odam kirgan bo'lsa-chi?"],
+    ['ustoz', 'tulovni qanday kiritaman', "To'lovni qanday yozaman?"], ['ustoz', 'slayd qushmoqchiman', "Slaydli mavzu qanday qo'shaman?"], ['ustoz', 'powerpoint taqdimotni yuklash', "Slaydli mavzu qanday qo'shaman?"], ['ustoz', 'yangi mavzu qushish', "Yangi mavzu qanday qo'shaman?"], ['ustoz', 'yangi bulim ochish', "Yangi bo'lim qanday ochaman?"], ['ustoz', 'guruh ochish', 'Guruh va dars narxini qanday kiritaman?'],
   ]) assert.equal(TOPICS.find(t => t.text === answer(text, user(k), lessons).text)?.q, q, text);
   assert.equal(answer('fotosintez nima', user('oquvchi'), lessons).links[0][0], '#/dars/3');
   assert.ok(answer('bugun havo qanday', user('oquvchi'), lessons).operator);

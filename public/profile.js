@@ -1,6 +1,6 @@
 // Profil: rasm, natijalar. O'quvchining o'zi ham, ustoz ham shu ko'rinishdan foydalanadi.
-import { h, api, toast, act, passwordForm } from './ui.js';
-import { openChat } from './chat.js';
+import { h, api, toast, act, balanceTag, payTags, tag } from './ui.js';
+import { section } from './bolim.js';
 
 const COLORS = ['#0b7a75', '#2f7d32', '#1466a8', '#c2334d', '#9b2c7e', '#4647b8', '#9a5412'];
 const icon = d => { const s = h('span', { class: 'ico', 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; return s; };
@@ -36,21 +36,22 @@ export function progress(p, testLink = '') {
   return [
     h('section', { class: 'facts' }, big(`${done} / ${total}`, 'mavzu testi ishlangan'), big(p.average === null ? '–' : p.average + '%', "o'rtacha natija"), big(String(p.game.score), `o'yin balli, ${p.game.images} ta rasm`),
       s && big(s.n ? Math.round(100 * s.ok / s.n) + '%' : '–', `sertifikat mashqi, ${s.n} ta javob`), s && big(s.best === null ? '–' : `${s.best} / 40`, `eng yaxshi sinov, ${s.exams} ta imtihon`)),
-    h('section', { class: 'panel' }, h('h2', {}, "Sinflar bo'yicha"), started.length ? h('div', { class: 'bars short' }, started.map(g => h('div', {}, h('span', {}, `${g.grade}-sinf`), meter(100 * g.done / g.total), h('b', {}, `${g.done} / ${g.total}`)))) : h('p', { class: 'muted' }, 'Hali birorta mavzu testi ishlanmagan.')),
+    h('section', { class: 'panel' }, h('h2', {}, "Bo'limlar bo'yicha"), started.length ? h('div', { class: 'bars' }, started.map(g => h('div', {}, h('span', {}, section(g.grade)), meter(100 * g.done / g.total), h('b', {}, `${g.done} / ${g.total}`)))) : h('p', { class: 'muted' }, 'Hali birorta mavzu testi ishlanmagan.')),
     s?.n > 0 && h('section', { class: 'panel' }, h('h2', {}, "Sertifikat bo'limlari"), h('div', { class: 'bars' }, s.blocks.filter(b => b.stat).map(b => { const k = Math.round(100 * b.stat.ok / b.stat.n); return h('div', {}, h('span', {}, b.name), meter(k), h('b', {}, k + '%')); }))),
     p.tests?.length > 0 && h('section', { class: 'panel' }, h('h2', {}, 'Ustoz testlari'), h('ul', { class: 'rows tight' }, p.tests.map(t => h('li', {}, h(testLink ? 'a' : 'span', { class: 'grow', href: testLink ? testLink + t.id : undefined }, t.title), h('small', { class: 'muted' }, when(t.ends)), h('span', { class: 'score ' + tone(100 * t.right / t.total) }, `${t.right} / ${t.total}`))))),
     p.recent.length > 0 && h('section', { class: 'panel' }, h('h2', {}, 'Oxirgi testlar'), h('ul', { class: 'rows tight' }, p.recent.map(r => h('li', {}, h('a', { class: 'grow', href: '#/dars/' + r.lesson_id }, r.title), h('small', { class: 'muted' }, when(r.at)), h('span', { class: 'score ' + tone(r.best) }, r.best + '%'))))),
   ];
 }
 
-/** Qidiruvli profil kartochkalari: sinf yoki guruh bo'yicha bo'linadi. */
+/** Qidiruvli profil kartochkalari: guruh bo'yicha bo'linadi. Arxivdagilar alohida, oxirida turadi. */
 export function peopleList(link, empty) {
   let all = []; const list = h('div', { class: 'groups' }), find = h('input', { type: 'search', placeholder: 'Ism yoki login', oninput: () => draw() });
-  const group = s => s.role === 'teacher' ? 'Ustozlar' : s.class || 'Sinfsiz';
+  const group = s => s.state === 'ketgan' ? 'Arxiv' : s.role === 'teacher' ? 'Ustozlar' : s.class || 'Guruhsiz';
   const card = (s, i) => h('a', { class: 'card person', href: link + s.id, style: { '--i': i } }, avatar(s, { size: 'lg' }), h('strong', {}, s.name), h('code', {}, s.login),
-    h('small', { class: 'muted' }, s.role === 'teacher' ? (s.track === 'sertifikat' ? 'Sertifikat ustozi' : 'Ustoz') : s.done ? `${s.done} ta test, o'rtacha ${s.average}%` : 'Hali test ishlamagan'));
+    h('small', { class: 'muted' }, s.role === 'teacher' ? (s.track === 'sertifikat' ? 'Sertifikat ustozi' : 'Ustoz') : s.done ? `${s.done} ta test, o'rtacha ${s.average}%` : 'Hali test ishlamagan'),
+    s.state === 'tatil' ? tag("Ta'tilda", 'mid') : s.pay?.state || s.pay?.locked ? payTags(s.pay, 0) : s.balance < 0 && balanceTag(s.balance));
   function draw() {
-    const q = find.value.trim().toLowerCase(), hit = all.filter(s => (s.name + ' ' + s.login).toLowerCase().includes(q));
+    const q = find.value.trim().toLowerCase(), hit = all.filter(s => (s.name + ' ' + s.login).toLowerCase().includes(q)).sort((a, b) => (a.state === 'ketgan') - (b.state === 'ketgan'));
     list.replaceChildren(...[...new Set(hit.map(group))].map(c => { const g = hit.filter(s => group(s) === c); return h('section', {}, h('h2', {}, c, h('small', { class: 'muted' }, ` ${g.length} ta`)), h('div', { class: 'people' }, g.map(card))); }));
     if (!hit.length) list.replaceChildren(h('p', { class: 'empty' }, all.length ? 'Bunday odam topilmadi.' : empty));
   }
@@ -71,12 +72,10 @@ export async function peoplePage(main, id) {
     h('div', {}, staff ? h('section', { class: 'facts' }, big(String(p.students), "o'quvchi")) : progress(p)));
 }
 
-/** O'z profili. onChange(rasm manzili) tepadagi belgini yangilaydi. */
-export async function myProfile({ main, me, hero, onChange }) {
-  const p = await api('GET', '/api/profile');
-  const pic = h('div', { class: 'me-pic' }), file = h('input', { type: 'file', accept: 'image/*', hidden: true });
-  const set = url => { me.avatar = p.avatar = url; onChange(url); draw(); };
-  const choose = () => file.click();
+/** O'z rasmi: belgi va tugmalar. onChange tepadagi belgini yangilaydi. */
+export function photo(me, onChange) {
+  const pic = h('div', { class: 'me-pic' }), file = h('input', { type: 'file', accept: 'image/*', hidden: true }), choose = () => file.click();
+  const set = url => { me.avatar = url; onChange(url); draw(); };
   const drop = h('button', { type: 'button', onclick: act(async () => { if (!confirm("Profil rasmi olib tashlansinmi?")) return; await api('DELETE', '/api/avatar'); set(''); toast('Rasm olib tashlandi'); }) }, 'Rasmni olib tashlash');
   const pick = h('button', { type: 'button', class: 'primary', onclick: choose }, "Rasm qo'yish");
   function draw() {
@@ -89,16 +88,5 @@ export async function myProfile({ main, me, hero, onChange }) {
     try { set((await api('POST', '/api/avatar', await square(f))).url); toast("Profil rasmi qo'yildi"); }
     catch (e) { toast(e.message, true); } finally { file.value = ''; pick.disabled = false; pic.classList.remove('busy'); }
   };
-  draw();
-  const operator = me.role === 'support', staff = operator || me.role === 'teacher';
-  main.replaceChildren(
-    hero(me.track === 'sertifikat' ? 's' : staff ? 6 : 5, pic, null, h('h1', {}, me.name),
-      h('p', { class: 'tags' }, h('span', {}, operator ? 'Operator' : staff ? 'Ustoz profili' : "O'quvchi"), me.class && h('span', {}, me.class), me.track === 'sertifikat' && h('span', {}, 'Sertifikatga tayyorlov')),
-      h('p', {}, 'Login: ', h('strong', {}, me.login)), h('div', { class: 'row' }, pick, drop, file)),
-    h('div', { class: 'profile' }, h('div', {}, operator
-      ? [h('section', { class: 'facts' }, big(String(p.waiting), 'ochiq murojaat')), h('p', {}, h('a', { class: 'btn', href: '#/murojaat' }, 'Murojaatlar'))]
-      : staff ? [h('section', { class: 'facts' }, big(String(p.students), "o'quvchi"), big(String(p.lessons), 'dars'), big(String(p.videos), 'video')), h('p', {}, h('a', { class: 'btn', href: '#/ustoz/oquvchilar' }, "O'quvchilar profillari"))]
-      : progress(p, '#/testlar/')),
-    h('div', {}, !operator && h('section', { class: 'panel help' }, h('h2', {}, 'Yordam kerakmi?'), h('p', {}, "Saytda biror narsani tushunmasangiz, Jarvisdan so'rang. U tushuntira olmasa, operatorni chaqirasiz."), h('button', { type: 'button', class: 'primary', onclick: openChat }, "Jarvisdan so'rash")),
-      passwordForm(me.login), h('p', { class: 'muted' }, operator ? '' : staff ? 'Profil rasmingizni operator ham ko\'radi.' : "Profil rasmingizni o'zingiz, ustozingiz va operator ko'radi. Parolni unutsangiz, ustoz yangisini yaratib beradi."))));
+  draw(); return { pic, buttons: [pick, drop, file] };
 }

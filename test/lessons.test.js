@@ -66,3 +66,32 @@ test("saqlangan ma'lumot qayta ishga tushganda qoladi", async () => {
     assert.equal((await b.teacher('GET', '/api/lessons/1')).status, 404, "o'chirilgan dars qayta paydo bo'lmaydi");
   } finally { await b.stop(); }
 });
+
+test("slaydli mavzu: tartibi, muqovasi, fayllari va xato slaydlar", async () => {
+  const s = await start();
+  try {
+    const st = await s.addStudent(), t = s.teacher, up = async () => (await t('POST', '/api/admin/upload?kind=image', PNG)).body.url, [a, b] = [await up(), await up()], has = u => existsSync(path.join(s.dir, 'uploads', path.basename(u)));
+    const doc = { grade: 6, ord: 7, title: 'Ildiz', slides: [{ src: '', title: 'Reja', text: '- bir\n- ikki' }, { src: a }, { src: b, title: 'Kesma', text: '' }] }, make = o => t('POST', '/api/admin/lessons', { ...doc, ...o });
+    for (const slides of [[{}], [{ src: 'https://x.uz/a.png' }], [{ src: '/uploads/../sayt.db' }], [{ title: 'x'.repeat(201) }], [{ text: 'x'.repeat(3001) }], 'x', Array(101).fill({ title: 'x' })]) assert.equal((await make({ slides })).status, 400);
+    const { id } = (await make()).body, l = (await st('GET', '/api/lessons/' + id)).body; assert.deepEqual(l.slides, [{ src: '', title: 'Reja', text: '- bir\n- ikki' }, { src: a, title: '', text: '' }, { src: b, title: 'Kesma', text: '' }]);
+    const card = (await st('GET', '/api/catalog')).body.lessons.find(x => x.id === id); assert.deepEqual([card.slides, card.cover], [3, a], 'muqova birinchi rasmli slayd');
+    // Slayd olib tashlansa, fayli ham ketadi; boshqa mavzu ishlatsa, qoladi
+    const twin = (await make({ title: 'Nusxa', slides: [{ src: b }] })).body.id; assert.equal((await t('PUT', '/api/admin/lessons/' + id, { ...l, slides: [l.slides[0]] })).status, 200); assert.ok(!has(a)); assert.ok(has(b)); await t('DELETE', '/api/admin/lessons/' + twin); assert.ok(!has(b));
+    assert.deepEqual((await t('GET', '/api/admin/lessons/1')).body.slides, [], 'tayyor mavzularda slayd yo\'q');
+  } finally { await s.stop(); }
+});
+
+test("bo'limlar: ustoz ochadi, nomlaydi, bo'shini o'chiradi", async () => {
+  let s = await start();
+  try {
+    const st = await s.addStudent(), t = s.teacher, names = async () => (await st('GET', '/api/sections')).body.sections.map(x => x.name); assert.equal((await names()).length, 7);
+    for (const o of [{}, { name: '', look: 5 }, { name: 'Yangi', look: 4 }, { name: 'Yangi' }, { name: 'x'.repeat(61), look: 5 }]) assert.equal((await t('POST', '/api/admin/sections', o)).status, 400); assert.equal((await t('POST', '/api/admin/sections', { name: 'botanika', look: 6 })).status, 409);
+    const { id } = (await t('POST', '/api/admin/sections', { name: 'Mikrobiologiya', look: 9 })).body; assert.ok(id > 11); assert.deepEqual((await st('GET', '/api/catalog')).body.sections.at(-1), { id, name: 'Mikrobiologiya', look: 9 });
+    const lesson = (await t('POST', '/api/admin/lessons', { grade: id, title: 'Mikoplazma', body: 'x' })).body.id; assert.equal((await t('DELETE', '/api/admin/sections/' + id)).status, 409); assert.match((await st('POST', '/api/chat', { text: 'mikoplazma nima' })).body.messages.at(-1).text, /«Mikoplazma» \(Mikrobiologiya\)/);
+    // Videosi bilan boshqa bo'limga ko'chgan mavzu eski bo'limni ushlab turmaydi
+    const v = (await t('POST', '/api/admin/videos', { lesson_id: lesson, title: 'V', url: 'https://youtu.be/dQw4w9WgXcQ' })).body.id, l = (await t('GET', '/api/admin/lessons/' + lesson)).body; await t('PUT', '/api/admin/lessons/' + lesson, { ...l, grade: 6 });
+    assert.equal((await t('DELETE', '/api/admin/sections/' + id)).status, 200); await t('DELETE', '/api/admin/lessons/' + lesson); assert.equal((await st('GET', '/api/catalog')).body.videos.find(x => x.id === v).grade, 6);
+    assert.equal((await t('PUT', '/api/admin/sections/6', { name: "O'simliklar", look: 6 })).status, 200); assert.equal((await t('PUT', '/api/admin/sections/99', { name: 'Yoq', look: 6 })).status, 404); assert.equal((await t('POST', '/api/admin/lessons', { grade: id, title: 'x' })).status, 400);
+    await s.stop(true); s = await start({ dataDir: s.dir }); assert.ok((await s.teacher('GET', '/api/sections')).body.sections.some(x => x.name === "O'simliklar"), 'qayta ishga tushganda ham turadi');
+  } finally { await s.stop(); }
+});

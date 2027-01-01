@@ -18,7 +18,7 @@ test('har bir marshrut: kirmagan, o\'quvchi va operator faqat o\'ziga tegishlisi
     for (const r of s.app.routes) { if (r.role === 'any') continue; const url = r.re.source.slice(1, -1).replaceAll('\\/', '/').replace(/\(.*\)/, '999999');
       for (const [c, role] of who) { if (may[r.role].includes(role)) continue; const x = await c(r.m, url, r.m === 'GET' ? undefined : {}); assert.equal(x.status, role ? 403 : 401, `${r.m} ${url} ${role}`); n++; } }
     assert.ok(n > 150, String(n)); assert.deepEqual(s.app.routes.filter(r => r.role === 'any').map(r => r.re.source.slice(1, -1).replaceAll('\\/', '/')), ['/api/me', '/api/login', '/api/register'], "login'siz ochiq marshrutlar ro'yxati");
-    for (const u of ['/api/avatar', '/api/sert/upload', '/api/admin/upload']) assert.equal((await s.client()('POST', u, png)).status, 401); assert.equal((await st('POST', '/api/admin/upload', png)).status, 403);
+    for (const u of ['/api/avatar', '/api/sert/upload', '/api/admin/upload', '/api/homework/upload']) assert.equal((await s.client()('POST', u, png)).status, 401); assert.equal((await st('POST', '/api/admin/upload', png)).status, 403);
     // Boshqa saytdan yuborilgan so'rov (maxsus sarlavhasiz)
     assert.equal((await st('DELETE', '/api/avatar', undefined, { 'X-Biologiya': '' })).status, 403);
   } finally { await s.stop(); }
@@ -43,7 +43,7 @@ test('uzun matn saytni qotirmaydi', async () => {
   const s = await start();
   try {
     const t0 = Date.now(), gap = ' '.repeat(1e6); for (const v of ['1' + gap + 'x', '10' + gap + '-' + gap + 'guruhx', gap + '8' + gap]) normalizeClass(v); assert.ok(Date.now() - t0 < 300);
-    for (const body of [{ class: '1' + ' '.repeat(12e3) + 'x', name: 'Aliyev Vali' }, { class: '8-A', name: 'A' + ' '.repeat(12e3) + '1' }]) { const t = Date.now(); assert.equal((await json(s, '/api/register', { password: 'parol-parol', track: 'oddiy', ...body })).status, 400); assert.ok(Date.now() - t < 500); }
+    for (const body of [{ class: '1' + ' '.repeat(12e3) + 'x', name: 'Aliyev Vali' }, { class: '1-guruh', name: 'A' + ' '.repeat(12e3) + '1' }]) { const t = Date.now(); assert.equal((await json(s, '/api/register', { password: 'parol-parol', ...body })).status, 400); assert.ok(Date.now() - t < 500); }
     assert.equal((await json(s, '/api/register', { class: '1' + gap + 'x' })).status, 413, "kirmagan odam katta so'rov yubora olmaydi");
     assert.equal(normalizeClass(' 8 - a '), '8-A'); assert.equal(normalizeClass('1  guruh'), '1-guruh');
   } finally { await s.stop(); }
@@ -73,7 +73,7 @@ test('oson parol, chala so\'rov, o\'yin va yozish chegarasi, sarlavhalar', async
   for (const p of ['parol-parol', 'yurak-tomir-7', 'k7m2xq9p', 'ustoz-parol-1']) assert.ok(!weakPassword(p, 'aliyev.vali'), p);
   const s = await start({ trustProxy: true, limits: { bodyMs: 400, writes: 30 } });
   try {
-    assert.equal((await json(s, '/api/register', { name: 'Aliyev Vali', class: '8-A', password: '12345678', track: 'oddiy' })).status, 400);
+    assert.equal((await json(s, '/api/register', { name: 'Aliyev Vali', class: '1-guruh', password: '12345678' })).status, 400);
     const st = await s.addStudent(); assert.equal((await st('POST', '/api/password', { current: st.cred.password, next: 'qwerty123' })).status, 400);
     for (const head of ['POST /api/login', 'POST /api/avatar']) { const c = net.connect(new URL(s.base).port, '127.0.0.1'), gone = new Promise(r => c.on('close', () => r(true)).on('error', () => {})); c.resume(); c.write(head + ' HTTP/1.1\r\nHost: x\r\nX-Biologiya: 1\r\nContent-Type: application/json\r\nContent-Length: 100\r\n\r\n{'); assert.ok(await Promise.race([gone, new Promise(r => setTimeout(r, 3000, false))]), head); }
     const im = (await st('GET', '/api/game')).body.images[0].id, tokens = []; for (let i = 0; i < 5; i++) tokens.push((await st('POST', '/api/game/start', { imageId: im })).body.token);
