@@ -56,7 +56,7 @@ const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const noise = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
 /** Qorli archa. (x, y) tanasining tagi, s kattaligi. */
-function pine(x, y, s, dark, light, white) {
+export function pine(x, y, s, dark, light, white) {
   const tier = (w, t, b, k) => { // eni, tepasi, pasti
     const q = b - t, e = k % 2 ? 1 : -1;
     return `<path d="M0 ${t}C${n1(w * .16)} ${n1(t + q * .5)} ${n1(w * .55)} ${n1(b - q * .16)} ${w} ${b}Q${n1(w * .72)} ${b + 5} ${n1(w * .55)} ${b + 1}Q${n1(w * .3)} ${b + 11} 0 ${b + 5}Q${n1(-w * .3)} ${b + 11} ${n1(-w * .55)} ${b + 1}Q${n1(-w * .72)} ${b + 5} ${-w} ${b}C${n1(-w * .55)} ${n1(b - q * .16)} ${n1(-w * .16)} ${n1(t + q * .5)} 0 ${t}z" fill="${dark}"/>

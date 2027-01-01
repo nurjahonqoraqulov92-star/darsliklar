@@ -2,6 +2,7 @@
 .winter{--bg:#eaf2f9;--line:#d2e0ec;
 --cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 26' preserveAspectRatio='none'%3E%3Cpath d='M0 7C30 3 50 9 82 5s60-4 92 0 56 2 86 2v7c-14 0-16 9-28 9s-14-8-30-8-18 6-32 6-16-7-32-7-18 11-32 11-16-10-32-10-16 5-30 5-16-7-26-7-10 2-18 2z' fill='%23b7d0e6'/%3E%3Cpath d='M0 7C30 3 50 9 82 5s60-4 92 0 56 2 86 2v5c-14 0-16 8-28 8s-14-7-30-7-18 5-32 5-16-6-32-6-18 10-32 10-16-9-32-9-16 4-30 4-16-6-26-6-10 2-18 2z' fill='%23fff'/%3E%3C/svg%3E");
 --drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C90 6 190 10 300 30s190 22 300 2 190-30 310-8 200 26 290 10v26H0z'/%3E%3C/svg%3E");
+--slope:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C90 6 190 10 300 30s190 22 300 2 190-30 310-8 200 26 290 10V0H0z'/%3E%3C/svg%3E");
 --ice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 20'%3E%3Cpath d='M0 0h240v2c-5 0-5 8-7 8s-3-7-8-7-5 14-8 14-3-13-8-13-6 5-9 5-4-6-9-6-6 12-9 12-3-11-9-11-7 4-11 4-5-5-10-5-5 16-8 16-3-15-9-15-6 6-10 6-4-6-10-6-6 10-9 10-3-9-8-9-7 3-11 3-5-4-10-4-5 13-8 13-3-12-9-12-6 7-9 7-4-7-9-7-6 3-10 3-5-3-9-3-4 11-7 11-3-10-8-10-3-1-6-1z' fill='%23fff'/%3E%3Cpath d='M0 0h240v1H0z' fill='%23cfe2f2'/%3E%3C/svg%3E")}
 
 /* ---------- Kirish ---------- */
@@ -22,8 +23,10 @@
 .winter .hero{padding-bottom:4.4rem}
 .winter .hero>*{position:relative}
 .winter .hero .snow{position:absolute;top:0;left:50%;width:100vw;height:100%;margin-left:-50vw;pointer-events:none;opacity:.8;-webkit-mask:linear-gradient(90deg,#0005 45%,#000 62%);mask:linear-gradient(90deg,#0005 45%,#000 62%)}
-.winter .hero::before,.winter .hero::after{content:"";position:absolute;left:50%;bottom:-1px;width:100vw;margin-left:-50vw;height:46px;background:var(--bg);-webkit-mask:var(--drift) 0 100%/1200px 100% repeat-x;mask:var(--drift) 0 100%/1200px 100% repeat-x;pointer-events:none;transition:background .5s}
-.winter .hero::before{height:66px;background:#ffffff66;-webkit-mask-position:-430px 100%;mask-position:-430px 100%}
+/* Pastki cheti to'lqin bo'lib qirqilgan: undan sahifa orqasidagi manzara ko'rinadi */
+.winter .hero{background:none;box-shadow:none;--w:1200px;--hh:46px;--cut:var(--slope) 0 100%/var(--w) var(--hh) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--hh) + 1px) no-repeat}
+.winter .hero::before,.winter .hero::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:100vw;margin-left:-50vw;background:var(--green);-webkit-mask:var(--cut);mask:var(--cut);pointer-events:none;transition:background .5s}
+.winter .hero::after{top:auto;height:calc(var(--hh) + 20px);background:#ffffff66;-webkit-mask:var(--drift) -430px 100%/var(--w) 100% repeat-x,var(--cut);mask:var(--drift) -430px 100%/var(--w) 100% repeat-x,var(--cut);-webkit-mask-composite:source-in,source-over;mask-composite:intersect,add}
 
 /* ---------- Menyu ---------- */
 .winter #top::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;background:var(--ice) 0 0/180px 15px repeat-x;pointer-events:none;filter:drop-shadow(0 1px 1px #5d8fb555)}
@@ -51,7 +54,7 @@
 .winter .login-card,.winter .login-alt{box-shadow:0 16px 40px -26px #04122bcc}
 .winter .hero .snow{opacity:.45;-webkit-mask:none;mask:none}
 }
-@media(max-width:560px){.winter .hero{padding-bottom:3.4rem}.winter .hero::before,.winter .hero::after{-webkit-mask-size:700px 100%;mask-size:700px 100%;height:32px}.winter .hero::before{height:46px}}
+@media(max-width:560px){.winter .hero{padding-bottom:3.4rem}.winter .hero{--w:700px;--hh:32px}}
 @media print{.winter *::before,.winter *::after,.winter .snow{display:none!important}}
 
 @keyframes w-aurora{from{transform:translate(-3%,1.5%) scaleY(.92);opacity:.55}to{transform:translate(3%,-1%) scaleY(1.08);opacity:1}}

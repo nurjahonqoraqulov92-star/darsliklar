@@ -146,6 +146,7 @@ Saytni to'xtatib, `data/` papkasini boshqa joyga nusxalang. Mavzular, o'quvchila
 - Repetitor qismi: server `lib/repetitor.js`, ustoz sahifalari `public/repetitor.js`, o'quvchi sahifalari `public/kabinet.js`. Payme va Click: `lib/tolov.js`. Sozlama va xavfsizlik: `lib/hisob.js`, `public/sozlama.js`.
 - Kutish belgisi: qaysi tugma kamida necha soniya kutishi `public/ui.js` dagi `PACE` ro'yxatida. Kirishdagi 3 soniya `public/app.js` dagi `loginPage` da. Server uzoqroq ishlasa, ustiga vaqt qo'shilmaydi.
 - Qishki bezak: `public/winter.css` va `public/winter.js`. 1-dekabrda o'zi yoqiladi, 1-martda o'zi o'chadi. Manzilga `?qish=0` yoki `?qish=1` qo'shib, ikkala ko'rinishni istalgan kuni ko'rish mumkin.
+- Sayt orqasidagi manzara: `public/fon.js` (rasmi) va `public/fon.css` (ranglari). Qishda qorli o'rmon, 1-martdan yashil bog' bo'ladi va bo'lim rangiga moslashadi. Matn o'qilishi uchun o'rtasi och, to'q daraxtlar faqat ikki chetda. Telefonda qimirlamaydi.
 - Butunlay o'chirish uchun `winter.js` dagi `isWinter` funksiyasi `false` qaytarsin.
 - Testlar: `npm test`
 - `content/*.json` boshlang'ich darslar, faqat baza bo'sh bo'lganda yuklanadi. Savolda to'g'ri javob birinchi yoziladi, saytda o'rni almashadi.

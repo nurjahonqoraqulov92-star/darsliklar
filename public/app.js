@@ -2,6 +2,7 @@ import { h, api, toast, act, parseBody, renderBlocks, figure, picClass, videoBox
 import { SECTIONS, GROUPS, section, sections, setSections, look } from './bolim.js';
 import { scene } from './scenes.js';
 import { winter, winterScene, snow } from './winter.js';
+import { backdrop } from './fon.js';
 import { sertPage } from './sert.js';
 import { avatar, peoplePage } from './profile.js';
 import { cabinet, walletPage, lockPage, homeworkPage } from './kabinet.js';
@@ -12,6 +13,7 @@ import { deck, slideView, swipe } from './slayd.js';
 
 const main = document.getElementById('main'), top = document.getElementById('top');
 let me = null, cleanup = null;
+document.body.prepend(backdrop());
 let homeworkOpen = 0; // menyudagi topshirilmagan vazifalar soni
 
 /** Har bo'limning o'z rangi bor (style.css: body[data-grade]). g: rang raqami, bo'limniki look(id) dan olinadi. */

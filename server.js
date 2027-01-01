@@ -580,7 +580,7 @@ export async function createApp({ reader: givenReader, dataDir, contentDir = pat
     if (/^\/vendor\/pdfjs\/((wasm|standard_fonts)\/)?[\w-]+(\.[\w-]+)*\.(mjs|js|wasm|ttf|pfb)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', p), 'public, max-age=86400');
     if (/^\/fonts\/[a-z-]+\.(woff2|css)$/.test(p)) return sendFile(req, res, path.join(ROOT, 'public', 'fonts', name), 'public, max-age=86400');
     if (p === '/vendor/qr.mjs') return sendFile(req, res, path.join(ROOT, 'public', 'vendor', name), 'public, max-age=86400');
-    if (['/bolim.js', '/slayd.js', '/repetitor.js', '/kabinet.js', '/chek.js', '/sozlama.js', '/winter.js', '/winter.css', '/scenes.js', '/sert.js', '/profile.js', '/chat.js', '/tests.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
+    if (['/bolim.js', '/slayd.js', '/repetitor.js', '/kabinet.js', '/chek.js', '/sozlama.js', '/winter.js', '/winter.css', '/fon.js', '/fon.css', '/scenes.js', '/sert.js', '/profile.js', '/chat.js', '/tests.js', '/app.js', '/admin.js', '/ui.js', '/style.css'].includes(p)) return sendFile(req, res, path.join(ROOT, 'public', name), 'no-cache');
     if (p === '/') {
       res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'");
       return sendFile(req, res, path.join(ROOT, 'public', 'index.html'), 'no-cache');
