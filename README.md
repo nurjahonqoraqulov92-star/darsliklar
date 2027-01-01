@@ -74,7 +74,7 @@ Ularning kabinetida ko'rsatiladigan manzillar (`sayt-manzili` o'rniga o'z manzil
 - **Sertifikat ustozi**: Imtihonlar (yozma ishni baholash), O'sish (kim qaysi bo'limda qiynalyapti), Savollar (qo'shish, tahrirlash), Konspekt.
 - **Profil** (yuqori o'ngdagi belgi): rasm, shaxsiy ma'lumot, yozuv o'lchami, bezak, bildirishnomalar, xavfsizlik. O'quvchining rasmini o'zi, ustozi va operator ko'radi, nojo'ya rasmni ustoz olib tashlay oladi.
 - **O'quvchilar**: hamma o'quvchining profil kartochkasi. Ustiga bossangiz, to'liq natijalari ochiladi. Yangi o'quvchi uchun guruhni yozib, ro'yxatni joylang (`Aliyev Vali`, har qatorda bittadan). Login va parollar yaratiladi, ularni darhol chop eting: keyin ko'rib bo'lmaydi, faqat yangilash mumkin.
-- **Yangi arizalar**: saytga birinchi marta kirgan odamga ro'yxatdan o'tish sahifasi ochiladi. O'quvchi ismini yozadi, 1-guruh yoki 2-guruhni tanlaydi, parol o'ylab topadi va login oladi, lekin siz O'quvchilar bo'limida tasdiqlamaguningizcha kira olmaydi. Tasdiqlashdan oldin ism va guruhni to'g'rilash mumkin. Joy qolmasa, Profil → Ish tartibi'da yangi arizalarni yopib qo'yasiz. 1-guruh (biologiya kursi) arizalari `ustoz` profiliga, 2-guruh (milliy sertifikat) arizalari `ustoz.sertifikat` profiliga tushadi. Bu ro'yxat `public/bolim.js` dagi `GROUPS`da.
+- **Yangi arizalar**: saytga birinchi marta kirgan odamga ro'yxatdan o'tish sahifasi ochiladi. O'quvchi ismini yozadi, 1-guruh yoki 2-guruhni tanlaydi, parol o'ylab topadi va login oladi, lekin siz (O'quvchilar bo'limida) yoki operator tasdiqlamaguncha kira olmaydi. Tasdiqlashdan oldin ism va guruhni to'g'rilash mumkin. Joy qolmasa, Profil → Ish tartibi'da yangi arizalarni yopib qo'yasiz. 1-guruh (biologiya kursi) arizalari `ustoz` profiliga, 2-guruh (milliy sertifikat) arizalari `ustoz.sertifikat` profiliga tushadi. Bu ro'yxat `public/bolim.js` dagi `GROUPS`da.
 - **Natijalar**: har bir o'quvchining eng yaxshi test natijasi.
 - **Videolar**: o'z video darsingizni yuklash (MP4 yoki WebM, 2 GB gacha) yoki YouTube havolasini qo'yish. Darsga biriktirilsa, dars sahifasida ham chiqadi.
 
@@ -94,7 +94,8 @@ Ularning kabinetida ko'rsatiladigan manzillar (`sayt-manzili` o'rniga o'z manzil
 
 - Har bir o'quvchi va ustozda pastki o'ngda **Jarvis** tugmasi bor. U saytdan foydalanishni tushuntiradi, to'lovlarni kuzatadi va to'lov haqidagi savolga bazadagi aniq raqam bilan javob beradi. Javoblari `lib/jarvis.js` faylida, yozishmalar tashqi xizmatga yuborilmaydi.
 - Foydalanuvchi "operator" deb yozsa yoki tugmani bossa, suhbat **support** hisobiga tushadi. Operator o'sha hisob bilan kirib, "Murojaatlar"da javob beradi va oxirida suhbatni yakunlaydi.
-- Operator "Profillar"da hamma o'quvchi va ustozlarni (rasm, login, natijalar) ko'radi, lekin hech narsani o'zgartira olmaydi va parollarni ko'rmaydi. Suhbatlardan faqat o'zi chaqirilganlarini o'qiydi.
+- Operator "Profillar"da hamma o'quvchi va ustozlarni (rasm, login, natijalar) ko'radi, lekin ularni o'zgartira olmaydi va parollarni ko'rmaydi. Suhbatlardan faqat o'zi chaqirilganlarini o'qiydi.
+- Operator "Arizalar"da ikkala guruhning yangi arizalarini tasdiqlaydi, faqat o'quvchi yuborgan holicha. Ism yoki guruhni tuzatish va rad etish ustozda qoladi. Kimni operator tasdiqlagani o'sha ustozning Profil → Amallar tarixi'da turadi.
 
 Proyektorda: `←` `→` varaqlash, `H` nomlarni yashirish, `Esc` yopish.
 

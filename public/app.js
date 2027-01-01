@@ -7,7 +7,7 @@ import { sertPage } from './sert.js';
 import { avatar, peoplePage } from './profile.js';
 import { cabinet, walletPage, lockPage, homeworkPage } from './kabinet.js';
 import { settingsPage, applyView } from './sozlama.js';
-import { syncChat, loadChats, supportPage } from './chat.js';
+import { syncChat, loadChats, supportPage, loadAsks, askBadge, asksPage } from './chat.js';
 import { syncTests, testBadge, testsPage, watchTests } from './tests.js';
 import { deck, slideView, swipe } from './slayd.js';
 
@@ -35,6 +35,7 @@ function drawTop() {
     link('#/', 'brand', h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya'),
     h('nav', {},
       operator && item('#/murojaat', 'Murojaatlar', cur === '' || cur.startsWith('#/murojaat'), badge()),
+      operator && item('#/arizalar', 'Arizalar', cur.startsWith('#/arizalar'), askBadge()),
       operator && item('#/profillar', 'Profillar', cur.startsWith('#/profillar')),
       pupil && item('#/', 'Bosh sahifa', cur === '' || cur === '#/'),
       teacher && item('#/', 'Ustoz paneli', cur === '' || cur === '#/' || cur.startsWith('#/ustoz'), badge()),
@@ -116,7 +117,7 @@ function registerPage() {
     newLogin = r.login; memo('ariza', r.login); memo('tanish', '1');
     form.nextSibling?.remove();
     form.replaceWith(h('form', { class: 'login-card sent', onsubmit: e => { e.preventDefault(); go('#/kirish'); } }, logo(), h('h1', {}, 'Ariza yuborildi'),
-      h('p', {}, 'Ustoz tasdiqlagach, saytga kira olasiz. Loginingiz:'), h('p', { class: 'my-login' }, r.login),
+      h('p', {}, 'Arizangiz tasdiqlangach, saytga kira olasiz. Loginingiz:'), h('p', { class: 'my-login' }, r.login),
       h('p', { class: 'muted' }, "Parol: hozir o'zingiz o'ylab topgan parol. Ikkalasini yozib oling."), h('button', { type: 'submit', class: 'primary' }, 'Kirish sahifasi')));
     scrollTo(0, 0);
   }, 'Arizangiz yuborilmoqda…') },
@@ -307,7 +308,7 @@ async function play(id) {
 function watch() {
   if (me.role === 'teacher') loadRequests().catch(() => {});
   if (me.role === 'student') { watchTests().catch(() => {}); watchHomework().catch(() => {}); }
-  if (me.role === 'support') loadChats().catch(() => {});
+  if (me.role === 'support') { loadChats().catch(() => {}); loadAsks().catch(() => {}); }
 }
 
 async function watchHomework() { homeworkOpen = (await api('GET', '/api/homework/open')).n; for (const b of document.querySelectorAll('.hwcount')) { b.textContent = homeworkOpen; b.hidden = !homeworkOpen; } }
@@ -335,6 +336,7 @@ export async function route(pause = 0) {
     else if (page === 'testlar' && me.role === 'student') await testsPage({ main, me, hero, route, setCleanup: f => { cleanup = f; } }, a);
     else if (page === 'hisob') await settingsPage({ main, me, hero, onChange: drawTop }, a);
     else if (me.role === 'support' && page === 'profillar') await peoplePage(main, a);
+    else if (me.role === 'support' && page === 'arizalar') await asksPage({ main, setCleanup });
     else if (me.role === 'support' && (page === 'murojaat' || page === undefined || page === '')) await supportPage({ main, go, setCleanup: f => { cleanup = f; } }, a);
     else if (me.track === 'sertifikat' && page === 'sert') await sertPage({ main, me, hero, theme, link, go, route, setCleanup: f => { cleanup = f; } }, a, b);
     else if (me.role === 'student' && page === 'tolov') await walletPage({ main, hero, setCleanup });

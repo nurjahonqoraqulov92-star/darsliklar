@@ -9,7 +9,7 @@ test("kutish vaqti bosilgan tugmaning ishiga qarab belgilanadi", () => {
   is(2000, ['POST', '/api/register']);
   is(1500, ['POST', '/api/pay/order'], ['POST', '/api/admin/payments'], ['DELETE', '/api/admin/payments/3'], ['POST', '/api/admin/cheks/7/accept'], ['POST', '/api/password'], ['POST', '/api/security/2fa/on']);
   is(1200, ['POST', '/api/lessons/4/quiz'], ['POST', '/api/tests/4/submit']);
-  is(800, ['POST', '/api/logout'], ['PUT', '/api/settings'], ['POST', '/api/homework/2'], ['DELETE', '/api/admin/tests/4'], ['POST', '/api/chek'], ['PUT', '/api/admin/sert/exams/2']);
+  is(800, ['POST', '/api/logout'], ['POST', '/api/support/requests/3/approve'], ['PUT', '/api/settings'], ['POST', '/api/homework/2'], ['DELETE', '/api/admin/tests/4'], ['POST', '/api/chek'], ['PUT', '/api/admin/sert/exams/2']);
 });
 
 test("o'qish, suhbat, o'yin va vaqti ketayotgan imtihon kutdirmaydi", () => {

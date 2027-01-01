@@ -33,6 +33,7 @@ export async function loadRequests() {
 /** Har bir tugmaning ishi kamida shuncha davom etadi (ms). Server uzoqroq ishlasa, ustiga vaqt qo'shilmaydi. */
 const PACE = [
   [/^\/api\/chek\/upload\b/, 5000], [/^\/api\/register$/, 2000],
+  [/^\/api\/support\/requests\b/, 800], // ariza tasdiqlash suhbat emas, boshqa tugmalardek kutadi
   [/^\/api\/login$/, 1000], // parol to'g'ri bo'lsa, kirish sahifasining o'zi 3 soniyagacha kutadi
   [/^\/api\/(pay\/order|password|security|admin\/(payments|cheks))\b/, 1500],
   [/^\/api\/(lessons\/\d+\/quiz|tests\/\d+\/submit)$/, 1200],

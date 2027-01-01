@@ -1,5 +1,6 @@
-// Yordam chati: Jarvis tugmasi va oynasi, operator uchun "Murojaatlar" sahifasi.
-import { h, api, toast, act, setCount } from './ui.js';
+// Yordam chati: Jarvis tugmasi va oynasi, operator uchun "Murojaatlar" va "Arizalar" sahifalari.
+import { h, api, toast, act, setCount, moment, tag } from './ui.js';
+import { GROUPS } from './bolim.js';
 import { avatar } from './profile.js';
 
 const BOT = '<path d="M12 6.500V3.500M12 3.500c1.800-2 4-1.700 5-1.200-.4 1.700-2.500 3-5 1.200z" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><rect x="3.500" y="6.500" width="17" height="13" rx="5" fill="currentColor"/><circle cx="9" cy="12.300" r="1.700" fill="#fff"/><circle cx="15" cy="12.300" r="1.700" fill="#fff"/><path d="M9.500 16c1.500 1.100 3.500 1.100 5 0" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/>'.replace(/(\.\d)00/g, '$1');
@@ -70,6 +71,32 @@ function build() {
   function close() { box.hidden = true; opener.hidden = false; opener.focus(); }
   function tick() { if (document.hidden || busy) return; beat++; if (!box.hidden) load().catch(() => {}); else if (beat % 5 === 0) unread(); }
   return { root, open, tick, unread };
+}
+
+// ---------- Operator: yangi arizalar ----------
+let asks = 0, drawAsks = null;
+export const askBadge = () => h('span', { class: 'count-asks', title: 'Kutayotgan arizalar', hidden: !asks }, String(asks));
+/** Menyudagi sonni yangilaydi. Arizalar sahifasi ochiq bo'lsa, ro'yxat ham yangilanadi. */
+export async function loadAsks() {
+  const { requests } = await api('GET', '/api/support/requests'); asks = requests.length;
+  for (const b of document.querySelectorAll('.count-asks')) { b.textContent = asks; b.hidden = !asks; }
+  drawAsks?.(requests);
+}
+export async function asksPage({ main, setCleanup }) {
+  const box = h('div'); let shown = null;
+  const card = q => h('article', { class: 'panel' }, h('h2', {}, q.name), h('p', {}, tag(q.class, 'good'), ' ', GROUPS.find(g => g.name === q.class)?.about),
+    h('p', { class: 'muted' }, q.phone && ['Telefon: ', h('a', { href: 'tel:' + q.phone }, q.phone), '. '], 'Login: ', h('code', {}, q.login), `. Yuborilgan: ${moment(q.at)}`),
+    q.same && h('p', { class: 'warn' }, `Shu ismli o'quvchi ro'yxatda bor (${q.same}). Parolini unutgan bo'lishi mumkin, tasdiqlashdan oldin ustozdan so'rang.`),
+    h('button', { type: 'button', class: 'primary', onclick: act(async () => {
+      try { toast(`${(await api('POST', `/api/support/requests/${q.id}/approve`, {})).name} qo'shildi`); } finally { await loadAsks().catch(() => {}); }
+    }) }, 'Tasdiqlash'));
+  drawAsks = rows => {
+    const key = JSON.stringify(rows); if (key === shown) return; shown = key; // o'zgarmagan bo'lsa, bosilayotgan tugma joyida qolsin
+    box.replaceChildren(rows.length ? h('div', { class: 'asks' }, rows.map(card)) : h('p', { class: 'empty' }, "Yangi ariza yo'q. Kimdir ro'yxatdan o'tsa, shu yerda chiqadi."));
+  };
+  const mine = drawAsks; setCleanup(() => { if (drawAsks === mine) drawAsks = null; });
+  main.replaceChildren(h('div', { class: 'head' }, h('h1', {}, 'Arizalar')), h('p', { class: 'muted' }, "Tasdiqlasangiz, o'quvchi o'zi tanlagan parol bilan kira oladi. Ismi yoki guruhi xato bo'lsa, tasdiqlamang: uni ustoz tuzatadi yoki rad etadi."), box);
+  await loadAsks();
 }
 
 // ---------- Operator sahifasi ----------

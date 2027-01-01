@@ -248,6 +248,18 @@ export async function createApp({ reader: givenReader, dataDir, contentDir = pat
   };
   const myStudent = (id, user) => { const u = get("SELECT * FROM users WHERE id=? AND role='student' AND track=?", id, user.track); if (!u) throw new HttpError(404, "O'quvchi topilmadi"); return u; };
 
+  const requests = (where, ...a) => all(`SELECT q.id, q.name, q.class, q.login, q.at, q.phone, q.track,
+    (SELECT u.class FROM users u WHERE u.role='student' AND u.name=q.name COLLATE NOCASE LIMIT 1) AS same
+    FROM requests q WHERE ${where} ORDER BY q.id`, ...a);
+  /** Arizadan o'quvchi hisobi ochiladi. Login, parol va yo'nalish doim arizaning o'zidan olinadi. tx ichida chaqiriladi. */
+  function accept(q, name, cls, taken) {
+    if (get("SELECT 1 FROM users WHERE role='student' AND name=? COLLATE NOCASE AND class=?", name, cls)) throw new HttpError(409, `${name} (${cls}) ro'yxatda bor. ${taken}`);
+    const uid = Number(run("INSERT INTO users(name,class,login,pass,role,track) VALUES(?,?,?,?,'student',?)", name, cls, q.login, q.pass, q.track).lastInsertRowid);
+    tutor.ensureGroup(q.track, cls); run('INSERT INTO cards(user_id,phone,joined) VALUES(?,?,?)', uid, q.phone, dayOf());
+    run('DELETE FROM requests WHERE id=?', q.id);
+    return { name, login: q.login };
+  }
+
   /** To'lov muddati o'tgan o'quvchiga faqat shular ochiq: to'lash, chek yuborish, Jarvis, hisob xavfsizligi va chiqish. */
   const UNLOCKED = /^\/api\/(me|login|logout|register|wallet|pay\/order|chek(\/upload)?|chat(\/\w+)?|settings|security(\/.*)?|password)$/;
   const isLocked = u => u?.role === 'student' && tutor.payOf(u.id).locked;
@@ -263,7 +275,7 @@ export async function createApp({ reader: givenReader, dataDir, contentDir = pat
       const u = get('SELECT * FROM users WHERE login=?', login), wait = !u && get('SELECT pass FROM requests WHERE login=?', login);
       const ok = await auth.checkPassword(password.slice(0, 200), (u || wait)?.pass ?? dummyHash);
       if (ok && (u || wait)) byIp.undo(ip);
-      if (wait && ok) { byLogin.clear(key); throw new HttpError(403, "Arizangizni ustoz hali tasdiqlamagan. Tasdiqlagach, shu login va parol bilan kirasiz."); }
+      if (wait && ok) { byLogin.clear(key); throw new HttpError(403, "Arizangiz hali tasdiqlanmagan. Tasdiqlangach, shu login va parol bilan kirasiz."); }
       // Tekshiruv paytida ustoz parolni almashtirgan bo'lsa, eskisi bilan kirilmasin
       if (!u || !ok || get('SELECT pass FROM users WHERE id=?', u.id)?.pass !== u.pass) { if (u) account.entered(u.id, 0, ua, ip); throw new HttpError(401, "Login yoki parol noto'g'ri"); }
       byLogin.clear(key);
@@ -279,7 +291,7 @@ export async function createApp({ reader: givenReader, dataDir, contentDir = pat
       res.setHeader('Set-Cookie', `sid=${s.token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${s.maxAge}${secure ? '; Secure' : ''}`);
       return { user: { id: u.id, name: u.name, class: u.class, login: u.login, role: u.role, track: u.track, avatar: u.avatar, prefs: JSON.parse(u.prefs), lock: isLocked(u) } };
     }],
-    // Ro'yxatdan o'tish: ariza ustoz tasdiqlaguncha kutadi
+    // Ro'yxatdan o'tish: ariza ustoz yoki operator tasdiqlaguncha kutadi
     ['POST', '/api/register', 'any', async ({ body, ip }) => {
       const group = GROUPS.find(g => g.name === auth.cleanGroup(body.class)); if (!group) throw bad(`Guruhingizni tanlang: ${GROUPS.map(g => g.name).join(' yoki ')}`);
       const { track } = group, { name, cls } = person(body), phone = tutor.phone(body.phone, 'Telefon'), password = str(body.password, 200, 'Parol', true);
@@ -291,7 +303,7 @@ export async function createApp({ reader: givenReader, dataDir, contentDir = pat
       const pass = await auth.hashPassword(password);
       return tx(db, () => {
         if (get('SELECT COUNT(*) AS n FROM requests').n >= MAX_REQUESTS) throw new HttpError(429, "Kutayotgan arizalar juda ko'p. Ustozga ayting.");
-        if (get('SELECT 1 FROM requests WHERE name=? COLLATE NOCASE AND class=? AND track=?', name, cls, track)) throw new HttpError(409, 'Bu ism bilan ariza yuborilgan. Ustoz tasdiqlashini kuting.');
+        if (get('SELECT 1 FROM requests WHERE name=? COLLATE NOCASE AND class=? AND track=?', name, cls, track)) throw new HttpError(409, 'Bu ism bilan ariza yuborilgan. Tasdiqlanishini kuting.');
         const login = freeLogin(name);
         run('INSERT INTO requests(name,class,login,pass,track,at,phone) VALUES(?,?,?,?,?,?,?)', name, cls, login, pass, track, Date.now(), phone);
         return { login };
@@ -398,18 +410,12 @@ export async function createApp({ reader: givenReader, dataDir, contentDir = pat
     ['GET', '/api/admin/students', 'teacher', ({ user }) => ({ students: people("u.role='student' AND u.track=?", user.track).map(u => ({ ...u, state: tutor.state(u.id), balance: tutor.balance(u.id), pay: tutor.payOf(u.id) })) })],
     ['GET', '/api/admin/students/:id', 'teacher', ({ id, user }) => profile(myStudent(id, user))],
     ['DELETE', '/api/admin/students/:id/avatar', 'teacher', ({ id, user }) => { myStudent(id, user); setAvatar(id, ''); return { ok: true }; }],
-    ['GET', '/api/admin/requests', 'teacher', ({ user }) => ({ requests: all(`SELECT q.id, q.name, q.class, q.login, q.at, q.phone,
-        (SELECT u.class FROM users u WHERE u.role='student' AND u.name=q.name COLLATE NOCASE LIMIT 1) AS same
-        FROM requests q WHERE q.track=? ORDER BY q.id`, user.track) })],
+    ['GET', '/api/admin/requests', 'teacher', ({ user }) => ({ requests: requests('q.track=?', user.track) })],
     ['POST', '/api/admin/requests/:id/approve', 'teacher', ({ id, body, user }) => tx(db, () => {
       const q = get('SELECT * FROM requests WHERE id=? AND track=?', id, user.track);
       if (!q) throw new HttpError(404, 'Ariza topilmadi');
       const { name, cls } = person(body);
-      if (get("SELECT 1 FROM users WHERE role='student' AND name=? COLLATE NOCASE AND class=?", name, cls)) throw new HttpError(409, `${name} (${cls}) ro'yxatda bor. Paroli unutilgan bo'lsa, arizani rad etib, profilidan yangi parol bering.`);
-      const uid = Number(run("INSERT INTO users(name,class,login,pass,role,track) VALUES(?,?,?,?,'student',?)", name, cls, q.login, q.pass, q.track).lastInsertRowid);
-      tutor.ensureGroup(q.track, cls); run('INSERT INTO cards(user_id,phone,joined) VALUES(?,?,?)', uid, q.phone, dayOf());
-      run('DELETE FROM requests WHERE id=?', id);
-      return { name, login: q.login };
+      return accept(q, name, cls, "Paroli unutilgan bo'lsa, arizani rad etib, profilidan yangi parol bering.");
     })],
     ['DELETE', '/api/admin/requests/:id', 'teacher', ({ id, user }) => {
       if (!run('DELETE FROM requests WHERE id=? AND track=?', id, user.track).changes) throw new HttpError(404, 'Ariza topilmadi');
@@ -466,7 +472,15 @@ export async function createApp({ reader: givenReader, dataDir, contentDir = pat
       account.log(user.id, 'Parol almashtirildi');
       return { ok: true, _session: auth.createSession(db, user.id, { ua, ip }) };
     }],
-    // Operator hamma profilni ko'radi, lekin hech narsani o'zgartira olmaydi
+    // Operator ikkala ustozning arizasini tasdiqlay oladi, lekin faqat yuborilgan holicha: ism va guruhni tuzatish, rad etish ustozda
+    ['GET', '/api/support/requests', 'support', () => ({ requests: requests('1') })],
+    ['POST', '/api/support/requests/:id/approve', 'support', ({ id }) => tx(db, () => {
+      const q = get('SELECT * FROM requests WHERE id=?', id); if (!q) throw new HttpError(404, "Ariza topilmadi. Ustoz uni ko'rib chiqqan bo'lishi mumkin.");
+      const r = accept(q, q.name, q.class, "Paroli unutilgan bo'lishi mumkin, buni ustoz hal qiladi."), t = tutor.teacherId(q.track);
+      if (t) account.log(t, 'Arizani operator tasdiqladi', `${q.name} (${q.class})`);
+      return r;
+    })],
+    // Operator hamma profilni ko'radi, lekin ularni o'zgartira olmaydi
     ['GET', '/api/support/people', 'support', () => ({ people: people("u.role<>'support'") })],
     ['GET', '/api/support/people/:id', 'support', ({ id }) => {
       const u = get("SELECT * FROM users WHERE id=? AND role<>'support'", id); if (!u) throw new HttpError(404, 'Profil topilmadi');

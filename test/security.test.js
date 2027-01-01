@@ -34,7 +34,7 @@ test('birovning ma\'lumoti: ustozlar va o\'quvchilar bir-birinikiga kira olmaydi
     const aid = (await a('GET', '/api/me')).body.user.id, oid = (await o('GET', '/api/me')).body.user.id;
     for (const [t, id] of [[s.teacher, aid], [t2, oid]]) for (const [m, x] of [['GET', ''], ['POST', '/reset'], ['PUT', '/track'], ['DELETE', '/avatar'], ['DELETE', '']]) assert.equal((await t(m, `/api/admin/students/${id}${x}`, m === 'GET' ? undefined : {})).status, 404, m + x);
     const hashes = s.app.db.prepare('SELECT pass FROM users').all().map(u => u.pass), body = [];
-    for (const [c, urls] of [[s.teacher, ['/api/me', '/api/profile', '/api/admin/students', '/api/admin/students/' + oid, '/api/admin/requests', '/api/admin/results']], [op, ['/api/support/people', '/api/support/people/' + oid, '/api/support/chats']], [a, ['/api/me', '/api/profile', '/api/game', '/api/catalog']]]) for (const u of urls) { const r = await c('GET', u); assert.equal(r.status, 200, u); body.push(JSON.stringify(r.body)); }
+    for (const [c, urls] of [[s.teacher, ['/api/me', '/api/profile', '/api/admin/students', '/api/admin/students/' + oid, '/api/admin/requests', '/api/admin/results']], [op, ['/api/support/requests', '/api/support/people', '/api/support/people/' + oid, '/api/support/chats']], [a, ['/api/me', '/api/profile', '/api/game', '/api/catalog']]]) for (const u of urls) { const r = await c('GET', u); assert.equal(r.status, 200, u); body.push(JSON.stringify(r.body)); }
     assert.ok(!hashes.some(x => body.join().includes(x)) && !/"pass"/.test(body.join()));
   } finally { await s.stop(); }
 });

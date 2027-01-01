@@ -44,6 +44,35 @@ test("ro'yxatdan o'tish: tasdiqlanmaguncha kirib bo'lmaydi", async () => {
   } finally { await s.stop(); }
 });
 
+test("arizani operator ham tasdiqlaydi: faqat yuborilgan holicha, ustoz tarixida qoladi", async () => {
+  const s = await start();
+  try {
+    const g = s.client(), op = s.client(), t2 = s.client(), reg = o => g('POST', '/api/register', form(o)), all = async () => (await op('GET', '/api/support/requests')).body.requests, url = id => `/api/support/requests/${id}/approve`;
+    await op.login('support', 'support-parol-1'); await t2.login('ustoz.sertifikat', 'sert-parol-1'); const st = await s.addStudent('Eski Bola 1-guruh');
+    await reg({ phone: '90 123 45 67' }); await reg({ name: 'Sertifikat Bola', class: '2-guruh' }); await reg({ name: 'Eski Bola' });
+    const [one, two, old] = await all(); assert.deepEqual([one, two, old].map(q => [q.name, q.class, q.track, q.same]), [['Yangi Bola', '1-guruh', 'oddiy', null], ['Sertifikat Bola', '2-guruh', 'sertifikat', null], ['Eski Bola', '1-guruh', 'oddiy', '1-guruh']], 'ikkala ustozniki ham');
+    const hash = s.app.db.prepare('SELECT pass FROM requests WHERE id=?').get(one.id).pass; assert.ok(!JSON.stringify(await all()).includes(hash) && !('pass' in one));
+
+    // Operatorning yo'li boshqalarga, ustozniki operatorga yopiq. Rad etish yo'li operatorda yo'q
+    for (const [c, code] of [[g, 401], [st, 403], [s.teacher, 403]]) { assert.equal((await c('GET', '/api/support/requests')).status, code); assert.equal((await c('POST', url(one.id), {})).status, code); }
+    for (const [m, u] of [['GET', '/api/admin/requests'], ['POST', `/api/admin/requests/${one.id}/approve`], ['DELETE', `/api/admin/requests/${one.id}`]]) assert.equal((await op(m, u, m === 'POST' ? form() : undefined)).status, 403);
+    assert.equal((await op('DELETE', '/api/support/requests/' + one.id)).status, 404); assert.equal((await op('POST', url(one.id), {}, { 'X-Biologiya': '' })).status, 403); assert.equal((await all()).length, 3);
+
+    // Yuborilgan qo'shimcha ma'lumot e'tiborga olinmaydi
+    const r = await op('POST', url(one.id), { name: 'Boshqa Odam', class: 'Maxfiy', login: 'ustoz2', role: 'teacher', track: 'sertifikat', pass: 'x' }); assert.equal(r.status, 200); assert.deepEqual(r.body, { name: 'Yangi Bola', login: 'yangi.bola' });
+    const me = (await g.login('yangi.bola', 'mening-parolim')).body.user; assert.deepEqual([me.name, me.class, me.role, me.track], ['Yangi Bola', '1-guruh', 'student', 'oddiy']);
+    const card = (await s.teacher('GET', `/api/admin/students/${me.id}/card`)).body; assert.equal(card.phone, '+998901234567'); assert.match(card.joined, /^\d{4}-\d\d-\d\d$/);
+    assert.equal((await op('POST', url(two.id), {})).status, 200); assert.equal((await s.client().login(two.login, 'mening-parolim')).body.user.track, 'sertifikat');
+
+    const same = await op('POST', url(old.id), {}); assert.equal(same.status, 409); assert.doesNotMatch(same.body.error, /rad etib/); assert.equal((await all()).length, 1, "ro'yxatda bori ariza bo'lib qoladi");
+    const log = async t => (await t('GET', '/api/security')).body.actions.filter(a => /operator/.test(a.what)).map(a => a.detail); assert.deepEqual([await log(s.teacher), await log(t2)], [['Yangi Bola (1-guruh)'], ['Sertifikat Bola (2-guruh)']]);
+
+    // Ikkalasi bir vaqtda bossa, hisob bitta ochiladi
+    await reg({ name: 'Bir Vaqt' }); const q = (await all()).at(-1), both = await Promise.all([op('POST', url(q.id), {}), s.teacher('POST', `/api/admin/requests/${q.id}/approve`, { name: q.name, class: q.class })]);
+    assert.deepEqual(both.map(x => x.status).sort(), [200, 404]); assert.equal(s.app.db.prepare("SELECT COUNT(*) AS n FROM users WHERE name='Bir Vaqt'").get().n, 1);
+  } finally { await s.stop(); }
+});
+
 test("ro'yxatdan o'tish: ko'p ariza cheklanadi", async () => {
   const s = await start();
   try {
