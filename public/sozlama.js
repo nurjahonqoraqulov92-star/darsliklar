@@ -52,7 +52,7 @@ async function work(box, me) {
 }
 
 async function view(box, me) {
-  const p = me.prefs ?? {}, size = select([['oddiy', 'Oddiy'], ['katta', 'Katta'], ['juda', 'Juda katta']], p.size ?? 'oddiy'), dec = check('Qishki bezak (qor, muz, qorbobo)', p.decor !== false), quiet = check('Harakatlarni kamaytirish', p.calm);
+  const p = me.prefs ?? {}, size = select([['oddiy', 'Oddiy'], ['katta', 'Katta'], ['juda', 'Juda katta']], p.size ?? 'oddiy'), dec = check('Qishki bezak (qor, muz, qorli o\'rmon)', p.decor !== false), quiet = check('Harakatlarni kamaytirish', p.calm);
   const now = () => ({ size: size.value, decor: dec.el.checked, calm: quiet.el.checked });
   fill(box, h('form', { class: 'panel', oninput: () => applyView(now()), onsubmit: act(async () => { await store(me, { view: now() }); applyView(me.prefs); }) }, h('h2', {}, "Sayt ko'rinishi"), field("Yozuvlar o'lchami", size), h('div', { class: 'opt-row' }, dec.row, h('p', { class: 'muted' }, "Bezak 1-martda o'zi o'chadi. Sizga xalaqit bersa, hozir olib tashlang.")), h('div', { class: 'opt-row' }, quiet.row, h('p', { class: 'muted' }, 'Telefon sekin ishlasa yoki harakatlar chalg\'itsa, yoqing.')), h('p', { class: 'muted' }, 'Bu sozlama faqat sizning hisobingizga tegishli.'), save()));
 }
