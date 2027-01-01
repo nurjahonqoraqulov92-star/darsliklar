@@ -57,7 +57,7 @@ async function pickDialog(groupId) {
   const d = dialog("Davomat qo'yish", h('form', { onsubmit: act(async () => { d.close(); go(`#/ustoz/mashgulot/${who.value}-${day.value}`); }) }, h('div', { class: 'row' }, field('Kim bilan dars?', who), field('Qaysi kun?', day)), save('Davom etish')));
 }
 
-// ---------- Bitta mashg'ulot: davomat, baho, mavzu ----------
+// ---------- Bitta mashg'ulot: davomat, mavzu ----------
 async function meetTab(box, me, key) {
   const [m, cat] = await Promise.all([api('GET', '/api/admin/meeting?key=' + encodeURIComponent(key)), api('GET', '/api/catalog')]); let dirty = false;
   const topic = input({ maxlength: 200, list: 'mavzular', placeholder: "Bugun nima o'tildi?" }, m.topic), note = area({ rows: 2, maxlength: 1000, placeholder: "Faqat o'zingizga: qayerda to'xtadingiz, keyingi safar nima qilish kerak" }, m.note), info = h('span', { class: 'muted', 'aria-live': 'polite' });
@@ -65,15 +65,14 @@ async function meetTab(box, me, key) {
   const count = () => { const n = k => rows.filter(r => r.state === k).length, left = rows.filter(r => !r.state).length; info.textContent = `Keldi ${n('keldi') + n('kech')}, kelmadi ${n('yoq') + n('sababli')}` + (left ? `, belgilanmagan ${left}` : '') + (dirty ? '. Saqlanmagan' : ''); };
   const line = r => {
     const seg = Object.entries(CAME).map(([k, [t]]) => h('button', { type: 'button', class: 'seg ' + k, 'aria-pressed': String(r.state === k), onclick: () => { r.state = r.state === k ? null : k; draw(); touch(); } }, t));
-    const draw = () => { seg.forEach((b, i) => b.setAttribute('aria-pressed', String(r.state === Object.keys(CAME)[i]))); mark.disabled = r.state === 'yoq' || r.state === 'sababli'; if (mark.disabled) { mark.value = ''; r.mark = null; } };
-    const mark = select([['', 'Baho'], [5, '5'], [4, '4'], [3, '3'], [2, '2'], [1, '1']], r.mark ?? '', { 'aria-label': `${r.name}: baho`, onchange: () => { r.mark = mark.value || null; if (r.mark && !r.state) { r.state = 'keldi'; draw(); } touch(); } });
+    const draw = () => { seg.forEach((b, i) => b.setAttribute('aria-pressed', String(r.state === Object.keys(CAME)[i]))); };
     const n = input({ maxlength: 300, placeholder: 'Izoh', 'aria-label': `${r.name}: izoh`, oninput: () => { r.note = n.value; touch(); } }, r.note);
     r.draw = draw; draw();
-    return h('li', {}, h('a', { class: 'by', href: '#/ustoz/oquvchi/' + r.id }, avatar(r), h('span', {}, h('strong', {}, r.name), r.balance < 0 && h('small', { class: 'debt' }, 'Qarz: ' + money(-r.balance)))), h('div', { class: 'segs', role: 'group', 'aria-label': `${r.name}: davomat` }, seg), mark, n);
+    return h('li', {}, h('a', { class: 'by', href: '#/ustoz/oquvchi/' + r.id }, avatar(r), h('span', {}, h('strong', {}, r.name), r.balance < 0 && h('small', { class: 'debt' }, 'Qarz: ' + money(-r.balance)))), h('div', { class: 'segs', role: 'group', 'aria-label': `${r.name}: davomat` }, seg), n);
   };
   const again = k => k === key ? meetTab(box, me, key) : go('#/ustoz/mashgulot/' + k);
   const store = act(async () => {
-    const left = rows.filter(r => !r.state), marks = rows.filter(r => r.state).map(({ id, state, mark, note }) => ({ id, state, mark, note }));
+    const left = rows.filter(r => !r.state), marks = rows.filter(r => r.state).map(({ id, state, note }) => ({ id, state, note }));
     if (marks.length && left.length && !confirm(`${left.length} ta o'quvchi belgilanmagan: ${left.slice(0, 5).map(r => r.name).join(', ')}. Shundayligicha saqlansinmi?`)) return;
     const r = await api('PUT', '/api/admin/meeting', { key, topic: topic.value, note: note.value, marks }); dirty = false; toast('Saqlandi'); await again(r.key);
   });
@@ -82,9 +81,9 @@ async function meetTab(box, me, key) {
   fill(box, link('#/ustoz/davomat' + (m.group_id ? '/' + m.group_id : ''), '← Davomat', 'back'),
     h('section', { class: 'panel meet-head' }, h('div', {}, h('h2', {}, m.title), h('p', { class: 'muted' }, `${weekName(m.day)}, ${dayName(m.day)}`)),
       h('div', { class: 'row' }, whose && day, m.class && btn("Vazifa berish", () => { forGroup = m.class; go('#/ustoz/vazifa/yangi'); }),
-        m.id && btn("Davomatni o'chirish", async () => { if (!confirm(`${m.title}, ${dayName(m.day)}: davomat, baholar va shu dars uchun yozilgan qarz o'chirilsinmi?`)) return; await api('DELETE', '/api/admin/meetings/' + m.id); dirty = false; toast("O'chirildi"); go('#/ustoz/davomat' + (m.group_id ? '/' + m.group_id : '')); }, 'danger'))),
+        m.id && btn("Davomatni o'chirish", async () => { if (!confirm(`${m.title}, ${dayName(m.day)}: davomat va shu dars uchun yozilgan qarz o'chirilsinmi?`)) return; await api('DELETE', '/api/admin/meetings/' + m.id); dirty = false; toast("O'chirildi"); go('#/ustoz/davomat' + (m.group_id ? '/' + m.group_id : '')); }, 'danger'))),
     h('form', { class: 'panel', onsubmit: store }, field('Mavzu', topic), h('datalist', { id: 'mavzular' }, cat.lessons.map(l => h('option', { value: l.title }))),
-      rows.length ? [h('div', { class: 'row' }, h('h3', { class: 'grow' }, 'Davomat va baho'), btn('Hammasi keldi', async () => { for (const r of rows) if (!r.state) { r.state = 'keldi'; r.draw(); } touch(); })), h('p', { class: 'muted' }, "Baho va izohni o'quvchi ham ko'radi."), h('ul', { class: 'roll' }, rows.map(line))] : h('p', { class: 'empty' }, "Bu guruhda faol o'quvchi yo'q."),
+      rows.length ? [h('div', { class: 'row' }, h('h3', { class: 'grow' }, 'Davomat'), btn('Hammasi keldi', async () => { for (const r of rows) if (!r.state) { r.state = 'keldi'; r.draw(); } touch(); })), h('p', { class: 'muted' }, "Izohni o'quvchi ham ko'radi."), h('ul', { class: 'roll' }, rows.map(line))] : h('p', { class: 'empty' }, "Bu guruhda faol o'quvchi yo'q."),
       field('Eslatma', note), h('div', { class: 'row bar sticky' }, save(), info)));
   count(); guard(box, () => dirty);
 }
@@ -95,15 +94,14 @@ async function journalTab(box, _me, pick) {
   let month = today().slice(0, 7); const g = select(groups.map(x => [x.id, x.name]), groups.some(x => String(x.id) === pick) ? pick : (groups.find(x => x.students) ?? groups[0]).id, { onchange: () => draw().catch(e => toast(e.message, true)), 'aria-label': 'Guruh' }), body = h('div'), name = h('strong');
   async function draw() {
     const j = await api('GET', `/api/admin/journal?group=${g.value}&month=${month}`); name.textContent = monthName(month);
-    const cell = a => !a ? h('td', {}) : h('td', { title: [CAME[a.state][0], a.note].filter(Boolean).join(': ') }, h('span', { class: 'jm ' + CAME[a.state][1] }, a.mark ? (a.state === 'kech' ? 'K ' : '') + a.mark : CAME[a.state][2]));
+    const cell = a => !a ? h('td', {}) : h('td', { title: [CAME[a.state][0], a.note].filter(Boolean).join(': ') }, h('span', { class: 'jm ' + CAME[a.state][1] }, CAME[a.state][2]));
     const part = p => { const v = Object.values(p.marks), came = v.filter(a => a.state === 'keldi' || a.state === 'kech').length; return v.length ? Math.round(100 * came / v.length) + '%' : '–'; };
-    const avg = p => { const v = Object.values(p.marks).filter(a => a.mark).map(a => a.mark); return v.length ? (v.reduce((a, b) => a + b) / v.length).toFixed(1) : '–'; };
-    fill(body, j.meetings.length ? h('div', { class: 'scroll' }, h('table', { class: 'journal' }, h('thead', {}, h('tr', {}, h('th', {}, "O'quvchi"), j.meetings.map(m => h('th', { title: m.topic || 'Mavzu yozilmagan' }, link('#/ustoz/mashgulot/' + m.id, `${+m.day.slice(8)}`))), h('th', {}, 'Keldi'), h('th', {}, "O'rtacha"))),
-      h('tbody', {}, j.people.map(p => h('tr', {}, h('th', {}, link('#/ustoz/oquvchi/' + p.id, p.name)), j.meetings.map(m => cell(p.marks[m.id])), h('td', {}, h('b', {}, part(p))), h('td', {}, avg(p))))))) : empty("Bu oyda davomat qo'yilmagan."),
+    fill(body, j.meetings.length ? h('div', { class: 'scroll' }, h('table', { class: 'journal' }, h('thead', {}, h('tr', {}, h('th', {}, "O'quvchi"), j.meetings.map(m => h('th', { title: m.topic || 'Mavzu yozilmagan' }, link('#/ustoz/mashgulot/' + m.id, `${+m.day.slice(8)}`))), h('th', {}, 'Keldi'))),
+      h('tbody', {}, j.people.map(p => h('tr', {}, h('th', {}, link('#/ustoz/oquvchi/' + p.id, p.name)), j.meetings.map(m => cell(p.marks[m.id])), h('td', {}, h('b', {}, part(p)))))))) : empty("Bu oyda davomat qo'yilmagan."),
     j.meetings.length ? h('details', { class: 'adder' }, h('summary', {}, "O'tilgan mavzular"), h('ul', { class: 'rows' }, j.meetings.map(m => h('li', {}, h('b', { class: 'wd' }, dayName(m.day)), h('span', { class: 'grow' }, m.topic || 'Mavzu yozilmagan'))))) : '');
   }
   const step = n => async () => { month = addMonths(month, n); await draw(); };
-  fill(box, head('Davomat', btn("+ Davomat qo'yish", () => pickDialog(+g.value), 'btn primary'), btn('Excel uchun yuklab olish', () => exportList('davomat'))), h('div', { class: 'pager' }, g, btn('←', step(-1)), name, btn('→', step(1))), h('p', { class: 'muted' }, "Raqam: baho. + keldi, K kechikdi, S sababli, – kelmadi. Sanani bossangiz, o'sha dars ochiladi."), body); await draw();
+  fill(box, head('Davomat', btn("+ Davomat qo'yish", () => pickDialog(+g.value), 'btn primary'), btn('Excel uchun yuklab olish', () => exportList('davomat'))), h('div', { class: 'pager' }, g, btn('←', step(-1)), name, btn('→', step(1))), h('p', { class: 'muted' }, "+ keldi, K kechikdi, S sababli, – kelmadi. Sanani bossangiz, o'sha dars ochiladi."), body); await draw();
 }
 const exportList = async kind => { const r = await api('GET', '/api/admin/export?kind=' + kind); download(r.name, r.csv); toast('Fayl yuklandi'); };
 
@@ -231,8 +229,8 @@ export async function studentCard(p, again) {
 }
 export const dueName = x => x.kind === 'oy' ? `${monthName(x.month)} uchun` : x.note;
 /** Davomat xulosasi va oxirgi darslar: ustoz va o'quvchiga bir xil ko'rinadi. */
-export const visitsBlock = (a, visits) => a.total ? [h('p', {}, `${a.total} ta darsdan ${a.came} tasiga keldi (${a.percent}%)` + (a.late ? `, ${a.late} marta kechikdi` : '') + (a.missed ? `, ${a.missed} marta sababsiz kelmadi` : '') + '.' + (a.mark ? ` O'rtacha baho: ${a.mark}.` : '')),
-  h('ul', { class: 'rows' }, visits.map(v => h('li', {}, h('b', { class: 'wd' }, dayName(v.day)), h('span', { class: 'grow' }, v.topic || v.title, v.note && h('small', { class: 'muted block' }, v.note)), v.mark && tag('Baho: ' + v.mark, 'good'), tag(...CAME[v.state].slice(0, 2)))))] : h('p', { class: 'muted' }, "Hali davomat qo'yilmagan.");
+export const visitsBlock = (a, visits) => a.total ? [h('p', {}, `${a.total} ta darsdan ${a.came} tasiga keldi (${a.percent}%)` + (a.late ? `, ${a.late} marta kechikdi` : '') + (a.missed ? `, ${a.missed} marta sababsiz kelmadi` : '') + '.'),
+  h('ul', { class: 'rows' }, visits.map(v => h('li', {}, h('b', { class: 'wd' }, dayName(v.day)), h('span', { class: 'grow' }, v.topic || v.title, v.note && h('small', { class: 'muted block' }, v.note)), tag(...CAME[v.state].slice(0, 2)))))] : h('p', { class: 'muted' }, "Hali davomat qo'yilmagan.");
 export { HW };
 
 export const tutorTabs = me => ({ bugun: b => dayTab(b, me), davomat: (b, a) => journalTab(b, me, a), mashgulot: (b, a) => meetTab(b, me, a), guruhlar: b => groupsTab(b, me), vazifalar: (b, a) => homeworkTab(b, me, a), vazifa: (b, a) => homeworkEdit(b, me, a), tolovlar: (b, a) => moneyTab(b, me, a), elonlar: b => newsTab(b) });
