@@ -51,10 +51,18 @@ async function work(box, me) {
     h('div', { class: 'opt-row' }, lock.row, h('p', { class: 'muted' }, "Oylikni oxirgi kungacha to'lamagan o'quvchi ertasiga ertalab faqat «To'lov qiling» oynasini ko'radi. To'lov tushsa, o'zi ochiladi. Yoqsangiz, muddati o'tganlarga darrov yopiladi."), field('Oxirgi kun', lockDay)), h('div', { class: 'opt-row' }, open.row, h('p', { class: 'muted' }, "Joy qolmagan bo'lsa, o'chirib qo'ying: yangi ariza qabul qilinmaydi. Eski o'quvchilar bemalol kiraveradi.")), save()));
 }
 
+/** Kun va tun: tanlov darrov qo'llanadi va shu qurilmada qoladi (rejim.js). Menyudagi tugma bosilsa, bu yerda ham almashadi. */
+function modePanel() {
+  const rows = [['', 'Avtomatik', "Telefon yoki kompyuteringizning o'z sozlamasiga qarab almashadi"], ['kun', 'Kunduzgi', 'Och fon, yorug\' joyda qulay'], ['tun', 'Tungi', "To'q fon, kechqurun ko'zni charchatmaydi"]].map(([v, t, d]) => { const el = h('input', { type: 'radio', name: 'rejim', value: v, onchange: () => rejim.set(v) }); return { v, el, row: h('label', { class: 'kind' }, el, h('span', {}, h('b', {}, t), h('small', {}, d))) }; });
+  const mark = () => { for (const r of rows) r.el.checked = r.v === rejim.choice; }, panel = h('section', { class: 'panel' }, h('h2', {}, 'Kunduzgi va tungi rejim'), h('fieldset', { class: 'kinds', 'aria-label': 'Rejim' }, rows.map(r => r.row)), h('p', { class: 'muted' }, 'Tanlov darrov ishlaydi va shu qurilmada saqlanadi.'));
+  const sync = () => { if (panel.isConnected) mark(); else removeEventListener('rejim', sync); };
+  addEventListener('rejim', sync); mark(); return panel;
+}
+
 async function view(box, me) {
   const p = me.prefs ?? {}, size = select([['oddiy', 'Oddiy'], ['katta', 'Katta'], ['juda', 'Juda katta']], p.size ?? 'oddiy'), dec = check('Qishki bezak (qor, muz, qorli o\'rmon)', p.decor !== false), quiet = check('Harakatlarni kamaytirish', p.calm);
   const now = () => ({ size: size.value, decor: dec.el.checked, calm: quiet.el.checked });
-  fill(box, h('form', { class: 'panel', oninput: () => applyView(now()), onsubmit: act(async () => { await store(me, { view: now() }); applyView(me.prefs); }) }, h('h2', {}, "Sayt ko'rinishi"), field("Yozuvlar o'lchami", size), h('div', { class: 'opt-row' }, dec.row, h('p', { class: 'muted' }, "Bezak 1-martda o'zi o'chadi. Sizga xalaqit bersa, hozir olib tashlang.")), h('div', { class: 'opt-row' }, quiet.row, h('p', { class: 'muted' }, 'Telefon sekin ishlasa yoki harakatlar chalg\'itsa, yoqing.')), h('p', { class: 'muted' }, 'Bu sozlama faqat sizning hisobingizga tegishli.'), save()));
+  fill(box, modePanel(), h('form', { class: 'panel', oninput: () => applyView(now()), onsubmit: act(async () => { await store(me, { view: now() }); applyView(me.prefs); }) }, h('h2', {}, "Sayt ko'rinishi"), field("Yozuvlar o'lchami", size), h('div', { class: 'opt-row' }, dec.row, h('p', { class: 'muted' }, "Bezak 1-martda o'zi o'chadi. Sizga xalaqit bersa, hozir olib tashlang.")), h('div', { class: 'opt-row' }, quiet.row, h('p', { class: 'muted' }, 'Telefon sekin ishlasa yoki harakatlar chalg\'itsa, yoqing.')), h('p', { class: 'muted' }, 'Bu sozlama faqat sizning hisobingizga tegishli.'), save()));
 }
 
 async function notify(box, me) {

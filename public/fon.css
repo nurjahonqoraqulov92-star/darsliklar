@@ -11,11 +11,11 @@ body:has(.desk-wrap) #fon{--half:715px}
 @media(max-width:820px){#fon{background-image:url(/img/fon-bahor-kichik.webp)}.winter #fon{background-image:url(/img/fon-qish-kichik.webp)}}
 
 /* Uzun matn manzara ustida emas, oq varaqda o'qiladi */
-.prose,.side-nav,.terms,.exam-bar{background:#ffffffeb;border:1px solid var(--line);border-radius:var(--r)}
-.rows:not(.panel *),.scroll:not(.panel *){background:#ffffffeb;border:1px solid var(--line);border-radius:var(--r)}
+.prose,.side-nav,.terms,.exam-bar{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r)}
+.rows:not(.panel *),.scroll:not(.panel *){background:var(--sheet);border:1px solid var(--line);border-radius:var(--r)}
 .exam-bar{padding:.6rem 1rem}.prose{padding:.2rem 1.4rem}.side-nav{padding:1rem .5rem}.terms{padding:1.1rem 1.4rem .3rem;margin:1.5rem 0}.rows:not(.panel *){padding:.3rem 1.2rem}.rows:not(.panel *)>li:last-child{border-bottom:0}
 @media(max-width:560px){.prose,.terms{padding-inline:1rem}}
 /* Ochiq fondagi izohlar biroz to'qroq, kartochka ichida avvalgidek */
-main{--soft:#3b4945}main :is(.panel,.card,.fig,.prose,.terms,.login-card){--soft:#52625e}
+main{--soft:var(--soft-out)}main :is(.panel,.card,.fig,.prose,.terms,.login-card){--soft:var(--soft-in)}
 
 @media print{#fon{display:none}}

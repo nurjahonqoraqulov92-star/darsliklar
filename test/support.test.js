@@ -17,6 +17,7 @@ test('Jarvis turlicha yozilgan savolni tushunadi', () => {
     ['oquvchi', 'расм қўйиш', "Profilimga rasm qanday qo'yaman?"], ['oquvchi', 'video ochilmayapti', 'Video ochilmayapti'], ['oquvchi', 'uyin qanday uynaladi', "«Joyini top» o'yini qanday o'ynaladi?"],
     ['oquvchi', 'men bu saytni tushunmayapman', 'Saytda nimalar bor?'], ['ustoz', 'yangi uquvchi qushish', "Yangi o'quvchini qanday qo'shaman?"], ['ustoz', 'uquvchi parolini unutib quydi', "O'quvchi parolini unutdi"],
     ['ustoz', 'rasmga nuqta quyish', "Rasmga nuqta va izoh qanday qo'yaman?"], ['ustoz', 'youtube video qushish', "Video qanday qo'shaman?"], ['sert', 'yozma ishni qanday yuboraman', 'Yozma ishni qanday yuboraman?'], ['sertUstoz', 'yozma ishni baholash', 'Yozma ishni qanday baholayman?'],
+    ['oquvchi', 'tungi rejim bormi', 'Tungi rejimni qanday yoqaman?'], ['ustoz', 'sayt fonini qora qilish', 'Tungi rejimni qanday yoqaman?'], ['oquvchi', 'kechasi kuzim charchayapti', 'Tungi rejimni qanday yoqaman?'], ['oquvchi', 'yozuv juda kichik', 'Yozuvlarni qanday kattalashtiraman?'],
     ['oquvchi', 'sayt ishlamayapti', 'Sayt ishlamayapti yoki sekin'], ['oquvchi', 'uyga vazifani qayerga yuboraman', 'Uy vazifani qanday topshiraman?'], ['oquvchi', 'onlayn darsga kirolmayapman', 'Onlayn darsga qanday kiraman?'], ['oquvchi', 'necha marta kelmaganman', "Davomatimni qayerdan ko'raman?"], ['oquvchi', 'profilimga birov kirgan', "Hisobimga begona odam kirgan bo'lsa-chi?"],
     ['ustoz', 'tulovni qanday kiritaman', "To'lovni qanday yozaman?"], ['ustoz', 'slayd qushmoqchiman', "Slaydli mavzu qanday qo'shaman?"], ['ustoz', 'powerpoint taqdimotni yuklash', "Slaydli mavzu qanday qo'shaman?"], ['ustoz', 'yangi mavzu qushish', "Yangi mavzu qanday qo'shaman?"], ['ustoz', 'yangi bulim ochish', "Yangi bo'lim qanday ochaman?"], ['ustoz', 'guruh ochish', 'Guruh va dars narxini qanday kiritaman?'],
   ]) assert.equal(TOPICS.find(t => t.text === answer(text, user(k), lessons).text)?.q, q, text);
@@ -60,6 +61,36 @@ test("operatorga ulanish, javob va ruxsatlar", async () => {
     assert.equal((await st('POST', '/api/chat', { text: ' ' })).status, 400); assert.equal((await st('POST', '/api/chat', { text: 'a'.repeat(1001) })).status, 400);
     const st2 = await Promise.all(Array.from({ length: 25 }, () => other('POST', '/api/chat', { text: 'salom' }).then(x => x.status))); assert.equal(st2.filter(x => x === 429).length, 5);
     await s.teacher('DELETE', '/api/admin/students/' + id); assert.equal((await op('GET', url)).status, 404); assert.equal((await op('GET', '/api/support/chats/' + oid)).status, 404);
+  } finally { await s.stop(); }
+});
+
+test("o'qildi belgisi: bitta yuborildi, ikkita qarshi tomon o'qidi", async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'bio-belgi-')); let s = await start({ dataDir: dir }), st = await s.addStudent('Aliyev Vali 8-A'); const other = await s.addStudent('Boshqa Bola 8-A');
+  let op = s.client(); await op.login('support', 'support-parol-1');
+  const id = (await st('GET', '/api/me')).body.user.id, url = '/api/support/chats/' + id, say = (c, text) => c('POST', '/api/chat', { text });
+  const mine = async () => Object.fromEntries((await st('GET', '/api/chat')).body.messages.filter(m => m.who === 'user').map(m => [m.text, m.seen]));
+  const his = async () => Object.fromEntries((await op('GET', url)).body.messages.filter(m => m.who === 'operator').map(m => [m.text, m.seen]));
+  const db = () => s.app.db;
+  try {
+    await say(st, 'salom'); await say(st, 'menga operator kerak'); await say(st, 'birinchi'); await say(st, 'ikkinchi');
+    assert.deepEqual(await mine(), { salom: true, 'menga operator kerak': true, birinchi: false, ikkinchi: false }, "Jarvisga yozilgani o'qilgan, operatorga yozilgani hali yo'q");
+    await op('GET', '/api/support/chats'); assert.equal((await mine()).birinchi, false, "ro'yxatni ko'rish o'qish emas");
+    await say(other, 'operator kerak'); await op('GET', '/api/support/chats/' + (await other('GET', '/api/me')).body.user.id); assert.equal((await mine()).birinchi, false, "boshqa suhbat ochilgani hisobga kirmaydi");
+    await op('GET', url); assert.deepEqual([(await mine()).birinchi, (await mine()).ikkinchi], [true, true]); await say(st, 'uchinchi'); assert.equal((await mine()).uchinchi, false);
+
+    await op('GET', url); await op('POST', url, { text: 'javob' }); assert.equal((await his()).javob, false); await st('GET', '/api/chat/unread'); assert.equal((await his()).javob, false, "oyna yopiq bo'lsa, sonni ko'rish o'qish emas");
+    await st('GET', '/api/chat'); assert.equal((await his()).javob, true);
+
+    // Operator ochmagan xabar suhbat Jarvisga qaytib, operator yana chaqirilganda ham o'qilgan bo'lib qolmaydi
+    await say(st, "o'qilmagan"); await st('POST', '/api/chat/jarvis', {}); await say(st, 'jarvisga'); assert.deepEqual([(await mine())["o'qilmagan"], (await mine()).jarvisga], [false, true]);
+    await st('POST', '/api/chat/operator', {}); assert.equal((await mine())["o'qilmagan"], false); await op('GET', url); assert.equal((await mine())["o'qilmagan"], true);
+    await op('POST', url + '/close', {}); await say(st, 'yakundan keyin'); assert.equal((await mine())['yakundan keyin'], true);
+
+    // Serverdagi bazada bu ustun yo'q: eski yozishmalar belgisi suhbatning o'zidan olinadi
+    await st('POST', '/api/chat/operator', {}); await op('GET', url); await say(st, 'eski kutayotgan'); await op('POST', url, { text: "eski javob" });
+    const before = db().prepare("SELECT id, seen FROM messages WHERE who<>'jarvis' ORDER BY id").all(); assert.ok(before.some(m => m.seen) && before.filter(m => !m.seen).length === 2);
+    db().exec('ALTER TABLE messages DROP COLUMN seen'); await s.stop(true); s = await start({ dataDir: dir });
+    assert.deepEqual(db().prepare("SELECT id, seen FROM messages WHERE who<>'jarvis' ORDER BY id").all(), before);
   } finally { await s.stop(); }
 });
 

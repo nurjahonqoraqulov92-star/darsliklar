@@ -1,0 +1,35 @@
+/* Tungi rejim. rejim.js sahifaga .tun qo'yganda ishlaydi, har bir qoida shu klass bilan boshlanadi. Chop etishda qo'llanmaydi (index.html: media="screen"). */
+.tun{color-scheme:dark;--ink:#e7efec;--deep:#2f4640;--soft:#a9bab4;--soft-in:#a9bab4;--soft-out:#b8c7c1;--line:#2c3a36;--card:#18211e;--field:#111917;--edge:#647c74;--sheet:#18211eeb;--idle:#2a3733;--track:#33433d;
+--ok:#86dba8;--ok-bg:#173a28;--yes:#1b7a4e;--red:#ff9184;--bad:#ff9d91;--bad-bg:#43211f;--amber:#f0bd5a;--warn:#f3cf85;--warn-bg:#3d2f10}
+.tun body,.tun [data-grade]{--bg:#0f1614;--band:var(--green-d)}
+/* Bo'lim ranglari: --acc yozuv va chiziq, --acc-d --mint ustidagi yozuv */
+.tun{--acc:#6fd3a0;--acc-d:#a6ebc6;--mint:#1b3a2c}
+.tun [data-grade="5"]{--acc:#5fd0c8;--acc-d:#a0ebe4;--mint:#153a38}
+.tun [data-grade="6"]{--acc:#86cf88;--acc-d:#b9ecb6;--mint:#22391f}
+.tun [data-grade="7"]{--acc:#7fbdf2;--acc-d:#b5dafb;--mint:#18324a}
+.tun [data-grade="8"]{--acc:#ff98a8;--acc-d:#ffc4cc;--mint:#43222a}
+.tun [data-grade="9"]{--acc:#eb93d2;--acc-d:#f8c4e8;--mint:#3b2035}
+.tun [data-grade="10"]{--acc:#aab0ff;--acc-d:#cfd3ff;--mint:#282a50}
+.tun [data-grade="11"]{--acc:#eeb070;--acc-d:#f9d3a6;--mint:#3c2913}
+.tun [data-grade="s"]{--acc:#7cc9b5;--acc-d:#b2e6d8;--mint:#1a3831}
+
+/* Manzara: kunduzgi rasm to'q ko'kka ko'paytiriladi, oydin kechaga o'xshaydi. Alohida rasm yuklanmaydi */
+.tun #fon{background-color:#33586b;background-blend-mode:multiply}
+/* Rasmlar oq qog'ozida qoladi (chizmalardagi yozuvlar qora), faqat ko'zni qamashtirmasin */
+.tun .cover,.tun .stage{filter:brightness(.86)}
+.tun .hero .scene,.tun .login-art .scene{--green-d:var(--green)}
+.tun .projector .fig{--soft:var(--soft-in)}
+
+/* O'z rangi bor mayda joylar */
+.tun .name b{color:#ff9184}.tun .pdf{background:#0b1210}
+.tun .msg.operator p{background:#3a3013;border-color:#6b5620}.tun .verdict.redo{border-color:#a87a1f}
+.tun button[aria-busy]:not(.primary)::after{border-color:#fff3;border-top-color:var(--acc)}.tun .checking .spin{border-color:#fff3;border-top-color:var(--acc)}
+.tun .card:hover{box-shadow:0 18px 30px -20px #000}.tun .login-card{box-shadow:0 22px 50px -30px #000}
+
+/* ---------- Qish kechasi ---------- */
+.tun .winter,.tun .winter [data-grade]{--bg:#0d1520;--card:#17212e;--line:#2a394b;--field:#101923;--edge:#62788f;--sheet:#17212eeb;--deep:#2d4257;--idle:#27354a;--track:#2f4056;--soft:#a9bac9;--soft-in:#a9bac9;--soft-out:#b9c8d5}
+.tun .winter #fon{background-color:#365079}
+.tun .winter-scene::after{content:"";position:absolute;inset:0;background:#55678f;mix-blend-mode:multiply}.tun .winter-scene{isolation:isolate;filter:saturate(.75)}
+.tun .winter .hero::after{background:#ffffff24}.tun .winter .hero .snow{opacity:.55}
+.tun .winter .card::before,.tun .winter .panel::before,.tun .winter .login-card::before{opacity:.72}
+.tun .winter #top::after{opacity:.45;filter:none}

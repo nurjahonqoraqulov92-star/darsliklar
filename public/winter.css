@@ -18,7 +18,7 @@
 .winter .hero .snow{position:absolute;top:0;left:50%;width:100vw;height:100%;margin-left:-50vw;pointer-events:none;opacity:.8;-webkit-mask:linear-gradient(90deg,#0005 45%,#000 62%);mask:linear-gradient(90deg,#0005 45%,#000 62%)}
 /* Pastki cheti to'lqin bo'lib qirqilgan: undan sahifa orqasidagi manzara ko'rinadi */
 .winter .hero{background:none;box-shadow:none;--w:1200px;--hh:46px;--cut:var(--slope) 0 100%/var(--w) var(--hh) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--hh) + 1px) no-repeat}
-.winter .hero::before,.winter .hero::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:100vw;margin-left:-50vw;background:var(--green);-webkit-mask:var(--cut);mask:var(--cut);pointer-events:none;transition:background .5s}
+.winter .hero::before,.winter .hero::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:100vw;margin-left:-50vw;background:var(--band);-webkit-mask:var(--cut);mask:var(--cut);pointer-events:none;transition:background .5s}
 .winter .hero::after{top:auto;height:calc(var(--hh) + 20px);background:#ffffff66;-webkit-mask:var(--drift) -430px 100%/var(--w) 100% repeat-x,var(--cut);mask:var(--drift) -430px 100%/var(--w) 100% repeat-x,var(--cut);-webkit-mask-composite:source-in,source-over;mask-composite:intersect,add}
 
 /* ---------- Menyu ---------- */
@@ -36,7 +36,7 @@
 .winter .card::after{content:"";position:absolute;left:8%;right:8%;top:12px;height:70px;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 2.5px,transparent 3.2px) 0 0/47px 31px,radial-gradient(circle,#fff 1.6px,transparent 2.3px) 19px 11px/61px 23px;filter:drop-shadow(0 1px 1px #5d8fb5aa)}
 .winter .card:hover::before{translate:0 2px}.winter .card:hover::after{animation:w-fall .95s ease-in}
 .winter .adder .panel::before,.winter .panel.swap::before,.winter .creds::before,.winter .exam-one .panel::before{display:none}
-.winter .cover{background:linear-gradient(#dcebf7,var(--mint))}
+.winter .cover{background:linear-gradient(#dcebf7,var(--pale))}
 
 /* ---------- Jarvis qalpoqchasi, yutuq uchqunlari ---------- */
 .winter #chat .open::before{content:"";position:absolute;left:3px;top:-15px;width:42px;height:30px;rotate:-13deg;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 60'%3E%3Cpath d='M12 46C12 6 72 6 72 46z' fill='%23d93a4a'/%3E%3Cpath d='M27 20l6 8 6-10 6 10 6-9 6 9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='6' y='40' width='72' height='16' rx='8' fill='%23fff'/%3E%3Ccircle cx='42' cy='10' r='9' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}

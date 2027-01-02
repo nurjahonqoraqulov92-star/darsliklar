@@ -72,6 +72,7 @@ Ularning kabinetida ko'rsatiladigan manzillar (`sayt-manzili` o'rniga o'z manzil
 - **Bo'limlar**: Ustoz paneli → Mavzular'da yangi bo'lim ochiladi, nomi va rangi o'zgartiriladi, bo'shi o'chiriladi. Boshlang'ich yettita nom `public/bolim.js` da.
 - **Ikki profil**: `ustoz` oddiy guruhlar, `ustoz.sertifikat` sertifikatga tayyorlanuvchilar uchun. Har biri faqat o'z o'quvchilarini ko'radi. O'quvchilar bo'limidagi tugma o'quvchini boshqa profilga o'tkazadi. Mavzular, bo'limlar va videolar umumiy.
 - **Sertifikat ustozi**: Imtihonlar (yozma ishni baholash), O'sish (kim qaysi bo'limda qiynalyapti), Savollar (qo'shish, tahrirlash), Konspekt.
+- **Kunduzgi va tungi rejim**: yuqori o'ngdagi oy yoki quyosh belgisi bilan almashadi, kirish sahifasida ham bor. Tanlanmaguncha telefon yoki kompyuterning o'z sozlamasiga ergashadi. Tanlov shu qurilmada saqlanadi, «Ko'rinish» sozlamasida avtomatikka qaytarsa bo'ladi.
 - **Profil** (yuqori o'ngdagi belgi): rasm, shaxsiy ma'lumot, yozuv o'lchami, bezak, bildirishnomalar, xavfsizlik. O'quvchining rasmini o'zi, ustozi va operator ko'radi, nojo'ya rasmni ustoz olib tashlay oladi.
 - **O'quvchilar**: hamma o'quvchining profil kartochkasi. Ustiga bossangiz, to'liq natijalari ochiladi. Yangi o'quvchi uchun guruhni yozib, ro'yxatni joylang (`Aliyev Vali`, har qatorda bittadan). Login va parollar yaratiladi, ularni darhol chop eting: keyin ko'rib bo'lmaydi, faqat yangilash mumkin.
 - **Yangi arizalar**: saytga birinchi marta kirgan odamga ro'yxatdan o'tish sahifasi ochiladi. O'quvchi ismini yozadi, 1-guruh yoki 2-guruhni tanlaydi, parol o'ylab topadi va login oladi, lekin siz (O'quvchilar bo'limida) yoki operator tasdiqlamaguncha kira olmaydi. Tasdiqlashdan oldin ism va guruhni to'g'rilash mumkin. Joy qolmasa, Profil → Ish tartibi'da yangi arizalarni yopib qo'yasiz. 1-guruh (biologiya kursi) arizalari `ustoz` profiliga, 2-guruh (milliy sertifikat) arizalari `ustoz.sertifikat` profiliga tushadi. Bu ro'yxat `public/bolim.js` dagi `GROUPS`da.
@@ -94,6 +95,7 @@ Ularning kabinetida ko'rsatiladigan manzillar (`sayt-manzili` o'rniga o'z manzil
 
 - Har bir o'quvchi va ustozda pastki o'ngda **Jarvis** tugmasi bor. U saytdan foydalanishni tushuntiradi, to'lovlarni kuzatadi va to'lov haqidagi savolga bazadagi aniq raqam bilan javob beradi. Javoblari `lib/jarvis.js` faylida, yozishmalar tashqi xizmatga yuborilmaydi.
 - Foydalanuvchi "operator" deb yozsa yoki tugmani bossa, suhbat **support** hisobiga tushadi. Operator o'sha hisob bilan kirib, "Murojaatlar"da javob beradi va oxirida suhbatni yakunlaydi.
+- O'z xabari yonida vaqti va belgisi turadi: bitta belgi — yuborildi, ikkita belgi — qarshi tomon suhbatni ochib o'qidi. Ikkala tomonda ham bor. Jarvisga yozilgani darrov o'qilgan bo'ladi.
 - Operator "Profillar"da hamma o'quvchi va ustozlarni (rasm, login, natijalar) ko'radi, lekin ularni o'zgartira olmaydi va parollarni ko'rmaydi. Suhbatlardan faqat o'zi chaqirilganlarini o'qiydi.
 - Operator "Arizalar"da ikkala guruhning yangi arizalarini tasdiqlaydi, faqat o'quvchi yuborgan holicha. Ism yoki guruhni tuzatish va rad etish ustozda qoladi. Kimni operator tasdiqlagani o'sha ustozning Profil → Amallar tarixi'da turadi.
 
@@ -149,6 +151,7 @@ Saytni to'xtatib, `data/` papkasini boshqa joyga nusxalang. Mavzular, o'quvchila
 - Qishki bezak: `public/winter.css` va `public/winter.js`. 1-dekabrda o'zi yoqiladi, 1-martda o'zi o'chadi. Manzilga `?qish=0` yoki `?qish=1` qo'shib, ikkala ko'rinishni istalgan kuni ko'rish mumkin.
 - Sayt orqasidagi manzara: `public/fon.css` va `public/img/fon-*.webp` (`-kichik` telefon uchun). Qishda qorli o'rmon, 1-martdan yashil bog', kirish sahifasida qishda quyosh botishi. Rasmlar Blender'da 3D qilib yasalgan, modellari polyhaven.com dan (CC0, muallif ko'rsatish shart emas). Matn o'qilishi uchun o'rtasini sahifa rangidagi parda (`--veil`) ochartiradi. Telefonda ham, kompyuterda ham qimirlamaydi.
 - Butunlay o'chirish uchun `winter.js` dagi `isWinter` funksiyasi `false` qaytarsin.
+- Tungi rejim: `public/rejim.js` (qaysi rejim yoqilishi) va `public/tun.css` (ranglari). `style.css` da yangi rang qo'shsangiz, tayyor nomlardan foydalaning (`--card`, `--ink`, `--acc`, `--bad-bg`…): shunda tungi rejim o'zi ishlaydi. `#fff` kabi yozilgan rang tunda ham oq qoladi.
 - Testlar: `npm test`
 - `content/*.json` boshlang'ich darslar, faqat baza bo'sh bo'lganda yuklanadi. Savolda to'g'ri javob birinchi yoziladi, saytda o'rni almashadi.
 - Hamma o'quvchini birdaniga o'chirish: `node scripts/oquvchilar.js sanash`, keyin `node scripts/oquvchilar.js ochir <soni>`. Oldin zaxira oladi, ustozlar va arizalar qoladi. Sayt to'xtatilgan paytda ishlatiladi.

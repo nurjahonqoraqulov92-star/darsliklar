@@ -8,6 +8,13 @@ const bot = size => { const s = h('span', { class: 'bot', 'aria-hidden': 'true',
 const clock = t => { const d = new Date(t); return (d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }) + ' ') + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); };
 const atEnd = el => el.scrollHeight - el.scrollTop - el.clientHeight < 80;
 
+// O'z xabari yonidagi belgi: bitta — yuborildi, ikkita — qarshi tomon o'qidi
+const TICKS = '<svg viewBox="0 0 18 12" aria-hidden="true"><path class="a" d="M1.2 6.8l3.3 3.5 6.7-8.5"/><path class="b" d="M8.6 9.5l.8.8 6.7-8.5"/></svg>';
+const mark = (s, seen) => { const t = seen ? "O'qildi" : "Yuborildi, hali o'qilmagan"; s.classList.toggle('read', seen); s.title = t; s.setAttribute('aria-label', t); return s; };
+const ticks = m => { const s = h('span', { class: 'ticks', role: 'img', 'data-id': m.id }); s.innerHTML = TICKS; return mark(s, m.seen); };
+/** Xabar o'qilganda faqat belgisi almashadi: suhbat qayta chizilmaydi, ekran o'quvchi dastur uni boshidan o'qimaydi. */
+const syncTicks = (log, messages) => { const seen = new Set(messages.filter(m => m.seen).map(m => m.id)); for (const s of log.querySelectorAll('.ticks:not(.read)')) if (seen.has(+s.dataset.id)) mark(s, true); };
+
 /** Yozish joyi: Enter yuboradi, Shift+Enter yangi qator. */
 function composer(label, max, send) {
   const ta = h('textarea', { rows: 1, maxlength: max, placeholder: label, 'aria-label': label, required: true });
@@ -44,13 +51,13 @@ function build() {
   const mine = t => h('div', { class: 'msg mine' }, h('p', {}, t));
 
   function draw(d) {
-    data = d; const key = `${who}|${d.state}|${d.online}|${d.messages.at(-1)?.id}`; if (key === shown) return;
+    data = d; const key = `${who}|${d.state}|${d.online}|${d.messages.at(-1)?.id}`; if (key === shown) return syncTicks(log, d.messages);
     const stick = !shown || atEnd(log) || d.messages.at(-1)?.who === 'user'; shown = key; const op = d.state === 'operator', last = d.messages.at(-1);
     sub.textContent = op ? (d.online ? 'Operator hozir saytda' : 'Operator hali kirmagan') : "Saytdan foydalanishni o'rgataman";
     const picks = list => h('div', { class: 'picks' }, list.map(c => h('button', { type: 'button', onclick: () => say(c).catch(e => toast(e.message, true)) }, c)));
     log.replaceChildren(
       h('div', { class: 'msg' }, h('p', {}, "Salom! Men Jarvisman, saytda nima qilishni o'rgataman. Savolingizni yozing yoki tanlang.\nParolingizni bu yerga yozmang."), !d.messages.some(m => m.who === 'user') && picks(d.chips)),
-      ...d.messages.map(m => m.who === 'user' ? h('div', { class: 'msg mine' }, h('p', {}, m.text), h('small', {}, clock(m.at)))
+      ...d.messages.map(m => m.who === 'user' ? h('div', { class: 'msg mine' }, h('p', {}, m.text), h('small', {}, clock(m.at), ticks(m)))
         : h('div', { class: 'msg ' + m.who }, h('p', {}, m.text), (m.links || (m === last && !op && m.operator)) && h('div', { class: 'row' },
           (m.links ?? []).map(([href, t]) => h('a', { class: 'btn', href, onclick: () => { if (innerWidth <= 560) close(); } }, t)),
           m === last && !op && m.operator && h('button', { type: 'button', onclick: call }, 'Operatorni chaqirish')),
@@ -127,9 +134,9 @@ export async function supportPage({ main, go, setCleanup }, arg) {
       if (k !== key) {
         const stick = !key || atEnd(log); key = k; finish.hidden = u.state !== 'operator';
         head.replaceChildren(h('a', { class: 'back', href: '#/murojaat' }, '← Murojaatlar'), h('h2', {}, u.name), h('p', { class: 'muted' }, `${kind(u)}. Login: ${u.login}. `, h('a', { href: '#/profillar/' + u.id }, 'Profili')));
-        log.replaceChildren(...messages.map(m => h('div', { class: 'msg ' + (m.who === 'operator' ? 'mine' : m.who) }, h('p', {}, m.text), h('small', {}, `${{ user: u.name, jarvis: 'Jarvis', operator: 'Siz' }[m.who]}, ${clock(m.at)}`))));
+        log.replaceChildren(...messages.map(m => h('div', { class: 'msg ' + (m.who === 'operator' ? 'mine' : m.who) }, h('p', {}, m.text), h('small', {}, `${{ user: u.name, jarvis: 'Jarvis', operator: 'Siz' }[m.who]}, ${clock(m.at)}`, m.who === 'operator' && ticks(m)))));
         if (stick) log.scrollTop = log.scrollHeight;
-      }
+      } else syncTicks(log, messages);
     }
     const chats = await loadChats(); if (alive) drawList(chats);
   }

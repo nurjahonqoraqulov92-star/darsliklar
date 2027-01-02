@@ -20,6 +20,12 @@ let homeworkOpen = 0; // menyudagi topshirilmagan vazifalar soni
 const theme = g => { if (g) document.body.dataset.grade = g; else delete document.body.dataset.grade; };
 const hero = (g, pic, before, ...text) => { theme(g); return snow(h('section', { class: 'hero' }, before, h('div', { class: 'hero-row' }, h('div', { class: 'hero-text' }, text), pic instanceof Node ? pic : scene(pic)))); };
 
+/** Kun va tun tugmasi bitta: kirgan odamda menyuda, kirmaganda kirish sahifasining burchagida turadi. Rejimning o'zi rejim.js da. */
+const mode = h('button', { type: 'button', class: 'quiet rejim', onclick: () => rejim.set(rejim.night ? 'kun' : 'tun') });
+mode.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="oy" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><g class="quyosh"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>';
+const nameMode = () => { const t = rejim.night ? "Kunduzgi rejimga o'tish" : "Tungi rejimga o'tish"; mode.title = t; mode.setAttribute('aria-label', t); };
+addEventListener('rejim', nameMode); nameMode();
+
 const go = hash => { location.hash = hash; };
 const link = (href, cls, ...k) => h('a', { href, class: cls }, ...k);
 
@@ -28,7 +34,7 @@ function drawTop() {
   document.body.classList.toggle('guest', !me);
   if (!me) { top.replaceChildren(); return; }
   const leave = h('button', { class: 'quiet', onclick: act(async () => { await api('POST', '/api/logout', {}); me = null; setCount(0); homeworkOpen = 0; applyView(); go(''); route(); }) }, 'Chiqish');
-  if (me.lock) { top.replaceChildren(link('#/', 'brand', h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya'), h('span', { class: 'grow' }), h('div', { class: 'who' }, h('span', { class: 'me' }, avatar(me, { person: true }), h('span', { class: 'me-name' }, me.name)), leave)); return; }
+  if (me.lock) { top.replaceChildren(link('#/', 'brand', h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya'), h('span', { class: 'grow' }), h('div', { class: 'who' }, h('span', { class: 'me' }, avatar(me, { person: true }), h('span', { class: 'me-name' }, me.name)), mode, leave)); return; }
   const cur = location.hash, sert = me.track === 'sertifikat', operator = me.role === 'support', pupil = me.role === 'student', teacher = me.role === 'teacher';
   const item = (href, t, on, extra) => h('a', { href, 'aria-current': on ? 'page' : undefined }, t, extra);
   top.replaceChildren(
@@ -46,7 +52,7 @@ function drawTop() {
       item('#/oyin', 'Joyini top', cur.startsWith('#/oyin')),
       item('#/videolar', 'Videolar', cur.startsWith('#/video'))),
     h('div', { class: 'who' }, h('a', { href: '#/hisob', class: 'me', title: 'Profilim', 'aria-label': 'Profilim: ' + me.name, 'aria-current': cur.startsWith('#/hisob') ? 'page' : undefined }, avatar(me, { person: true }), h('span', { class: 'me-name' }, me.name, me.class && h('small', {}, ' ' + me.class))),
-      leave));
+      mode, leave));
 }
 
 /** Kirish va ro'yxatdan o'tish sahifalarining umumiy ko'rinishi: chapda jonli rasm, o'ngda kartochka va uning tagidagi havola. */
@@ -59,7 +65,7 @@ function guestPage(form, ...alt) {
     next(); const timer = setInterval(() => { if (!document.hidden) next(); }, 6000); cleanup = () => clearInterval(timer);
   }
   form.classList.add('login-card');
-  main.replaceChildren(h('div', { class: 'login' }, art, h('div', { class: 'login-side' }, form, h('p', { class: 'login-alt' }, alt))));
+  main.replaceChildren(h('div', { class: 'login' }, art, mode, h('div', { class: 'login-side' }, form, h('p', { class: 'login-alt' }, alt))));
 }
 const logo = (tag = 'p') => h(tag, { class: 'login-logo' }, h('img', { src: '/img/barg.svg', alt: '' }), 'Biologiya');
 
